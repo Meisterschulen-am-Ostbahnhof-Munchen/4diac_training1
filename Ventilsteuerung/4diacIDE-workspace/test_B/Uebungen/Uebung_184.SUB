@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_184" Comment="Übung zu CTIS_LINK: Kompressor anfordern (CompCon)">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I4"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_SINGLE_CLICK"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Link" Type="logiBUS::ctis::CTIS_LINK" Comment="INIT beim Start, QO = ctis_link an" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="Split" Type="logiBUS::ctis::CTIS_LINK_SPLIT" Comment="alle Adapter-Pins einzeln" x="-2000" y="0">
+			<Parameter Name="PumpUp" Value="FALSE"/>
+			<Parameter Name="PumpDown" Value="FALSE"/>
+			<Parameter Name="DiagPage" Value="FALSE"/>
+			<Parameter Name="VtActivated" Value="TRUE"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I4" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I4"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Anfordern" Type="iec61499::events::E_T_FF" Comment="jeder Klick schaltet um" x="-8000" y="3000">
+		</FB>
+		<FB Name="Kompressor" Type="iec61131::booleanOperators::OR_BOOL_2" Comment="Partner 1 oder 2 will Druckluft" x="2000" y="0">
+		</FB>
+		<FB Name="Ist_CompCon" Type="iec61131::comparison::F_EQ" Comment="DevClass1 = 13?" x="2000" y="2500">
+			<Parameter Name="IN2" Value="USINT#13"/>
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Kompressor laufen lassen" x="5000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Partner 1 ist CompCon" x="5000" y="2500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q2"/>
+		</FB>
+		<Comment Comment="Kompressor anfordern (CompCon, logiBUS_ctis). Dieselbe Übung auf beiden Boards, die Rolle kommt aus device.ini.&#10;Board A als CompCon (Device_class = 13): Q1 an = Kompressor laufen lassen, sobald Partner 1 oder 2 Compressor meldet.&#10;Board B als Ventilknoten (Device_class 1 oder 11): I4 Klick schaltet die eigene Anforderung um (SET.Compressor). Q2 an = Partner 1 ist das CompCon (DevClass1 = 13).&#10;Es gibt keine eigene Kompressor-Nachricht: CompCon ist ein normaler CTIS-Partner mit Device Class 13.&#10;Einstellen (danach neu starten): /data/functionalities.ini [ctis_link] enabled = 1, max_peers = 2.&#10;/data/device.ini [ControlFunction01]: Function = 38 (Vorgabe 128 ändern), Function_instance = 0, Manufacturer_code = 1116, Device_class = 1 Traktor, 11 Anhänger, 13 CompCon. Keine Lizenz nötig.&#10;Test mit zwei Boards an CAN1 (ISOBUS): A Device_class 1, B Device_class 11." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="Link.INITO" Destination="Split.SET"/>
+			<Connection Source="DigitalInput_CLK_I4.IND" Destination="Anfordern.CLK" dx1="1540"/>
+			<Connection Source="Anfordern.EO" Destination="Split.SET" dx1="2686.67"/>
+			<Connection Source="Split.PEER" Destination="Kompressor.REQ"/>
+			<Connection Source="Split.PEER" Destination="Ist_CompCon.REQ" dx1="1360"/>
+			<Connection Source="Kompressor.CNF" Destination="DigitalOutput_Q1.REQ" dx1="1126.67"/>
+			<Connection Source="Ist_CompCon.CNF" Destination="DigitalOutput_Q2.REQ" dx1="1220"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Anfordern.Q" Destination="Split.Compressor" dx1="2720"/>
+			<Connection Source="Split.Compressor1" Destination="Kompressor.IN1" dx1="1393.33"/>
+			<Connection Source="Split.Compressor2" Destination="Kompressor.IN2" dx1="1426.67"/>
+			<Connection Source="Split.DevClass1" Destination="Ist_CompCon.IN1" dx1="1326.67"/>
+			<Connection Source="Kompressor.OUT" Destination="DigitalOutput_Q1.OUT" dx1="1126.67"/>
+			<Connection Source="Ist_CompCon.OUT" Destination="DigitalOutput_Q2.OUT" dx1="1220"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="Link.CTIS" Destination="Split.CTIS" dx1="4633.33"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>

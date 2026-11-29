@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_182_AX" Comment="Übung zu CTIS_LINK: Kommando an die Partner senden">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I1"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I2"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I3"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_SINGLE_CLICK"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Link" Type="logiBUS::ctis::CTIS_LINK" Comment="INIT beim Start, QO = ctis_link an" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="Split" Type="logiBUS::ctis::CTIS_LINK_SPLIT" Comment="alle Adapter-Pins einzeln" x="-2000" y="0">
+			<Parameter Name="Compressor" Value="FALSE"/>
+			<Parameter Name="PumpUp" Value="FALSE"/>
+			<Parameter Name="PumpDown" Value="FALSE"/>
+			<Parameter Name="DiagPage" Value="FALSE"/>
+			<Parameter Name="VtActivated" Value="TRUE"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="5000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="7000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I3"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Befehl" Type="iec61499::events::E_MUX_4" Comment="K = 1 Straße, 2 Feld, 3 Stopp" x="-8500" y="4000">
+		</FB>
+		<FB Name="Command" Type="iec61131::conversion::F_UINT_TO_USINT" Comment="K als USINT" x="-5500" y="4000">
+		</FB>
+		<FB Name="DigitalOutput_Q1_AX" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="2000" y="0">
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = Partner 1 online" x="4500" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<Comment Comment="Kommando an die Partner senden (CTIS_LINK_SPLIT, logiBUS_ctis).&#10;Nach INITO schickt SET einmal den eigenen Stand mit VtActivated = TRUE. Ohne das nimmt die Gegenseite keine Befehle an: Befehle gehen nur durch, wenn BEIDE Seiten VtActivated haben.&#10;I1 Klick: Straße (Command 1), I2: Feld (2), I3: Stopp (3). E_MUX_4 liefert die Nummer als K, jeder Klick schickt ein CMD.&#10;Ein Befehl geht als Impuls in einer Nachricht raus (Takt 200 ms). Kommt vor dem Senden ein neuer Befehl, ersetzt er den alten.&#10;Q1 an = Partner 1 online. Auf dem anderen Board Übung 183 laden, dort kommt der Befehl als RCMD an.&#10;Einstellen (danach neu starten): /data/functionalities.ini [ctis_link] enabled = 1, max_peers = 2.&#10;/data/device.ini [ControlFunction01]: Function = 38 (Vorgabe 128 ändern), Function_instance = 0, Manufacturer_code = 1116, Device_class = 1 Traktor, 11 Anhänger, 13 CompCon. Keine Lizenz nötig.&#10;Test mit zwei Boards an CAN1 (ISOBUS): A Device_class 1, B Device_class 11." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="Link.INITO" Destination="Split.SET"/>
+			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Befehl.EI2"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Befehl.EI3"/>
+			<Connection Source="DigitalInput_CLK_I3.IND" Destination="Befehl.EI4"/>
+			<Connection Source="Befehl.EO" Destination="Command.REQ"/>
+			<Connection Source="Command.CNF" Destination="Split.CMD"/>
+			<Connection Source="Split.PEER" Destination="DigitalOutput_Q1_AX.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Befehl.K" Destination="Command.IN"/>
+			<Connection Source="Command.OUT" Destination="Split.Command"/>
+			<Connection Source="Split.Online1" Destination="DigitalOutput_Q1_AX.OUT"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="Link.CTIS" Destination="Split.CTIS"/>
+			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
