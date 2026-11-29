@@ -16,7 +16,7 @@
 				<With Var="VtActivated"/>
 			</Event>
 			<Event Name="CMD" Type="Event" Comment="command to the partners, sent once">
-				<With Var="Cmd"/>
+				<With Var="Command"/>
 			</Event>
 		</EventInputs>
 		<EventOutputs>
@@ -39,7 +39,7 @@
 				<With Var="VtActivated2"/>
 			</Event>
 			<Event Name="RCMD" Type="Event" Comment="a partner sent a command that passed the checks (edge, both VT activated, TAN)">
-				<With Var="RCmd"/>
+				<With Var="RCommand"/>
 				<With Var="RSlot"/>
 			</Event>
 		</EventOutputs>
@@ -49,7 +49,7 @@
 			<VarDeclaration Name="PumpDown" Type="BOOL" Comment="own valve DOWN (field) active"/>
 			<VarDeclaration Name="DiagPage" Type="BOOL" Comment="on the configuration page, the partner follows"/>
 			<VarDeclaration Name="VtActivated" Type="BOOL" Comment="own VT client active; commands only pass when both sides have it"/>
-			<VarDeclaration Name="Cmd" Type="USINT" Comment="command to the partners: 1 = street, 2 = field, 3 = stop"/>
+			<VarDeclaration Name="Command" Type="USINT" Comment="command to the partners: 1 = street, 2 = field, 3 = stop"/>
 		</InputVars>
 		<OutputVars>
 			<VarDeclaration Name="Online1" Type="BOOL" Comment="partner 1 sends (timeout 600 ms)"/>
@@ -68,7 +68,7 @@
 			<VarDeclaration Name="PumpDown2" Type="BOOL" Comment="partner 2: valve DOWN active"/>
 			<VarDeclaration Name="DiagPage2" Type="BOOL" Comment="partner 2 is on the configuration page"/>
 			<VarDeclaration Name="VtActivated2" Type="BOOL" Comment="partner 2: VT client active"/>
-			<VarDeclaration Name="RCmd" Type="USINT" Comment="accepted command of a partner: 1 = street, 2 = field, 3 = stop"/>
+			<VarDeclaration Name="RCommand" Type="USINT" Comment="accepted command of a partner: 1 = street, 2 = field, 3 = stop"/>
 			<VarDeclaration Name="RSlot" Type="USINT" Comment="partner that sent it: 1 or 2"/>
 		</OutputVars>
 	</InterfaceList>
