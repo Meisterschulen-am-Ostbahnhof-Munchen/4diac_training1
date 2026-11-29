@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_183" Comment="Übung zu CTIS_LINK: Kommando der Partner empfangen">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q3"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Link" Type="logiBUS::ctis::CTIS_LINK" Comment="INIT beim Start, QO = ctis_link an" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="Split" Type="logiBUS::ctis::CTIS_LINK_SPLIT" Comment="alle Adapter-Pins einzeln" x="-8000" y="0">
+			<Parameter Name="Compressor" Value="FALSE"/>
+			<Parameter Name="DiagPage" Value="FALSE"/>
+			<Parameter Name="VtActivated" Value="TRUE"/>
+		</FB>
+		<FB Name="RCommand" Type="iec61131::conversion::F_USINT_TO_UINT" Comment="RCommand als UINT" x="-8000" y="3000">
+		</FB>
+		<FB Name="Verteilen" Type="iec61499::events::E_DEMUX_4" Comment="EO2 Straße, EO3 Feld, EO4 Stopp" x="-6000" y="3000">
+		</FB>
+		<FB Name="Strasse" Type="iec61499::events::E_SR" Comment="an = Straße (UP)" x="-3500" y="3000">
+		</FB>
+		<FB Name="Feld" Type="iec61499::events::E_SR" Comment="an = Feld (DOWN)" x="-3500" y="5500">
+		</FB>
+		<FB Name="Stopp" Type="iec61499::events::E_SR" Comment="an = Stopp" x="-3500" y="8000">
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" x="-500" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QX" x="-500" y="5500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q2"/>
+		</FB>
+		<FB Name="DigitalOutput_Q3" Type="logiBUS::io::DQ::logiBUS_QX" x="-500" y="8000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q3"/>
+		</FB>
+		<Comment Comment="Kommando der Partner empfangen (CTIS_LINK_SPLIT, logiBUS_ctis). Gegenstück zu Übung 182 auf dem anderen Board.&#10;RCMD kommt nur bei einem geprüften Befehl (Flanke, beide Seiten VtActivated). RCommand: 1 Straße, 2 Feld, 3 Stopp. RSlot (Watch) = Partner 1 oder 2.&#10;E_DEMUX_4 verteilt den Befehl, je ein E_SR merkt ihn: Q1 an = Straße, Q2 an = Feld, Q3 an = Stopp.&#10;Den eigenen Zustand meldet SET bei jeder Änderung: PumpUp = Straße, PumpDown = Feld. Die Firmware sendet den letzten Stand alle 200 ms weiter, die Gegenseite sieht ihn in PumpUp1/PumpDown1.&#10;Nach INITO schickt SET einmal VtActivated = TRUE.&#10;Einstellen (danach neu starten): /data/functionalities.ini [ctis_link] enabled = 1, max_peers = 2.&#10;/data/device.ini [ControlFunction01]: Function = 38 (Vorgabe 128 ändern), Function_instance = 0, Manufacturer_code = 1116, Device_class = 1 Traktor, 11 Anhänger, 13 CompCon. Keine Lizenz nötig.&#10;Test mit zwei Boards an CAN1 (ISOBUS): A Device_class 1, B Device_class 11." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="Link.INITO" Destination="Split.SET"/>
+			<Connection Source="Split.RCMD" Destination="RCommand.REQ"/>
+			<Connection Source="RCommand.CNF" Destination="Verteilen.EI"/>
+			<Connection Source="Verteilen.EO2" Destination="Strasse.S"/>
+			<Connection Source="Verteilen.EO2" Destination="Feld.R"/>
+			<Connection Source="Verteilen.EO2" Destination="Stopp.R"/>
+			<Connection Source="Verteilen.EO3" Destination="Feld.S"/>
+			<Connection Source="Verteilen.EO3" Destination="Strasse.R"/>
+			<Connection Source="Verteilen.EO3" Destination="Stopp.R"/>
+			<Connection Source="Verteilen.EO4" Destination="Stopp.S"/>
+			<Connection Source="Verteilen.EO4" Destination="Strasse.R"/>
+			<Connection Source="Verteilen.EO4" Destination="Feld.R"/>
+			<Connection Source="Strasse.EO" Destination="DigitalOutput_Q1.REQ"/>
+			<Connection Source="Feld.EO" Destination="DigitalOutput_Q2.REQ"/>
+			<Connection Source="Stopp.EO" Destination="DigitalOutput_Q3.REQ"/>
+			<Connection Source="Strasse.EO" Destination="Split.SET"/>
+			<Connection Source="Feld.EO" Destination="Split.SET"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Split.RCommand" Destination="RCommand.IN"/>
+			<Connection Source="RCommand.OUT" Destination="Verteilen.K"/>
+			<Connection Source="Strasse.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="Feld.Q" Destination="DigitalOutput_Q2.OUT"/>
+			<Connection Source="Stopp.Q" Destination="DigitalOutput_Q3.OUT"/>
+			<Connection Source="Strasse.Q" Destination="Split.PumpUp"/>
+			<Connection Source="Feld.Q" Destination="Split.PumpDown"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="Link.CTIS" Destination="Split.CTIS"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
