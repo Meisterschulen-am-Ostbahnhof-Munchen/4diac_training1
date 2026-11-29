@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_165" Comment="Übung zu WIFI_SCAN: WLAN-Netze suchen">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-27" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I1"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I2"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I3"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_SINGLE_CLICK"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="DigitalInput_CLK_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Scan" Type="logiBUS::wifi::WIFI_SCAN" Comment="REQ startet, IND = fertig" x="-5000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="5000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I3"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Treffer" Type="iec61499::events::E_CTU" Comment="Index des Treffers" x="-8500" y="3000">
+			<Parameter Name="PV" Value="UINT#65535"/>
+		</FB>
+		<FB Name="Gefunden" Type="iec61131::comparison::F_GT" Comment="Count &gt; 0?" x="-1000" y="0">
+			<Parameter Name="IN2" Value="UINT#0"/>
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Netz gefunden" x="2000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<Comment Comment="WLAN-Netze suchen (WIFI_SCAN, logiBUS_wifi).&#10;I1 Klick: REQ startet den Scan, CNF meldet 'scan started'. Ist der Scan fertig, kommt IND mit Count und dem stärksten Netz.&#10;Q1 an = mindestens ein Netz gefunden.&#10;I2 Klick: nächster Treffer (Index 1, 2, ...). I3 Klick: zurück auf Index 0 (stärkstes Netz). GET antwortet mit CNF.&#10;Watch: Count, SSID, RSSI (dBm), Channel, Auth (wifi_auth_mode_t, 0 = offen).&#10;S3-Board und Trainer20. Board ohne WLAN (P4): QO = FALSE, STATUS 'no WiFi on this board'." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Scan.REQ"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Treffer.CU"/>
+			<Connection Source="DigitalInput_CLK_I3.IND" Destination="Treffer.R"/>
+			<Connection Source="Treffer.CUO" Destination="Scan.GET"/>
+			<Connection Source="Treffer.RO" Destination="Scan.GET"/>
+			<Connection Source="Scan.IND" Destination="Gefunden.REQ"/>
+			<Connection Source="Gefunden.CNF" Destination="DigitalOutput_Q1.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Treffer.CV" Destination="Scan.Index"/>
+			<Connection Source="Scan.Count" Destination="Gefunden.IN1"/>
+			<Connection Source="Gefunden.OUT" Destination="DigitalOutput_Q1.OUT"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>
