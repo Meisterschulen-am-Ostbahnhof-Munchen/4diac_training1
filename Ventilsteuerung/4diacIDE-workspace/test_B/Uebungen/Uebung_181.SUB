@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_181" Comment="Übung zu CTIS_LINK: CTIS-Partner anzeigen">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-30" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q3"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Link" Type="logiBUS::ctis::CTIS_LINK" Comment="INIT beim Start, QO = ctis_link an" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="Split" Type="logiBUS::ctis::CTIS_LINK_SPLIT" Comment="alle Adapter-Pins einzeln" x="-8000" y="0">
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Partner 1 online" x="-3000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Partner 2 online" x="-3000" y="2000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q2"/>
+		</FB>
+		<FB Name="DigitalOutput_Q3" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = ctis_link bereit" x="-8000" y="5000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q3"/>
+		</FB>
+		<Comment Comment="CTIS-Partner anzeigen (CTIS_LINK, CTIS_LINK_SPLIT, logiBUS_ctis).&#10;CTIS_LINK verbindet die Firmware über den Adapter CTIS mit CTIS_LINK_SPLIT, dort liegt jedes Signal als eigener Pin.&#10;Q3 an = ctis_link bereit (Link.QO). Bei QO = FALSE steht der Grund im STATUS, z. B. &apos;disabled ([ctis_link] enabled = 1 in functionalities.ini)&apos;.&#10;PEER bei jeder Änderung: Q1 an = Partner 1 sendet, Q2 an = Partner 2 sendet (Zeitgrenze 600 ms).&#10;Watch: SA1/SA2 (Adresse, 255 = nie gesehen), DevClass1/DevClass2 (1 Traktor, 11 Anhänger, 13 CompCon). Ein Partner behält seinen Platz auch nach einem Adresswechsel.&#10;Einstellen (danach neu starten): /data/functionalities.ini [ctis_link] enabled = 1, max_peers = 2.&#10;/data/device.ini [ControlFunction01]: Function = 38 (Vorgabe 128 ändern), Function_instance = 0, Manufacturer_code = 1116, Device_class = 1 Traktor, 11 Anhänger, 13 CompCon. Keine Lizenz nötig.&#10;Test mit zwei Boards an CAN1 (ISOBUS): A Device_class 1, B Device_class 11.&#10;Weiter: 182 Kommando senden, 183 Kommando empfangen, 184 Kompressor." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="Split.PEER" Destination="DigitalOutput_Q1.REQ" dx1="1880"/>
+			<Connection Source="Split.PEER" Destination="DigitalOutput_Q2.REQ" dx1="1880"/>
+			<Connection Source="Link.INITO" Destination="DigitalOutput_Q3.REQ" dx1="1633.33"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Split.Online1" Destination="DigitalOutput_Q1.OUT" dx1="1913.33"/>
+			<Connection Source="Split.Online2" Destination="DigitalOutput_Q2.OUT" dx1="1846.67"/>
+			<Connection Source="Link.QO" Destination="DigitalOutput_Q3.OUT" dx1="1600"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="Link.CTIS" Destination="Split.CTIS" dx1="1666.67"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
