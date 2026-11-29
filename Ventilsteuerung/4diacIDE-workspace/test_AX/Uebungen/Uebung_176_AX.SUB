@@ -67,38 +67,38 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q2"/>
 		</FB>
-		<Comment Comment="Sensor anlernen (TPMS_LEARN, logiBUS_tpms).&#10;I1 Klick: REQ startet das Anlernen für Seconds = 60 s. Q2 an = Anlernen läuft (Remaining &gt; 0).&#10;IND bei jedem neuen, unbekannten Sensor: Count, dazu ID, Pressure, Battery und RSSI des neuesten Sensors. Q1 an = mindestens ein Sensor gefunden.&#10;I2 Klick: nächster Sensor (Index 1, 2, ...), I3 Klick: zurück auf Index 0 (zuerst gesehen). GET antwortet mit CNF.&#10;Druck_bar.OUT = Druck in bar. Die angezeigte ID dann in Übung 168 bei TPMS_SENSOR eintragen.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS 'switch to WiFi mode 0 or 1 first'." x="-12000" y="-2800" width="12000" height="2200"/>
+		<Comment Comment="Sensor anlernen (TPMS_LEARN, logiBUS_tpms).&#10;I1 Klick: REQ startet das Anlernen für Seconds = 60 s. Q2 an = Anlernen läuft (Remaining &gt; 0).&#10;IND bei jedem neuen, unbekannten Sensor: Count, dazu ID, Pressure, Battery und RSSI des neuesten Sensors. Q1 an = mindestens ein Sensor gefunden.&#10;I2 Klick: nächster Sensor (Index 1, 2, ...), I3 Klick: zurück auf Index 0 (zuerst gesehen). GET antwortet mit CNF.&#10;Druck_bar.OUT = Druck in bar. Die angezeigte ID dann in Übung 168 bei TPMS_SENSOR eintragen.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS &apos;switch to WiFi mode 0 or 1 first&apos;." x="-12000" y="-2800" width="12000" height="2200"/>
 		<EventConnections>
-			<Connection Source="Ble.INITO" Destination="Ble.REQ"/>
-			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Lernen.REQ"/>
-			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Nummer.CU"/>
-			<Connection Source="DigitalInput_CLK_I3.IND" Destination="Nummer.R"/>
+			<Connection Source="Ble.INITO" Destination="Ble.REQ" dx1="66.67" dx2="66.67" dy="-226.67"/>
+			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Lernen.REQ" dx1="3040"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Nummer.CU" dx1="773.33"/>
+			<Connection Source="DigitalInput_CLK_I3.IND" Destination="Nummer.R" dx1="806.67"/>
 			<Connection Source="Nummer.CUO" Destination="Nr_USINT.REQ"/>
-			<Connection Source="Nummer.RO" Destination="Nr_USINT.REQ"/>
-			<Connection Source="Nr_USINT.CNF" Destination="Lernen.GET"/>
-			<Connection Source="Lernen.IND" Destination="Gefunden.REQ"/>
-			<Connection Source="Lernen.IND" Destination="Laeuft.REQ"/>
-			<Connection Source="Lernen.IND" Destination="Druck.REQ"/>
-			<Connection Source="Lernen.CNF" Destination="Gefunden.REQ"/>
-			<Connection Source="Lernen.CNF" Destination="Laeuft.REQ"/>
-			<Connection Source="Lernen.CNF" Destination="Druck.REQ"/>
+			<Connection Source="Nummer.RO" Destination="Nr_USINT.REQ" dx1="726.67"/>
+			<Connection Source="Nr_USINT.CNF" Destination="Lernen.GET" dx1="726.67"/>
+			<Connection Source="Lernen.IND" Destination="Gefunden.REQ" dx1="2060"/>
+			<Connection Source="Lernen.IND" Destination="Laeuft.REQ" dx1="2026.67"/>
+			<Connection Source="Lernen.IND" Destination="Druck.REQ" dx1="2026.67"/>
+			<Connection Source="Lernen.CNF" Destination="Gefunden.REQ" dx1="2060"/>
+			<Connection Source="Lernen.CNF" Destination="Laeuft.REQ" dx1="2026.67"/>
+			<Connection Source="Lernen.CNF" Destination="Druck.REQ" dx1="2026.67"/>
 			<Connection Source="Gefunden.CNF" Destination="DigitalOutput_Q1_AX.REQ"/>
 			<Connection Source="Laeuft.CNF" Destination="DigitalOutput_Q2_AX.REQ"/>
 			<Connection Source="Druck.CNF" Destination="Druck_bar.REQ"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Nummer.CV" Destination="Nr_USINT.IN"/>
-			<Connection Source="Nr_USINT.OUT" Destination="Lernen.Index"/>
-			<Connection Source="Lernen.Count" Destination="Gefunden.IN1"/>
-			<Connection Source="Lernen.Remaining" Destination="Laeuft.IN1"/>
-			<Connection Source="Lernen.Pressure" Destination="Druck.IN"/>
+			<Connection Source="Nummer.CV" Destination="Nr_USINT.IN" dx1="726.67"/>
+			<Connection Source="Nr_USINT.OUT" Destination="Lernen.Index" dx1="760"/>
+			<Connection Source="Lernen.Count" Destination="Gefunden.IN1" dx1="2093.33"/>
+			<Connection Source="Lernen.Remaining" Destination="Laeuft.IN1" dx1="2060"/>
+			<Connection Source="Lernen.Pressure" Destination="Druck.IN" dx1="1993.33"/>
 			<Connection Source="Druck.OUT" Destination="Druck_bar.IN1"/>
 			<Connection Source="Gefunden.OUT" Destination="DigitalOutput_Q1_AX.OUT"/>
 			<Connection Source="Laeuft.OUT" Destination="DigitalOutput_Q2_AX.OUT"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT"/>
-			<Connection Source="DigitalOutput_Q2_AX.AX_OUT" Destination="DigitalOutput_Q2.OUT"/>
+			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT" dx1="786.67"/>
+			<Connection Source="DigitalOutput_Q2_AX.AX_OUT" Destination="DigitalOutput_Q2.OUT" dx1="786.67"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

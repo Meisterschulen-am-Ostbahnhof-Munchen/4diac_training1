@@ -39,39 +39,39 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="DigitalOutput_Q2_AX" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-8000" y="6000">
+		<FB Name="DigitalOutput_Q2_AX" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-7000" y="2900">
 		</FB>
-		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = BLE scannt" x="-5500" y="6000">
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = BLE scannt" x="-4500" y="2900">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q2"/>
 		</FB>
-		<Comment Comment="Ein Reifendrucksensor (TPMS_SENSOR, BLE_MODE, logiBUS_tpms).&#10;BLE_MODE schaltet nach INITO das BLE an. TPMS_SENSOR hört auf den Sensor mit der ID vom Aufkleber (hier 215338).&#10;IND bei jedem Paket des Sensors. E_CYCLE fragt alle 5 s mit REQ nach, damit Age auch ohne Paket weiterläuft.&#10;Druck_bar.OUT = Druck in bar (Pressure in Pa / 100000). Watch: Temp (°C), Battery (%), RSSI (dBm), Age.&#10;Q1 an = Alarm: Leak gemeldet oder seit über 60 s kein Paket (verloren). Nicht kürzer als 60 s, Pausen von 40-50 s sind normal.&#10;Q2 an = BLE scannt. Watch STATUS an Ble und Sensor, dort stehen z. B. 'no license' oder 'BLE is off'.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS 'switch to WiFi mode 0 or 1 first'.&#10;Weiter: 169 vier Räder, 176 Sensor anlernen." x="-12000" y="-2800" width="12000" height="2200"/>
+		<Comment Comment="Ein Reifendrucksensor (TPMS_SENSOR, BLE_MODE, logiBUS_tpms).&#10;BLE_MODE schaltet nach INITO das BLE an. TPMS_SENSOR hört auf den Sensor mit der ID vom Aufkleber (hier 215338).&#10;IND bei jedem Paket des Sensors. E_CYCLE fragt alle 5 s mit REQ nach, damit Age auch ohne Paket weiterläuft.&#10;Druck_bar.OUT = Druck in bar (Pressure in Pa / 100000). Watch: Temp (°C), Battery (%), RSSI (dBm), Age.&#10;Q1 an = Alarm: Leak gemeldet oder seit über 60 s kein Paket (verloren). Nicht kürzer als 60 s, Pausen von 40-50 s sind normal.&#10;Q2 an = BLE scannt. Watch STATUS an Ble und Sensor, dort stehen z. B. &apos;no license&apos; oder &apos;BLE is off&apos;.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS &apos;switch to WiFi mode 0 or 1 first&apos;.&#10;Weiter: 169 vier Räder, 176 Sensor anlernen." x="-12000" y="-2800" width="12000" height="2200"/>
 		<EventConnections>
-			<Connection Source="Ble.INITO" Destination="Ble.REQ"/>
-			<Connection Source="Ble.IND" Destination="DigitalOutput_Q2_AX.REQ"/>
-			<Connection Source="Ble.CNF" Destination="DigitalOutput_Q2_AX.REQ"/>
-			<Connection Source="Sensor.INITO" Destination="Zyklus.START"/>
-			<Connection Source="Zyklus.EO" Destination="Sensor.REQ"/>
-			<Connection Source="Sensor.IND" Destination="Druck.REQ"/>
-			<Connection Source="Sensor.IND" Destination="Verloren.REQ"/>
-			<Connection Source="Sensor.CNF" Destination="Druck.REQ"/>
-			<Connection Source="Sensor.CNF" Destination="Verloren.REQ"/>
+			<Connection Source="Ble.INITO" Destination="Ble.REQ" dx1="66.67" dx2="66.67" dy="-226.67"/>
+			<Connection Source="Ble.IND" Destination="DigitalOutput_Q2_AX.REQ" dx1="1586.67"/>
+			<Connection Source="Ble.CNF" Destination="DigitalOutput_Q2_AX.REQ" dx1="1586.67"/>
+			<Connection Source="Sensor.INITO" Destination="Zyklus.START" dx1="66.67" dx2="66.67" dy="2046.67"/>
+			<Connection Source="Zyklus.EO" Destination="Sensor.REQ" dx1="1800"/>
+			<Connection Source="Sensor.IND" Destination="Druck.REQ" dx1="1353.33"/>
+			<Connection Source="Sensor.IND" Destination="Verloren.REQ" dx1="1320"/>
+			<Connection Source="Sensor.CNF" Destination="Druck.REQ" dx1="1353.33"/>
+			<Connection Source="Sensor.CNF" Destination="Verloren.REQ" dx1="1320"/>
 			<Connection Source="Druck.CNF" Destination="Druck_bar.REQ"/>
 			<Connection Source="Verloren.CNF" Destination="Alarm.REQ"/>
 			<Connection Source="Alarm.CNF" Destination="DigitalOutput_Q1_AX.REQ"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Sensor.Pressure" Destination="Druck.IN"/>
+			<Connection Source="Sensor.Pressure" Destination="Druck.IN" dx1="1386.67"/>
 			<Connection Source="Druck.OUT" Destination="Druck_bar.IN1"/>
-			<Connection Source="Sensor.Age" Destination="Verloren.IN1"/>
+			<Connection Source="Sensor.Age" Destination="Verloren.IN1" dx1="1286.67"/>
 			<Connection Source="Verloren.OUT" Destination="Alarm.IN1"/>
-			<Connection Source="Sensor.Leak" Destination="Alarm.IN2"/>
+			<Connection Source="Sensor.Leak" Destination="Alarm.IN2" dx1="4173.33"/>
 			<Connection Source="Alarm.OUT" Destination="DigitalOutput_Q1_AX.OUT"/>
-			<Connection Source="Ble.Scanning" Destination="DigitalOutput_Q2_AX.OUT"/>
+			<Connection Source="Ble.Scanning" Destination="DigitalOutput_Q2_AX.OUT" dx1="1553.33"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT"/>
-			<Connection Source="DigitalOutput_Q2_AX.AX_OUT" Destination="DigitalOutput_Q2.OUT"/>
+			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT" dx1="786.67"/>
+			<Connection Source="DigitalOutput_Q2_AX.AX_OUT" Destination="DigitalOutput_Q2.OUT" dx1="786.67"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

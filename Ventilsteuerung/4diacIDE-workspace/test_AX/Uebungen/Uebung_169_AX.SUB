@@ -89,77 +89,77 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q2"/>
 		</FB>
-		<Comment Comment="Vier Räder (TPMS_SENSOR, logiBUS_tpms). Wie Übung 168, aber mit vier Sensoren.&#10;Die erste Ziffer der ID ist die Radposition: 1 = vorn links (215338), 2 = vorn rechts (215426), 3 = hinten links (31530B), 4 = hinten rechts (415BB3).&#10;Pro Rad: Druck_bar_n.OUT = Druck in bar, Alarm_n.OUT = Leak oder seit über 60 s kein Paket.&#10;Q1 an = Sammelalarm, mindestens ein Rad meldet Alarm. Q2 an = BLE scannt. E_CYCLE fragt alle 5 s alle vier Sensoren ab.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS 'switch to WiFi mode 0 or 1 first'." x="-12000" y="-2800" width="12000" height="2200"/>
+		<Comment Comment="Vier Räder (TPMS_SENSOR, logiBUS_tpms). Wie Übung 168, aber mit vier Sensoren.&#10;Die erste Ziffer der ID ist die Radposition: 1 = vorn links (215338), 2 = vorn rechts (215426), 3 = hinten links (31530B), 4 = hinten rechts (415BB3).&#10;Pro Rad: Druck_bar_n.OUT = Druck in bar, Alarm_n.OUT = Leak oder seit über 60 s kein Paket.&#10;Q1 an = Sammelalarm, mindestens ein Rad meldet Alarm. Q2 an = BLE scannt. E_CYCLE fragt alle 5 s alle vier Sensoren ab.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS &apos;switch to WiFi mode 0 or 1 first&apos;." x="-12000" y="-2800" width="12000" height="2200"/>
 		<EventConnections>
-			<Connection Source="Ble.INITO" Destination="Ble.REQ"/>
-			<Connection Source="Ble.IND" Destination="DigitalOutput_Q2_AX.REQ"/>
-			<Connection Source="Ble.CNF" Destination="DigitalOutput_Q2_AX.REQ"/>
-			<Connection Source="Rad1.INITO" Destination="Zyklus.START"/>
-			<Connection Source="Rad1.IND" Destination="Druck_1.REQ"/>
-			<Connection Source="Rad1.IND" Destination="Verloren_1.REQ"/>
-			<Connection Source="Rad1.CNF" Destination="Druck_1.REQ"/>
-			<Connection Source="Rad1.CNF" Destination="Verloren_1.REQ"/>
+			<Connection Source="Ble.INITO" Destination="Ble.REQ" dx1="66.67" dx2="66.67" dy="-226.67"/>
+			<Connection Source="Ble.IND" Destination="DigitalOutput_Q2_AX.REQ" dx1="100" dx2="66.67" dy="8420"/>
+			<Connection Source="Ble.CNF" Destination="DigitalOutput_Q2_AX.REQ" dx1="100" dx2="66.67" dy="8526.67"/>
+			<Connection Source="Rad1.INITO" Destination="Zyklus.START" dx1="66.67" dx2="66.67" dy="2046.67"/>
+			<Connection Source="Rad1.IND" Destination="Druck_1.REQ" dx1="1353.33"/>
+			<Connection Source="Rad1.IND" Destination="Verloren_1.REQ" dx1="1320"/>
+			<Connection Source="Rad1.CNF" Destination="Druck_1.REQ" dx1="1353.33"/>
+			<Connection Source="Rad1.CNF" Destination="Verloren_1.REQ" dx1="1320"/>
 			<Connection Source="Druck_1.CNF" Destination="Druck_bar_1.REQ"/>
 			<Connection Source="Verloren_1.CNF" Destination="Alarm_1.REQ"/>
-			<Connection Source="Zyklus.EO" Destination="Rad1.REQ"/>
-			<Connection Source="Alarm_1.CNF" Destination="Sammelalarm.REQ"/>
-			<Connection Source="Rad2.IND" Destination="Druck_2.REQ"/>
-			<Connection Source="Rad2.IND" Destination="Verloren_2.REQ"/>
-			<Connection Source="Rad2.CNF" Destination="Druck_2.REQ"/>
-			<Connection Source="Rad2.CNF" Destination="Verloren_2.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad1.REQ" dx1="1766.67"/>
+			<Connection Source="Alarm_1.CNF" Destination="Sammelalarm.REQ" dx1="1380"/>
+			<Connection Source="Rad2.IND" Destination="Druck_2.REQ" dx1="1360"/>
+			<Connection Source="Rad2.IND" Destination="Verloren_2.REQ" dx1="1326.67"/>
+			<Connection Source="Rad2.CNF" Destination="Druck_2.REQ" dx1="1360"/>
+			<Connection Source="Rad2.CNF" Destination="Verloren_2.REQ" dx1="1326.67"/>
 			<Connection Source="Druck_2.CNF" Destination="Druck_bar_2.REQ"/>
 			<Connection Source="Verloren_2.CNF" Destination="Alarm_2.REQ"/>
-			<Connection Source="Zyklus.EO" Destination="Rad2.REQ"/>
-			<Connection Source="Alarm_2.CNF" Destination="Sammelalarm.REQ"/>
-			<Connection Source="Rad3.IND" Destination="Druck_3.REQ"/>
-			<Connection Source="Rad3.IND" Destination="Verloren_3.REQ"/>
-			<Connection Source="Rad3.CNF" Destination="Druck_3.REQ"/>
-			<Connection Source="Rad3.CNF" Destination="Verloren_3.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad2.REQ" dx1="1680"/>
+			<Connection Source="Alarm_2.CNF" Destination="Sammelalarm.REQ" dx1="1353.33"/>
+			<Connection Source="Rad3.IND" Destination="Druck_3.REQ" dx1="1360"/>
+			<Connection Source="Rad3.IND" Destination="Verloren_3.REQ" dx1="1326.67"/>
+			<Connection Source="Rad3.CNF" Destination="Druck_3.REQ" dx1="1360"/>
+			<Connection Source="Rad3.CNF" Destination="Verloren_3.REQ" dx1="1326.67"/>
 			<Connection Source="Druck_3.CNF" Destination="Druck_bar_3.REQ"/>
 			<Connection Source="Verloren_3.CNF" Destination="Alarm_3.REQ"/>
-			<Connection Source="Zyklus.EO" Destination="Rad3.REQ"/>
-			<Connection Source="Alarm_3.CNF" Destination="Sammelalarm.REQ"/>
-			<Connection Source="Rad4.IND" Destination="Druck_4.REQ"/>
-			<Connection Source="Rad4.IND" Destination="Verloren_4.REQ"/>
-			<Connection Source="Rad4.CNF" Destination="Druck_4.REQ"/>
-			<Connection Source="Rad4.CNF" Destination="Verloren_4.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad3.REQ" dx1="1680"/>
+			<Connection Source="Alarm_3.CNF" Destination="Sammelalarm.REQ" dx1="1353.33"/>
+			<Connection Source="Rad4.IND" Destination="Druck_4.REQ" dx1="1360"/>
+			<Connection Source="Rad4.IND" Destination="Verloren_4.REQ" dx1="1326.67"/>
+			<Connection Source="Rad4.CNF" Destination="Druck_4.REQ" dx1="1360"/>
+			<Connection Source="Rad4.CNF" Destination="Verloren_4.REQ" dx1="1326.67"/>
 			<Connection Source="Druck_4.CNF" Destination="Druck_bar_4.REQ"/>
 			<Connection Source="Verloren_4.CNF" Destination="Alarm_4.REQ"/>
-			<Connection Source="Zyklus.EO" Destination="Rad4.REQ"/>
-			<Connection Source="Alarm_4.CNF" Destination="Sammelalarm.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad4.REQ" dx1="1680"/>
+			<Connection Source="Alarm_4.CNF" Destination="Sammelalarm.REQ" dx1="1353.33"/>
 			<Connection Source="Sammelalarm.CNF" Destination="DigitalOutput_Q1_AX.REQ"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Rad1.Pressure" Destination="Druck_1.IN"/>
+			<Connection Source="Rad1.Pressure" Destination="Druck_1.IN" dx1="1386.67"/>
 			<Connection Source="Druck_1.OUT" Destination="Druck_bar_1.IN1"/>
-			<Connection Source="Rad1.Age" Destination="Verloren_1.IN1"/>
+			<Connection Source="Rad1.Age" Destination="Verloren_1.IN1" dx1="1286.67"/>
 			<Connection Source="Verloren_1.OUT" Destination="Alarm_1.IN1"/>
-			<Connection Source="Rad1.Leak" Destination="Alarm_1.IN2"/>
-			<Connection Source="Alarm_1.OUT" Destination="Sammelalarm.IN1"/>
-			<Connection Source="Rad2.Pressure" Destination="Druck_2.IN"/>
+			<Connection Source="Rad1.Leak" Destination="Alarm_1.IN2" dx1="4173.33"/>
+			<Connection Source="Alarm_1.OUT" Destination="Sammelalarm.IN1" dx1="1320"/>
+			<Connection Source="Rad2.Pressure" Destination="Druck_2.IN" dx1="1360"/>
 			<Connection Source="Druck_2.OUT" Destination="Druck_bar_2.IN1"/>
-			<Connection Source="Rad2.Age" Destination="Verloren_2.IN1"/>
+			<Connection Source="Rad2.Age" Destination="Verloren_2.IN1" dx1="1293.33"/>
 			<Connection Source="Verloren_2.OUT" Destination="Alarm_2.IN1"/>
-			<Connection Source="Rad2.Leak" Destination="Alarm_2.IN2"/>
-			<Connection Source="Alarm_2.OUT" Destination="Sammelalarm.IN2"/>
-			<Connection Source="Rad3.Pressure" Destination="Druck_3.IN"/>
+			<Connection Source="Rad2.Leak" Destination="Alarm_2.IN2" dx1="4173.33"/>
+			<Connection Source="Alarm_2.OUT" Destination="Sammelalarm.IN2" dx1="1386.67"/>
+			<Connection Source="Rad3.Pressure" Destination="Druck_3.IN" dx1="1360"/>
 			<Connection Source="Druck_3.OUT" Destination="Druck_bar_3.IN1"/>
-			<Connection Source="Rad3.Age" Destination="Verloren_3.IN1"/>
+			<Connection Source="Rad3.Age" Destination="Verloren_3.IN1" dx1="1293.33"/>
 			<Connection Source="Verloren_3.OUT" Destination="Alarm_3.IN1"/>
-			<Connection Source="Rad3.Leak" Destination="Alarm_3.IN2"/>
-			<Connection Source="Alarm_3.OUT" Destination="Sammelalarm.IN3"/>
-			<Connection Source="Rad4.Pressure" Destination="Druck_4.IN"/>
+			<Connection Source="Rad3.Leak" Destination="Alarm_3.IN2" dx1="4173.33"/>
+			<Connection Source="Alarm_3.OUT" Destination="Sammelalarm.IN3" dx1="1420"/>
+			<Connection Source="Rad4.Pressure" Destination="Druck_4.IN" dx1="1360"/>
 			<Connection Source="Druck_4.OUT" Destination="Druck_bar_4.IN1"/>
-			<Connection Source="Rad4.Age" Destination="Verloren_4.IN1"/>
+			<Connection Source="Rad4.Age" Destination="Verloren_4.IN1" dx1="1293.33"/>
 			<Connection Source="Verloren_4.OUT" Destination="Alarm_4.IN1"/>
-			<Connection Source="Rad4.Leak" Destination="Alarm_4.IN2"/>
-			<Connection Source="Alarm_4.OUT" Destination="Sammelalarm.IN4"/>
+			<Connection Source="Rad4.Leak" Destination="Alarm_4.IN2" dx1="4173.33"/>
+			<Connection Source="Alarm_4.OUT" Destination="Sammelalarm.IN4" dx1="1453.33"/>
 			<Connection Source="Sammelalarm.OUT" Destination="DigitalOutput_Q1_AX.OUT"/>
-			<Connection Source="Ble.Scanning" Destination="DigitalOutput_Q2_AX.OUT"/>
+			<Connection Source="Ble.Scanning" Destination="DigitalOutput_Q2_AX.OUT" dx1="66.67" dx2="100" dy="7960"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT"/>
-			<Connection Source="DigitalOutput_Q2_AX.AX_OUT" Destination="DigitalOutput_Q2.OUT"/>
+			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT" dx1="786.67"/>
+			<Connection Source="DigitalOutput_Q2_AX.AX_OUT" Destination="DigitalOutput_Q2.OUT" dx1="786.67"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
