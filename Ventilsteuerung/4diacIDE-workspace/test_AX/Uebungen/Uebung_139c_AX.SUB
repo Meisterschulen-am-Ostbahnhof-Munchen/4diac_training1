@@ -42,7 +42,8 @@
 		</FB>
 		<FB Name="F_BYTES_TO_STRING" Type="logiBUS::utils::dyn_arr::F_BYTES_TO_STRING" x="0" y="3700">
 		</FB>
-		<FB Name="PUBLISH_TEXT" Type="iec61499::net::PUBLISH_1" x="2300" y="3700">
+		<FB Name="PUBLISH_TEXT_S" Type="adapter::conversion::unidirectional::AIS_STRING_TO_S" x="1500" y="3700"/>
+		<FB Name="PUBLISH_TEXT" Type="adapter::net::AIS_PUBLISH_1" x="2300" y="3700">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="ID" Value="U139_TEXT_WRITE"/>
 		</FB>
@@ -55,7 +56,7 @@
 			<Connection Source="INIT_ARR_0256_BYTE.INITO" Destination="AlPgnRxNew_TP.INIT"/>
 			<Connection Source="NetEv2NetEv.CNF" Destination="AlPgnRxNew_TP.install"/>
 			<Connection Source="AlPgnRxNew_TP.IND" Destination="F_BYTES_TO_STRING.REQ"/>
-			<Connection Source="F_BYTES_TO_STRING.CNF" Destination="PUBLISH_TEXT.REQ"/>
+			<Connection Source="F_BYTES_TO_STRING.CNF" Destination="PUBLISH_TEXT_S.REQ"/>
 			<Connection Source="AlPgnRxNew_TP.installO" Destination="NmGetCfInfo_1.RSP">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
@@ -78,8 +79,11 @@
 			<Connection Source="INIT_ARR_0256_BYTE.D1" Destination="AlPgnRxNew_TP.Data"/>
 			<Connection Source="AlPgnRxNew_TP.u16DaSize" Destination="F_BYTES_TO_STRING.SIZE"/>
 			<Connection Source="AlPgnRxNew_TP.Data" Destination="F_BYTES_TO_STRING.DATA"/>
-			<Connection Source="F_BYTES_TO_STRING." Destination="PUBLISH_TEXT.SD_1"/>
+			<Connection Source="F_BYTES_TO_STRING." Destination="PUBLISH_TEXT_S.OUT"/>
 			<Connection Source="STRUCT_DEMUX_5.eNetEvent" Destination="NetEv_Install.eNetEvent"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="PUBLISH_TEXT_S.AIS_OUT" Destination="PUBLISH_TEXT.IN"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
