@@ -50,20 +50,20 @@
 		<Comment Comment="Kommando an die Partner senden (CTIS_LINK_SPLIT, logiBUS_ctis).&#10;Nach INITO schickt SET einmal den eigenen Stand mit VtActivated = TRUE. Ohne das nimmt die Gegenseite keine Befehle an: Befehle gehen nur durch, wenn BEIDE Seiten VtActivated haben.&#10;I1 Klick: Straße (Command 1), I2: Feld (2), I3: Stopp (3). E_MUX_4 liefert die Nummer als K, jeder Klick schickt ein CMD.&#10;Ein Befehl geht als Impuls in einer Nachricht raus (Takt 200 ms). Kommt vor dem Senden ein neuer Befehl, ersetzt er den alten.&#10;Q1 an = Partner 1 online. Auf dem anderen Board Übung 183 laden, dort kommt der Befehl als RCMD an.&#10;Einstellen (danach neu starten): /data/functionalities.ini [ctis_link] enabled = 1, max_peers = 2.&#10;/data/device.ini [ControlFunction01]: Function = 38 (Vorgabe 128 ändern), Function_instance = 0, Manufacturer_code = 1116, Device_class = 1 Traktor, 11 Anhänger, 13 CompCon. Keine Lizenz nötig.&#10;Test mit zwei Boards an CAN1 (ISOBUS): A Device_class 1, B Device_class 11." x="-12000" y="-2800" width="12000" height="2200"/>
 		<EventConnections>
 			<Connection Source="Link.INITO" Destination="Split.SET"/>
-			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Befehl.EI2"/>
-			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Befehl.EI3"/>
-			<Connection Source="DigitalInput_CLK_I3.IND" Destination="Befehl.EI4"/>
+			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Befehl.EI2" dx1="1286.67"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Befehl.EI3" dx1="1273.33"/>
+			<Connection Source="DigitalInput_CLK_I3.IND" Destination="Befehl.EI4" dx1="1306.67"/>
 			<Connection Source="Befehl.EO" Destination="Command.REQ"/>
-			<Connection Source="Command.CNF" Destination="Split.CMD"/>
-			<Connection Source="Split.PEER" Destination="DigitalOutput_Q1.REQ"/>
+			<Connection Source="Command.CNF" Destination="Split.CMD" dx1="1226.67"/>
+			<Connection Source="Split.PEER" Destination="DigitalOutput_Q1.REQ" dx1="1373.33"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Befehl.K" Destination="Command.IN"/>
-			<Connection Source="Command.OUT" Destination="Split.Command"/>
-			<Connection Source="Split.Online1" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="Befehl.K" Destination="Command.IN" dx1="1180"/>
+			<Connection Source="Command.OUT" Destination="Split.Command" dx1="1260"/>
+			<Connection Source="Split.Online1" Destination="DigitalOutput_Q1.OUT" dx1="1373.33"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="Link.CTIS" Destination="Split.CTIS"/>
+			<Connection Source="Link.CTIS" Destination="Split.CTIS" dx1="4633.33"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

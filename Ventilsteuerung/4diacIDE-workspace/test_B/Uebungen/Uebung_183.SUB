@@ -45,34 +45,34 @@
 		<Comment Comment="Kommando der Partner empfangen (CTIS_LINK_SPLIT, logiBUS_ctis). Gegenstück zu Übung 182 auf dem anderen Board.&#10;RCMD kommt nur bei einem geprüften Befehl (Flanke, beide Seiten VtActivated). RCommand: 1 Straße, 2 Feld, 3 Stopp. RSlot (Watch) = Partner 1 oder 2.&#10;E_DEMUX_4 verteilt den Befehl, je ein E_SR merkt ihn: Q1 an = Straße, Q2 an = Feld, Q3 an = Stopp.&#10;Den eigenen Zustand meldet SET bei jeder Änderung: PumpUp = Straße, PumpDown = Feld. Die Firmware sendet den letzten Stand alle 200 ms weiter, die Gegenseite sieht ihn in PumpUp1/PumpDown1.&#10;Nach INITO schickt SET einmal VtActivated = TRUE.&#10;Einstellen (danach neu starten): /data/functionalities.ini [ctis_link] enabled = 1, max_peers = 2.&#10;/data/device.ini [ControlFunction01]: Function = 38 (Vorgabe 128 ändern), Function_instance = 0, Manufacturer_code = 1116, Device_class = 1 Traktor, 11 Anhänger, 13 CompCon. Keine Lizenz nötig.&#10;Test mit zwei Boards an CAN1 (ISOBUS): A Device_class 1, B Device_class 11." x="-12000" y="-2800" width="12000" height="2200"/>
 		<EventConnections>
 			<Connection Source="Link.INITO" Destination="Split.SET"/>
-			<Connection Source="Split.RCMD" Destination="RCommand.REQ"/>
+			<Connection Source="Split.RCMD" Destination="RCommand.REQ" dx1="100" dx2="66.67" dy="2540"/>
 			<Connection Source="RCommand.CNF" Destination="Verteilen.EI"/>
-			<Connection Source="Verteilen.EO2" Destination="Strasse.S"/>
-			<Connection Source="Verteilen.EO2" Destination="Feld.R"/>
-			<Connection Source="Verteilen.EO2" Destination="Stopp.R"/>
-			<Connection Source="Verteilen.EO3" Destination="Feld.S"/>
-			<Connection Source="Verteilen.EO3" Destination="Strasse.R"/>
-			<Connection Source="Verteilen.EO3" Destination="Stopp.R"/>
-			<Connection Source="Verteilen.EO4" Destination="Stopp.S"/>
-			<Connection Source="Verteilen.EO4" Destination="Strasse.R"/>
-			<Connection Source="Verteilen.EO4" Destination="Feld.R"/>
-			<Connection Source="Strasse.EO" Destination="DigitalOutput_Q1.REQ"/>
-			<Connection Source="Feld.EO" Destination="DigitalOutput_Q2.REQ"/>
-			<Connection Source="Stopp.EO" Destination="DigitalOutput_Q3.REQ"/>
-			<Connection Source="Strasse.EO" Destination="Split.SET"/>
-			<Connection Source="Feld.EO" Destination="Split.SET"/>
+			<Connection Source="Verteilen.EO2" Destination="Strasse.S" dx1="880"/>
+			<Connection Source="Verteilen.EO2" Destination="Feld.R" dx1="873.33"/>
+			<Connection Source="Verteilen.EO2" Destination="Stopp.R" dx1="873.33"/>
+			<Connection Source="Verteilen.EO3" Destination="Feld.S" dx1="873.33"/>
+			<Connection Source="Verteilen.EO3" Destination="Strasse.R" dx1="906.67"/>
+			<Connection Source="Verteilen.EO3" Destination="Stopp.R" dx1="873.33"/>
+			<Connection Source="Verteilen.EO4" Destination="Stopp.S" dx1="873.33"/>
+			<Connection Source="Verteilen.EO4" Destination="Strasse.R" dx1="906.67"/>
+			<Connection Source="Verteilen.EO4" Destination="Feld.R" dx1="873.33"/>
+			<Connection Source="Strasse.EO" Destination="DigitalOutput_Q1.REQ" dx1="1246.67"/>
+			<Connection Source="Feld.EO" Destination="DigitalOutput_Q2.REQ" dx1="1246.67"/>
+			<Connection Source="Stopp.EO" Destination="DigitalOutput_Q3.REQ" dx1="1246.67"/>
+			<Connection Source="Strasse.EO" Destination="Split.SET" dx1="66.67" dx2="133.33" dy="-420"/>
+			<Connection Source="Feld.EO" Destination="Split.SET" dx1="66.67" dx2="133.33" dy="-2920"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Split.RCommand" Destination="RCommand.IN"/>
-			<Connection Source="RCommand.OUT" Destination="Verteilen.K"/>
-			<Connection Source="Strasse.Q" Destination="DigitalOutput_Q1.OUT"/>
-			<Connection Source="Feld.Q" Destination="DigitalOutput_Q2.OUT"/>
-			<Connection Source="Stopp.Q" Destination="DigitalOutput_Q3.OUT"/>
-			<Connection Source="Strasse.Q" Destination="Split.PumpUp"/>
-			<Connection Source="Feld.Q" Destination="Split.PumpDown"/>
+			<Connection Source="Split.RCommand" Destination="RCommand.IN" dx1="66.67" dx2="100" dy="586.67"/>
+			<Connection Source="RCommand.OUT" Destination="Verteilen.K" dx1="493.33"/>
+			<Connection Source="Strasse.Q" Destination="DigitalOutput_Q1.OUT" dx1="1246.67"/>
+			<Connection Source="Feld.Q" Destination="DigitalOutput_Q2.OUT" dx1="1246.67"/>
+			<Connection Source="Stopp.Q" Destination="DigitalOutput_Q3.OUT" dx1="1246.67"/>
+			<Connection Source="Strasse.Q" Destination="Split.PumpUp" dx1="100" dx2="100" dy="-773.33"/>
+			<Connection Source="Feld.Q" Destination="Split.PumpDown" dx1="133.33" dx2="66.67" dy="-3306.67"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="Link.CTIS" Destination="Split.CTIS"/>
+			<Connection Source="Link.CTIS" Destination="Split.CTIS" dx1="1633.33"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

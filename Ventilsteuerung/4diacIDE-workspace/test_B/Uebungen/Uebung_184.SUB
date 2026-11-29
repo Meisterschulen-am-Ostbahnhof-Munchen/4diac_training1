@@ -45,23 +45,23 @@
 		<Comment Comment="Kompressor anfordern (CompCon, logiBUS_ctis). Dieselbe Übung auf beiden Boards, die Rolle kommt aus device.ini.&#10;Board A als CompCon (Device_class = 13): Q1 an = Kompressor laufen lassen, sobald Partner 1 oder 2 Compressor meldet.&#10;Board B als Ventilknoten (Device_class 1 oder 11): I4 Klick schaltet die eigene Anforderung um (SET.Compressor). Q2 an = Partner 1 ist das CompCon (DevClass1 = 13).&#10;Es gibt keine eigene Kompressor-Nachricht: CompCon ist ein normaler CTIS-Partner mit Device Class 13.&#10;Einstellen (danach neu starten): /data/functionalities.ini [ctis_link] enabled = 1, max_peers = 2.&#10;/data/device.ini [ControlFunction01]: Function = 38 (Vorgabe 128 ändern), Function_instance = 0, Manufacturer_code = 1116, Device_class = 1 Traktor, 11 Anhänger, 13 CompCon. Keine Lizenz nötig.&#10;Test mit zwei Boards an CAN1 (ISOBUS): A Device_class 1, B Device_class 11." x="-12000" y="-2800" width="12000" height="2200"/>
 		<EventConnections>
 			<Connection Source="Link.INITO" Destination="Split.SET"/>
-			<Connection Source="DigitalInput_CLK_I4.IND" Destination="Anfordern.CLK"/>
-			<Connection Source="Anfordern.EO" Destination="Split.SET"/>
+			<Connection Source="DigitalInput_CLK_I4.IND" Destination="Anfordern.CLK" dx1="1540"/>
+			<Connection Source="Anfordern.EO" Destination="Split.SET" dx1="2686.67"/>
 			<Connection Source="Split.PEER" Destination="Kompressor.REQ"/>
-			<Connection Source="Split.PEER" Destination="Ist_CompCon.REQ"/>
-			<Connection Source="Kompressor.CNF" Destination="DigitalOutput_Q1.REQ"/>
-			<Connection Source="Ist_CompCon.CNF" Destination="DigitalOutput_Q2.REQ"/>
+			<Connection Source="Split.PEER" Destination="Ist_CompCon.REQ" dx1="1360"/>
+			<Connection Source="Kompressor.CNF" Destination="DigitalOutput_Q1.REQ" dx1="1126.67"/>
+			<Connection Source="Ist_CompCon.CNF" Destination="DigitalOutput_Q2.REQ" dx1="1220"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Anfordern.Q" Destination="Split.Compressor"/>
-			<Connection Source="Split.Compressor1" Destination="Kompressor.IN1"/>
-			<Connection Source="Split.Compressor2" Destination="Kompressor.IN2"/>
-			<Connection Source="Split.DevClass1" Destination="Ist_CompCon.IN1"/>
-			<Connection Source="Kompressor.OUT" Destination="DigitalOutput_Q1.OUT"/>
-			<Connection Source="Ist_CompCon.OUT" Destination="DigitalOutput_Q2.OUT"/>
+			<Connection Source="Anfordern.Q" Destination="Split.Compressor" dx1="2720"/>
+			<Connection Source="Split.Compressor1" Destination="Kompressor.IN1" dx1="1393.33"/>
+			<Connection Source="Split.Compressor2" Destination="Kompressor.IN2" dx1="1426.67"/>
+			<Connection Source="Split.DevClass1" Destination="Ist_CompCon.IN1" dx1="1326.67"/>
+			<Connection Source="Kompressor.OUT" Destination="DigitalOutput_Q1.OUT" dx1="1126.67"/>
+			<Connection Source="Ist_CompCon.OUT" Destination="DigitalOutput_Q2.OUT" dx1="1220"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="Link.CTIS" Destination="Split.CTIS"/>
+			<Connection Source="Link.CTIS" Destination="Split.CTIS" dx1="4633.33"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
