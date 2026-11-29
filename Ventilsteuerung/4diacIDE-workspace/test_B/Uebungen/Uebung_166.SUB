@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_166" Comment="Übung zu WIFI_AP und WIFI_MODE: eigener Access Point">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-27" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I1"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I2"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_SINGLE_CLICK"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="DigitalInput_CLK_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="AccessPoint" Type="logiBUS::wifi::WIFI_AP" Comment="SSID, Passwort, Kanal" x="-8500" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="SSID" Value="'logiBUS_Uebung'"/>
+			<Parameter Name="Password" Value="'logibus2026'"/>
+			<Parameter Name="Channel" Value="1"/>
+			<Parameter Name="MaxClients" Value="4"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="Modus_AP" Type="logiBUS::wifi::WIFI_MODE" Comment="Mode 2 = AP" x="-4500" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Mode" Value="2"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="4000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Modus_Aus" Type="logiBUS::wifi::WIFI_MODE" Comment="Mode 0 = WLAN aus" x="-4500" y="4000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Mode" Value="0"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="Status" Type="logiBUS::wifi::WIFI_STATUS" x="-9000" y="8000">
+			<Parameter Name="QI" Value="TRUE"/>
+		</FB>
+		<FB Name="AP_belegt" Type="iec61131::comparison::F_GT" Comment="ApClients &gt; 0?" x="-5000" y="8000">
+			<Parameter Name="IN2" Value="USINT#0"/>
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Gerät verbunden" x="-2000" y="8000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<Comment Comment="Eigener Access Point (WIFI_AP, WIFI_MODE, logiBUS_wifi).&#10;I1 Klick: WIFI_AP übernimmt SSID 'logiBUS_Uebung', Passwort, Kanal 1 und max. 4 Geräte, danach schaltet WIFI_MODE auf Mode 2 (AP).&#10;I2 Klick: WLAN aus (Mode 0). INIT schaltet nichts, erst REQ.&#10;Achtung: Ein Moduswechsel oder DISCONNECT schneidet eine IDE-Verbindung ab, die über dasselbe WLAN läuft.&#10;Q1 an = mindestens ein Gerät verbunden (Handy mit 'logiBUS_Uebung' verbinden). Watch Status: ApIP, ApClients.&#10;Passwort leer = offenes Netz, sonst 8..63 Zeichen. Save = TRUE schreibt nach /data/wlan.ini (bleibt nach Neustart), hier bewusst FALSE.&#10;S3-Board und Trainer20. Board ohne WLAN (P4): QO = FALSE, STATUS 'no WiFi on this board'." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="DigitalInput_CLK_I1.IND" Destination="AccessPoint.REQ"/>
+			<Connection Source="AccessPoint.CNF" Destination="Modus_AP.REQ"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Modus_Aus.REQ"/>
+			<Connection Source="Status.IND" Destination="AP_belegt.REQ"/>
+			<Connection Source="AP_belegt.CNF" Destination="DigitalOutput_Q1.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Status.ApClients" Destination="AP_belegt.IN1"/>
+			<Connection Source="AP_belegt.OUT" Destination="DigitalOutput_Q1.OUT"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>

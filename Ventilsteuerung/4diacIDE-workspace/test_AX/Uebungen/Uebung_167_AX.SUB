@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_167_AX" Comment="Übung zu WIFI_STA: mit einem WLAN verbinden">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-27" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I1"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I2"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_SINGLE_CLICK"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="DigitalInput_CLK_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Modus_APSTA" Type="logiBUS::wifi::WIFI_MODE" Comment="Mode 3 = AP + Station" x="-8500" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Mode" Value="3"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="Station" Type="logiBUS::wifi::WIFI_STA" Comment="SSID und Passwort anpassen" x="-4500" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="SSID" Value="'MeinWLAN'"/>
+			<Parameter Name="Password" Value="'MeinPasswort'"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="4000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="DigitalOutput_Q1_AX" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-500" y="0">
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = verbunden" x="2000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<Comment Comment="Mit einem WLAN verbinden (WIFI_STA, WIFI_MODE, logiBUS_wifi).&#10;Vorher SSID und Password am Baustein Station auf das eigene Netz setzen.&#10;I1 Klick: WIFI_MODE schaltet auf Mode 3 (AP + Station, der Access Point bleibt), dann CONNECT. Q1 an = verbunden und IP erhalten.&#10;Wiederverbinden läuft endlos (Pause 5 s bis 60 s). I2 Klick: DISCONNECT, danach verbindet die Station nicht mehr von selbst.&#10;QO = TRUE bei CNF heißt nur: Auftrag angenommen. Ob die Verbindung steht, melden erst IND, Connected und IP.&#10;CONNECT braucht Mode 1 oder 3. Bei Mode 0 oder 2 zeigt STATUS 'station off'.&#10;Watch: STATUS (auch Abbruchgrund), IP. Save = TRUE merkt SSID und Passwort in /data/wlan.ini.&#10;Achtung: Ein Moduswechsel oder DISCONNECT schneidet eine IDE-Verbindung ab, die über dasselbe WLAN läuft.&#10;S3-Board und Trainer20. Board ohne WLAN (P4): QO = FALSE, STATUS 'no WiFi on this board'." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Modus_APSTA.REQ"/>
+			<Connection Source="Modus_APSTA.CNF" Destination="Station.CONNECT"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Station.DISCONNECT"/>
+			<Connection Source="Station.IND" Destination="DigitalOutput_Q1_AX.REQ"/>
+			<Connection Source="Station.CNF" Destination="DigitalOutput_Q1_AX.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Station.Connected" Destination="DigitalOutput_Q1_AX.OUT"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
