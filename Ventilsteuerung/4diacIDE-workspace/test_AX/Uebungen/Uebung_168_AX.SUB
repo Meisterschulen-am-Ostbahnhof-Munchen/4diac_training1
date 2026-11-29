@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_168_AX" Comment="Übung zu TPMS_SENSOR: ein Reifendrucksensor">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-29" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Ble" Type="logiBUS::tpms::BLE_MODE" Comment="INITO -&gt; REQ schaltet BLE an" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Enable" Value="TRUE"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="Zyklus" Type="iec61499::events::E_CYCLE" Comment="alle 5 s Werte lesen (Age)" x="-12000" y="3000">
+			<Parameter Name="DT" Value="T#5s"/>
+		</FB>
+		<FB Name="Sensor" Type="logiBUS::tpms::TPMS_SENSOR" Comment="ID = Aufkleber des Sensors" x="-8000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="ID" Value="'215338'"/>
+		</FB>
+		<FB Name="Druck" Type="iec61131::conversion::F_UDINT_TO_REAL" Comment="Pa als REAL" x="-4500" y="0">
+		</FB>
+		<FB Name="Druck_bar" Type="iec61131::arithmetic::F_DIV" Comment="Pa / 100000 = bar" x="-2000" y="0">
+			<Parameter Name="IN2" Value="REAL#100000.0"/>
+		</FB>
+		<FB Name="Verloren" Type="iec61131::comparison::F_GT" Comment="Age &gt; 60 s?" x="-4500" y="1500">
+			<Parameter Name="IN2" Value="T#60s"/>
+		</FB>
+		<FB Name="Alarm" Type="iec61131::booleanOperators::OR_BOOL_2" Comment="Leak oder verloren" x="-2000" y="1500">
+		</FB>
+		<FB Name="DigitalOutput_Q1_AX" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="1500" y="1500">
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = Alarm" x="4000" y="1500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalOutput_Q2_AX" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-7000" y="2900">
+		</FB>
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = BLE scannt" x="-4500" y="2900">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q2"/>
+		</FB>
+		<Comment Comment="Ein Reifendrucksensor (TPMS_SENSOR, BLE_MODE, logiBUS_tpms).&#10;BLE_MODE schaltet nach INITO das BLE an. TPMS_SENSOR hört auf den Sensor mit der ID vom Aufkleber (hier 215338).&#10;IND bei jedem Paket des Sensors. E_CYCLE fragt alle 5 s mit REQ nach, damit Age auch ohne Paket weiterläuft.&#10;Druck_bar.OUT = Druck in bar (Pressure in Pa / 100000). Watch: Temp (°C), Battery (%), RSSI (dBm), Age.&#10;Q1 an = Alarm: Leak gemeldet oder seit über 60 s kein Paket (verloren). Nicht kürzer als 60 s, Pausen von 40-50 s sind normal.&#10;Q2 an = BLE scannt. Watch STATUS an Ble und Sensor, dort stehen z. B. &apos;no license&apos; oder &apos;BLE is off&apos;.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS &apos;switch to WiFi mode 0 or 1 first&apos;.&#10;Weiter: 169 vier Räder, 176 Sensor anlernen." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="Ble.INITO" Destination="Ble.REQ" dx1="66.67" dx2="66.67" dy="-226.67"/>
+			<Connection Source="Ble.IND" Destination="DigitalOutput_Q2_AX.REQ" dx1="1586.67"/>
+			<Connection Source="Ble.CNF" Destination="DigitalOutput_Q2_AX.REQ" dx1="1586.67"/>
+			<Connection Source="Sensor.INITO" Destination="Zyklus.START" dx1="66.67" dx2="66.67" dy="2046.67"/>
+			<Connection Source="Zyklus.EO" Destination="Sensor.REQ" dx1="1800"/>
+			<Connection Source="Sensor.IND" Destination="Druck.REQ" dx1="1353.33"/>
+			<Connection Source="Sensor.IND" Destination="Verloren.REQ" dx1="1320"/>
+			<Connection Source="Sensor.CNF" Destination="Druck.REQ" dx1="1353.33"/>
+			<Connection Source="Sensor.CNF" Destination="Verloren.REQ" dx1="1320"/>
+			<Connection Source="Druck.CNF" Destination="Druck_bar.REQ"/>
+			<Connection Source="Verloren.CNF" Destination="Alarm.REQ"/>
+			<Connection Source="Alarm.CNF" Destination="DigitalOutput_Q1_AX.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Sensor.Pressure" Destination="Druck.IN" dx1="1386.67"/>
+			<Connection Source="Druck.OUT" Destination="Druck_bar.IN1"/>
+			<Connection Source="Sensor.Age" Destination="Verloren.IN1" dx1="1286.67"/>
+			<Connection Source="Verloren.OUT" Destination="Alarm.IN1"/>
+			<Connection Source="Sensor.Leak" Destination="Alarm.IN2" dx1="4173.33"/>
+			<Connection Source="Alarm.OUT" Destination="DigitalOutput_Q1_AX.OUT"/>
+			<Connection Source="Ble.Scanning" Destination="DigitalOutput_Q2_AX.OUT" dx1="1553.33"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="DigitalOutput_Q1_AX.AX_OUT" Destination="DigitalOutput_Q1.OUT" dx1="786.67"/>
+			<Connection Source="DigitalOutput_Q2_AX.AX_OUT" Destination="DigitalOutput_Q2.OUT" dx1="786.67"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>

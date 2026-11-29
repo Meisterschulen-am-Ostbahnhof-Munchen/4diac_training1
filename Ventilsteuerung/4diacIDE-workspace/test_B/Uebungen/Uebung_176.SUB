@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_176" Comment="Übung zu TPMS_LEARN: Sensor anlernen">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-29" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I1"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I2"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I3"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_SINGLE_CLICK"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Ble" Type="logiBUS::tpms::BLE_MODE" Comment="INITO -&gt; REQ schaltet BLE an" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Enable" Value="TRUE"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Lernen" Type="logiBUS::tpms::TPMS_LEARN" Comment="Seconds = 60 s anlernen" x="-5000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Seconds" Value="60"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="6000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-12000" y="8000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I3"/>
+			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
+		</FB>
+		<FB Name="Nummer" Type="iec61499::events::E_CTU" Comment="Index des Sensors" x="-9500" y="6000">
+			<Parameter Name="PV" Value="UINT#255"/>
+		</FB>
+		<FB Name="Nr_USINT" Type="iec61131::conversion::F_UINT_TO_USINT" Comment="UINT -&gt; USINT" x="-7500" y="6000">
+		</FB>
+		<FB Name="Gefunden" Type="iec61131::comparison::F_GT" Comment="Count &gt; 0?" x="0" y="3000">
+			<Parameter Name="IN2" Value="USINT#0"/>
+		</FB>
+		<FB Name="Laeuft" Type="iec61131::comparison::F_GT" Comment="Remaining &gt; 0?" x="0" y="5000">
+			<Parameter Name="IN2" Value="UINT#0"/>
+		</FB>
+		<FB Name="Druck" Type="iec61131::conversion::F_UDINT_TO_REAL" Comment="Pa als REAL" x="0" y="7000">
+		</FB>
+		<FB Name="Druck_bar" Type="iec61131::arithmetic::F_DIV" Comment="Pa / 100000 = bar" x="2500" y="7000">
+			<Parameter Name="IN2" Value="REAL#100000.0"/>
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Sensor gefunden" x="3000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Anlernen läuft" x="3000" y="5000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q2"/>
+		</FB>
+		<Comment Comment="Sensor anlernen (TPMS_LEARN, logiBUS_tpms).&#10;I1 Klick: REQ startet das Anlernen für Seconds = 60 s. Q2 an = Anlernen läuft (Remaining &gt; 0).&#10;IND bei jedem neuen, unbekannten Sensor: Count, dazu ID, Pressure, Battery und RSSI des neuesten Sensors. Q1 an = mindestens ein Sensor gefunden.&#10;I2 Klick: nächster Sensor (Index 1, 2, ...), I3 Klick: zurück auf Index 0 (zuerst gesehen). GET antwortet mit CNF.&#10;Druck_bar.OUT = Druck in bar. Die angezeigte ID dann in Übung 168 bei TPMS_SENSOR eintragen.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS 'switch to WiFi mode 0 or 1 first'." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="Ble.INITO" Destination="Ble.REQ"/>
+			<Connection Source="DigitalInput_CLK_I1.IND" Destination="Lernen.REQ"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="Nummer.CU"/>
+			<Connection Source="DigitalInput_CLK_I3.IND" Destination="Nummer.R"/>
+			<Connection Source="Nummer.CUO" Destination="Nr_USINT.REQ"/>
+			<Connection Source="Nummer.RO" Destination="Nr_USINT.REQ"/>
+			<Connection Source="Nr_USINT.CNF" Destination="Lernen.GET"/>
+			<Connection Source="Lernen.IND" Destination="Gefunden.REQ"/>
+			<Connection Source="Lernen.IND" Destination="Laeuft.REQ"/>
+			<Connection Source="Lernen.IND" Destination="Druck.REQ"/>
+			<Connection Source="Lernen.CNF" Destination="Gefunden.REQ"/>
+			<Connection Source="Lernen.CNF" Destination="Laeuft.REQ"/>
+			<Connection Source="Lernen.CNF" Destination="Druck.REQ"/>
+			<Connection Source="Gefunden.CNF" Destination="DigitalOutput_Q1.REQ"/>
+			<Connection Source="Laeuft.CNF" Destination="DigitalOutput_Q2.REQ"/>
+			<Connection Source="Druck.CNF" Destination="Druck_bar.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Nummer.CV" Destination="Nr_USINT.IN"/>
+			<Connection Source="Nr_USINT.OUT" Destination="Lernen.Index"/>
+			<Connection Source="Lernen.Count" Destination="Gefunden.IN1"/>
+			<Connection Source="Lernen.Remaining" Destination="Laeuft.IN1"/>
+			<Connection Source="Lernen.Pressure" Destination="Druck.IN"/>
+			<Connection Source="Druck.OUT" Destination="Druck_bar.IN1"/>
+			<Connection Source="Gefunden.OUT" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="Laeuft.OUT" Destination="DigitalOutput_Q2.OUT"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>

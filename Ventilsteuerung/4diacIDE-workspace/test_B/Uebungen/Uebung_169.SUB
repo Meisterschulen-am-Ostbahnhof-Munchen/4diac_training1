@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_169" Comment="Übung zu TPMS_SENSOR: vier Räder mit Sammelalarm">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-11-29" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Ble" Type="logiBUS::tpms::BLE_MODE" Comment="INITO -&gt; REQ schaltet BLE an" x="-12000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Enable" Value="TRUE"/>
+			<Parameter Name="Save" Value="FALSE"/>
+		</FB>
+		<FB Name="Zyklus" Type="iec61499::events::E_CYCLE" Comment="alle 5 s Werte lesen (Age)" x="-12000" y="3000">
+			<Parameter Name="DT" Value="T#5s"/>
+		</FB>
+		<FB Name="Rad1" Type="logiBUS::tpms::TPMS_SENSOR" Comment="Rad 1 vorn links" x="-8000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="ID" Value="'215338'"/>
+		</FB>
+		<FB Name="Druck_1" Type="iec61131::conversion::F_UDINT_TO_REAL" Comment="Pa als REAL" x="-4500" y="0">
+		</FB>
+		<FB Name="Druck_bar_1" Type="iec61131::arithmetic::F_DIV" Comment="Pa / 100000 = bar" x="-2000" y="0">
+			<Parameter Name="IN2" Value="REAL#100000.0"/>
+		</FB>
+		<FB Name="Verloren_1" Type="iec61131::comparison::F_GT" Comment="Age &gt; 60 s?" x="-4500" y="1500">
+			<Parameter Name="IN2" Value="T#60s"/>
+		</FB>
+		<FB Name="Alarm_1" Type="iec61131::booleanOperators::OR_BOOL_2" Comment="Leak oder verloren" x="-2000" y="1500">
+		</FB>
+		<FB Name="Rad2" Type="logiBUS::tpms::TPMS_SENSOR" Comment="Rad 2 vorn rechts" x="-8000" y="3500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="ID" Value="'215426'"/>
+		</FB>
+		<FB Name="Druck_2" Type="iec61131::conversion::F_UDINT_TO_REAL" Comment="Pa als REAL" x="-4500" y="3500">
+		</FB>
+		<FB Name="Druck_bar_2" Type="iec61131::arithmetic::F_DIV" Comment="Pa / 100000 = bar" x="-2000" y="3500">
+			<Parameter Name="IN2" Value="REAL#100000.0"/>
+		</FB>
+		<FB Name="Verloren_2" Type="iec61131::comparison::F_GT" Comment="Age &gt; 60 s?" x="-4500" y="5000">
+			<Parameter Name="IN2" Value="T#60s"/>
+		</FB>
+		<FB Name="Alarm_2" Type="iec61131::booleanOperators::OR_BOOL_2" Comment="Leak oder verloren" x="-2000" y="5000">
+		</FB>
+		<FB Name="Rad3" Type="logiBUS::tpms::TPMS_SENSOR" Comment="Rad 3 hinten links" x="-8000" y="7000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="ID" Value="'31530B'"/>
+		</FB>
+		<FB Name="Druck_3" Type="iec61131::conversion::F_UDINT_TO_REAL" Comment="Pa als REAL" x="-4500" y="7000">
+		</FB>
+		<FB Name="Druck_bar_3" Type="iec61131::arithmetic::F_DIV" Comment="Pa / 100000 = bar" x="-2000" y="7000">
+			<Parameter Name="IN2" Value="REAL#100000.0"/>
+		</FB>
+		<FB Name="Verloren_3" Type="iec61131::comparison::F_GT" Comment="Age &gt; 60 s?" x="-4500" y="8500">
+			<Parameter Name="IN2" Value="T#60s"/>
+		</FB>
+		<FB Name="Alarm_3" Type="iec61131::booleanOperators::OR_BOOL_2" Comment="Leak oder verloren" x="-2000" y="8500">
+		</FB>
+		<FB Name="Rad4" Type="logiBUS::tpms::TPMS_SENSOR" Comment="Rad 4 hinten rechts" x="-8000" y="10500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="ID" Value="'415BB3'"/>
+		</FB>
+		<FB Name="Druck_4" Type="iec61131::conversion::F_UDINT_TO_REAL" Comment="Pa als REAL" x="-4500" y="10500">
+		</FB>
+		<FB Name="Druck_bar_4" Type="iec61131::arithmetic::F_DIV" Comment="Pa / 100000 = bar" x="-2000" y="10500">
+			<Parameter Name="IN2" Value="REAL#100000.0"/>
+		</FB>
+		<FB Name="Verloren_4" Type="iec61131::comparison::F_GT" Comment="Age &gt; 60 s?" x="-4500" y="12000">
+			<Parameter Name="IN2" Value="T#60s"/>
+		</FB>
+		<FB Name="Alarm_4" Type="iec61131::booleanOperators::OR_BOOL_2" Comment="Leak oder verloren" x="-2000" y="12000">
+		</FB>
+		<FB Name="Sammelalarm" Type="iec61131::booleanOperators::OR_BOOL_4" Comment="ein Rad meldet Alarm" x="1500" y="3000">
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Sammelalarm" x="4500" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = BLE scannt" x="-12000" y="14000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q2"/>
+		</FB>
+		<Comment Comment="Vier Räder (TPMS_SENSOR, logiBUS_tpms). Wie Übung 168, aber mit vier Sensoren.&#10;Die erste Ziffer der ID ist die Radposition: 1 = vorn links (215338), 2 = vorn rechts (215426), 3 = hinten links (31530B), 4 = hinten rechts (415BB3).&#10;Pro Rad: Druck_bar_n.OUT = Druck in bar, Alarm_n.OUT = Leak oder seit über 60 s kein Paket.&#10;Q1 an = Sammelalarm, mindestens ein Rad meldet Alarm. Q2 an = BLE scannt. E_CYCLE fragt alle 5 s alle vier Sensoren ab.&#10;Voraussetzungen: Firmware mit BLE, Lizenz mit FEATURE_BLE_TPMS auf dem Board (.lic und .key in /data), BLE an.&#10;WLAN im Modus 0 oder 1, nicht im AP-Modus (Übung 166). Bei Modus 2 oder 3 lehnt BLE_MODE ab: STATUS 'switch to WiFi mode 0 or 1 first'." x="-12000" y="-2800" width="12000" height="2200"/>
+		<EventConnections>
+			<Connection Source="Ble.INITO" Destination="Ble.REQ"/>
+			<Connection Source="Ble.IND" Destination="DigitalOutput_Q2.REQ"/>
+			<Connection Source="Ble.CNF" Destination="DigitalOutput_Q2.REQ"/>
+			<Connection Source="Rad1.INITO" Destination="Zyklus.START"/>
+			<Connection Source="Rad1.IND" Destination="Druck_1.REQ"/>
+			<Connection Source="Rad1.IND" Destination="Verloren_1.REQ"/>
+			<Connection Source="Rad1.CNF" Destination="Druck_1.REQ"/>
+			<Connection Source="Rad1.CNF" Destination="Verloren_1.REQ"/>
+			<Connection Source="Druck_1.CNF" Destination="Druck_bar_1.REQ"/>
+			<Connection Source="Verloren_1.CNF" Destination="Alarm_1.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad1.REQ"/>
+			<Connection Source="Alarm_1.CNF" Destination="Sammelalarm.REQ"/>
+			<Connection Source="Rad2.IND" Destination="Druck_2.REQ"/>
+			<Connection Source="Rad2.IND" Destination="Verloren_2.REQ"/>
+			<Connection Source="Rad2.CNF" Destination="Druck_2.REQ"/>
+			<Connection Source="Rad2.CNF" Destination="Verloren_2.REQ"/>
+			<Connection Source="Druck_2.CNF" Destination="Druck_bar_2.REQ"/>
+			<Connection Source="Verloren_2.CNF" Destination="Alarm_2.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad2.REQ"/>
+			<Connection Source="Alarm_2.CNF" Destination="Sammelalarm.REQ"/>
+			<Connection Source="Rad3.IND" Destination="Druck_3.REQ"/>
+			<Connection Source="Rad3.IND" Destination="Verloren_3.REQ"/>
+			<Connection Source="Rad3.CNF" Destination="Druck_3.REQ"/>
+			<Connection Source="Rad3.CNF" Destination="Verloren_3.REQ"/>
+			<Connection Source="Druck_3.CNF" Destination="Druck_bar_3.REQ"/>
+			<Connection Source="Verloren_3.CNF" Destination="Alarm_3.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad3.REQ"/>
+			<Connection Source="Alarm_3.CNF" Destination="Sammelalarm.REQ"/>
+			<Connection Source="Rad4.IND" Destination="Druck_4.REQ"/>
+			<Connection Source="Rad4.IND" Destination="Verloren_4.REQ"/>
+			<Connection Source="Rad4.CNF" Destination="Druck_4.REQ"/>
+			<Connection Source="Rad4.CNF" Destination="Verloren_4.REQ"/>
+			<Connection Source="Druck_4.CNF" Destination="Druck_bar_4.REQ"/>
+			<Connection Source="Verloren_4.CNF" Destination="Alarm_4.REQ"/>
+			<Connection Source="Zyklus.EO" Destination="Rad4.REQ"/>
+			<Connection Source="Alarm_4.CNF" Destination="Sammelalarm.REQ"/>
+			<Connection Source="Sammelalarm.CNF" Destination="DigitalOutput_Q1.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Rad1.Pressure" Destination="Druck_1.IN"/>
+			<Connection Source="Druck_1.OUT" Destination="Druck_bar_1.IN1"/>
+			<Connection Source="Rad1.Age" Destination="Verloren_1.IN1"/>
+			<Connection Source="Verloren_1.OUT" Destination="Alarm_1.IN1"/>
+			<Connection Source="Rad1.Leak" Destination="Alarm_1.IN2"/>
+			<Connection Source="Alarm_1.OUT" Destination="Sammelalarm.IN1"/>
+			<Connection Source="Rad2.Pressure" Destination="Druck_2.IN"/>
+			<Connection Source="Druck_2.OUT" Destination="Druck_bar_2.IN1"/>
+			<Connection Source="Rad2.Age" Destination="Verloren_2.IN1"/>
+			<Connection Source="Verloren_2.OUT" Destination="Alarm_2.IN1"/>
+			<Connection Source="Rad2.Leak" Destination="Alarm_2.IN2"/>
+			<Connection Source="Alarm_2.OUT" Destination="Sammelalarm.IN2"/>
+			<Connection Source="Rad3.Pressure" Destination="Druck_3.IN"/>
+			<Connection Source="Druck_3.OUT" Destination="Druck_bar_3.IN1"/>
+			<Connection Source="Rad3.Age" Destination="Verloren_3.IN1"/>
+			<Connection Source="Verloren_3.OUT" Destination="Alarm_3.IN1"/>
+			<Connection Source="Rad3.Leak" Destination="Alarm_3.IN2"/>
+			<Connection Source="Alarm_3.OUT" Destination="Sammelalarm.IN3"/>
+			<Connection Source="Rad4.Pressure" Destination="Druck_4.IN"/>
+			<Connection Source="Druck_4.OUT" Destination="Druck_bar_4.IN1"/>
+			<Connection Source="Rad4.Age" Destination="Verloren_4.IN1"/>
+			<Connection Source="Verloren_4.OUT" Destination="Alarm_4.IN1"/>
+			<Connection Source="Rad4.Leak" Destination="Alarm_4.IN2"/>
+			<Connection Source="Alarm_4.OUT" Destination="Sammelalarm.IN4"/>
+			<Connection Source="Sammelalarm.OUT" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="Ble.Scanning" Destination="DigitalOutput_Q2.OUT"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>
