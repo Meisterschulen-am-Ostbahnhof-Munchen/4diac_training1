@@ -150,7 +150,15 @@ Select the `Ventilsteuerung/4diacIDE-workspace` folder from the downloaded packa
 
 Make sure the `isobus`, `logiBUS`, and `iec61131` libraries are correctly linked on the path.
 
-### 4. Deploy
+### 4. Choose an exercise
+
+In `test_AX` and `test_B` the exercise is the SubApp `Control` of the system. Instead of
+right-click → "Change Type": **External Tools → `RunSkript_UebungWaehlen_AX.bat`** (or `_B`).
+Type the number from the single card (`Uebung_161_AX_single.pdf` → `161`) and press Enter,
+or search a word from the title and double-click. The tool
+(`scripts_central/uebung_waehlen.py`) only changes `Type` of `Control` in the `.sys`.
+
+### 5. Deploy
 
 Use the `.launch` files in `Ventilsteuerung/4diacIDE-workspace/test_*/Launches`, or the `.fboot` files in the `Ventilsteuerung/boot-files` folder, to load the application onto your target device (or the FORTE PC).
 
