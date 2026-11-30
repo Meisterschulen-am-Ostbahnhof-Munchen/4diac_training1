@@ -148,7 +148,16 @@ Wähle den Ordner `Ventilsteuerung/4diacIDE-workspace` aus dem heruntergeladenen
 
 Stelle sicher, dass die `isobus`, `logiBUS` und `iec61131` Bibliotheken korrekt im Pfad eingebunden sind.
 
-### 4. Deploy
+### 4. Übung wählen
+
+In `test_AX` und `test_B` steckt die Übung im SubApp `Control` des Systems. Statt
+Rechtsklick → „Change Type“: **External Tools → `RunSkript_UebungWaehlen_AX.bat`**
+(bzw. `_B`). Nummer von der Einzelkarte eintippen (`Uebung_161_AX_single.pdf` → `161`)
+und Enter – oder einen Begriff aus dem Titel suchen und doppelklicken. Das Werkzeug
+(`scripts_central/uebung_waehlen.py`) ändert nur `Type` von `Control` in der `.sys`;
+die IDE lädt das System danach neu.
+
+### 5. Deploy
 
 Nutze die `.launch`-Dateien im Ordner `Ventilsteuerung/4diacIDE-workspace/test_*/Launches` bzw. die `.fboot`-Dateien im Ordner `Ventilsteuerung/boot-files`, um die Applikation auf dein Zielgerät (oder FORTE PC) zu laden.
 
