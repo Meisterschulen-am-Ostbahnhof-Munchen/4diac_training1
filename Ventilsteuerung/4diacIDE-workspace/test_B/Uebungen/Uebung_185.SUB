@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_185" Comment="Acht Impulszähler: I1-I4 PI_ID, I5-I8 PI_SLOW_ID">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-01" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I1"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I2"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I3"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I4"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I5"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I6"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I7"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I8"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q3"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q4"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q5"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q6"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q7"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q8"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="PulseInput_I1" Type="logiBUS::io::PI::logiBUS_PI_ID" Comment="PCNT, schnell" x="-6000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I1"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I1 läuft" x="-2500" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="PulseInput_I2" Type="logiBUS::io::PI::logiBUS_PI_ID" Comment="PCNT, schnell" x="-6000" y="1500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I2"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q2" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I2 läuft" x="-2500" y="1500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q2"/>
+		</FB>
+		<FB Name="PulseInput_I3" Type="logiBUS::io::PI::logiBUS_PI_ID" Comment="PCNT, schnell" x="-6000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I3"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q3" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I3 läuft" x="-2500" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q3"/>
+		</FB>
+		<FB Name="PulseInput_I4" Type="logiBUS::io::PI::logiBUS_PI_ID" Comment="PCNT, schnell" x="-6000" y="4500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I4"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q4" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I4 läuft" x="-2500" y="4500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q4"/>
+		</FB>
+		<FB Name="PulseInput_I5" Type="logiBUS::io::PI::logiBUS_PI_SLOW_ID" Comment="GPIO-Interrupt, langsam" x="-6000" y="6000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I5"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q5" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I5 läuft" x="-2500" y="6000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q5"/>
+		</FB>
+		<FB Name="PulseInput_I6" Type="logiBUS::io::PI::logiBUS_PI_SLOW_ID" Comment="GPIO-Interrupt, langsam" x="-6000" y="7500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I6"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q6" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I6 läuft" x="-2500" y="7500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q6"/>
+		</FB>
+		<FB Name="PulseInput_I7" Type="logiBUS::io::PI::logiBUS_PI_SLOW_ID" Comment="GPIO-Interrupt, langsam" x="-6000" y="9000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I7"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q7" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I7 läuft" x="-2500" y="9000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q7"/>
+		</FB>
+		<FB Name="PulseInput_I8" Type="logiBUS::io::PI::logiBUS_PI_SLOW_ID" Comment="GPIO-Interrupt, langsam" x="-6000" y="10500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I8"/>
+			<Parameter Name="ImpulseDelta" Value="100"/>
+			<Parameter Name="TimeDelta" Value="1000"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+		</FB>
+		<FB Name="DigitalOutput_Q8" Type="logiBUS::io::DQ::logiBUS_QX" Comment="an = Zähler I8 läuft" x="-2500" y="10500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q8"/>
+		</FB>
+		<Comment Comment="I1-I4: logiBUS_PI_ID, PCNT-Hardwarezähler, schnell (I1/I2 bis ca. 20 kHz).&#10;I5-I8: logiBUS_PI_SLOW_ID, Zählung per GPIO-Interrupt, nur niedrige Frequenzen (ca. 2 kHz, geschätzt).&#10;Qn an = Zähler n läuft (QO). Watch: IN = Zählerstand, STATUS bei QO = FALSE.&#10;Mit logiBUS_PI_ID auf allen acht Eingängen laufen auf ESP32-P4/S3 nur vier (4 PCNT-Units).&#10;Test: Frequenzgenerator auf I5 mit 1, 2, 5, 10 kHz, Zählerstände vergleichen." x="-6000" y="12500" width="6000" height="1500"/>
+		<EventConnections>
+			<Connection Source="PulseInput_I1.INITO" Destination="DigitalOutput_Q1.REQ"/>
+			<Connection Source="PulseInput_I2.INITO" Destination="DigitalOutput_Q2.REQ"/>
+			<Connection Source="PulseInput_I3.INITO" Destination="DigitalOutput_Q3.REQ"/>
+			<Connection Source="PulseInput_I4.INITO" Destination="DigitalOutput_Q4.REQ"/>
+			<Connection Source="PulseInput_I5.INITO" Destination="DigitalOutput_Q5.REQ"/>
+			<Connection Source="PulseInput_I6.INITO" Destination="DigitalOutput_Q6.REQ"/>
+			<Connection Source="PulseInput_I7.INITO" Destination="DigitalOutput_Q7.REQ"/>
+			<Connection Source="PulseInput_I8.INITO" Destination="DigitalOutput_Q8.REQ"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="PulseInput_I1.QO" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="PulseInput_I2.QO" Destination="DigitalOutput_Q2.OUT"/>
+			<Connection Source="PulseInput_I3.QO" Destination="DigitalOutput_Q3.OUT"/>
+			<Connection Source="PulseInput_I4.QO" Destination="DigitalOutput_Q4.OUT"/>
+			<Connection Source="PulseInput_I5.QO" Destination="DigitalOutput_Q5.OUT"/>
+			<Connection Source="PulseInput_I6.QO" Destination="DigitalOutput_Q6.OUT"/>
+			<Connection Source="PulseInput_I7.QO" Destination="DigitalOutput_Q7.OUT"/>
+			<Connection Source="PulseInput_I8.QO" Destination="DigitalOutput_Q8.OUT"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>
