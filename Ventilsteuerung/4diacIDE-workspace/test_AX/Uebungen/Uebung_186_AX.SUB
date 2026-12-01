@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_186_AX" Comment="Frequenz in Hz an I5-I8 mit PI_FREQ_IDA">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-01" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I5"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I6"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I7"/>
+		<Import declaration="logiBUS::io::PI::logiBUS_PI::PulseInput_I8"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q5"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q6"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q7"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q8"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="PulseInput_I5" Type="logiBUS::io::PI::logiBUS_PI_FREQ_IDA" Comment="Frequenz in Hz" x="-6000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I5"/>
+			<Parameter Name="ImpulseDelta" Value="0"/>
+			<Parameter Name="TimeDelta" Value="250"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+			<Parameter Name="Timeout" Value="0"/>
+		</FB>
+		<SubApp Name="GT_0_I5" Type="MyLib::sys::AR_GT_0" x="-3000" y="0">
+		</SubApp>
+		<FB Name="DigitalOutput_Q5" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = Frequenz an I5" x="-1000" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q5"/>
+		</FB>
+		<FB Name="PulseInput_I6" Type="logiBUS::io::PI::logiBUS_PI_FREQ_IDA" Comment="Frequenz in Hz" x="-6000" y="1500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I6"/>
+			<Parameter Name="ImpulseDelta" Value="0"/>
+			<Parameter Name="TimeDelta" Value="250"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+			<Parameter Name="Timeout" Value="0"/>
+		</FB>
+		<SubApp Name="GT_0_I6" Type="MyLib::sys::AR_GT_0" x="-3000" y="1500">
+		</SubApp>
+		<FB Name="DigitalOutput_Q6" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = Frequenz an I6" x="-1000" y="1500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q6"/>
+		</FB>
+		<FB Name="PulseInput_I7" Type="logiBUS::io::PI::logiBUS_PI_FREQ_IDA" Comment="Frequenz in Hz" x="-6000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I7"/>
+			<Parameter Name="ImpulseDelta" Value="0"/>
+			<Parameter Name="TimeDelta" Value="250"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+			<Parameter Name="Timeout" Value="0"/>
+		</FB>
+		<SubApp Name="GT_0_I7" Type="MyLib::sys::AR_GT_0" x="-3000" y="3000">
+		</SubApp>
+		<FB Name="DigitalOutput_Q7" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = Frequenz an I7" x="-1000" y="3000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q7"/>
+		</FB>
+		<FB Name="PulseInput_I8" Type="logiBUS::io::PI::logiBUS_PI_FREQ_IDA" Comment="Frequenz in Hz" x="-6000" y="4500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="PulseInput_I8"/>
+			<Parameter Name="ImpulseDelta" Value="0"/>
+			<Parameter Name="TimeDelta" Value="250"/>
+			<Parameter Name="TimeRateLimit" Value="100"/>
+			<Parameter Name="Timeout" Value="0"/>
+		</FB>
+		<SubApp Name="GT_0_I8" Type="MyLib::sys::AR_GT_0" x="-3000" y="4500">
+		</SubApp>
+		<FB Name="DigitalOutput_Q8" Type="logiBUS::io::DQ::logiBUS_QXA" Comment="an = Frequenz an I8" x="-1000" y="4500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q8"/>
+		</FB>
+		<Comment Comment="I5-I8: logiBUS_PI_FREQ_IDA, Frequenz in Hz (Adapter IN, AR), per GPIO-Interrupt.&#10;Qn an = Frequenz an In größer 0 Hz. Watch: IN = Frequenz, STATUS bei QO = FALSE.&#10;Ohne Flanken fällt IN schnell ab, nach Timeout (0 = 2 x TimeDelta) ist IN = 0.&#10;Test: Frequenzgenerator an I5-I8 mit 10, 44, 100, 1000 Hz, IN vergleichen." x="-6000" y="6500" width="6000" height="1200"/>
+		<EventConnections>
+			<Connection Source="PulseInput_I5.INITO" Destination="GT_0_I5.INIT" dx1="913.33"/>
+			<Connection Source="PulseInput_I6.INITO" Destination="GT_0_I6.INIT" dx1="913.33"/>
+			<Connection Source="PulseInput_I7.INITO" Destination="GT_0_I7.INIT" dx1="913.33"/>
+			<Connection Source="PulseInput_I8.INITO" Destination="GT_0_I8.INIT" dx1="913.33"/>
+		</EventConnections>
+		<AdapterConnections>
+			<Connection Source="PulseInput_I5.IN" Destination="GT_0_I5.IN" dx1="913.33"/>
+			<Connection Source="GT_0_I5.AX_OUT" Destination="DigitalOutput_Q5.OUT" dx1="680"/>
+			<Connection Source="PulseInput_I6.IN" Destination="GT_0_I6.IN" dx1="913.33"/>
+			<Connection Source="GT_0_I6.AX_OUT" Destination="DigitalOutput_Q6.OUT" dx1="680"/>
+			<Connection Source="PulseInput_I7.IN" Destination="GT_0_I7.IN" dx1="913.33"/>
+			<Connection Source="GT_0_I7.AX_OUT" Destination="DigitalOutput_Q7.OUT" dx1="680"/>
+			<Connection Source="PulseInput_I8.IN" Destination="GT_0_I8.IN" dx1="913.33"/>
+			<Connection Source="GT_0_I8.AX_OUT" Destination="DigitalOutput_Q8.OUT" dx1="680"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
