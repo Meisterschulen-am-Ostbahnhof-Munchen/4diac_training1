@@ -13,45 +13,57 @@
 	<SubAppInterfaceList>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="InputNumber_I1" Type="isobus::UT::io::NumericValue::NumericValue_ID" x="-6900" y="800">
+		<FB Name="InputNumber_I1" Type="isobus::UT::io::NumericValue::NumericValue_IDA" x="-6900" y="800">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="u16ObjId" Value="InputNumber_I1"/>
 		</FB>
-		<FB Name="InputNumber_I2" Type="isobus::UT::io::NumericValue::NumericValue_ID" x="-6900" y="1800">
+		<FB Name="InputNumber_I2" Type="isobus::UT::io::NumericValue::NumericValue_IDA" x="-6900" y="1800">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="u16ObjId" Value="InputNumber_I2"/>
 		</FB>
-		<FB Name="F_DWORD_TO_UDINT" Type="iec61131::conversion::F_DWORD_TO_UDINT" x="-5100" y="1200">
+		<FB Name="AD_TO_AUDI_1" Type="adapter::conversion::unidirectional::AD_TO_AUDI" x="-5300" y="1200">
 		</FB>
-		<FB Name="F_DWORD_TO_UDINT_1" Type="iec61131::conversion::F_DWORD_TO_UDINT" x="-5100" y="2200">
+		<FB Name="AD_TO_AUDI_2" Type="adapter::conversion::unidirectional::AD_TO_AUDI" x="-5300" y="2200">
+		</FB>
+		<FB Name="AUDI_TO_UDINT_1" Type="adapter::conversion::unidirectional::AUDI_UDI_TO_UDINT" x="-3500" y="1200">
+		</FB>
+		<FB Name="AUDI_TO_UDINT_2" Type="adapter::conversion::unidirectional::AUDI_UDI_TO_UDINT" x="-3500" y="2200">
 		</FB>
 		<FB Name="SAFE_SUB" Type="SafeArithmetic::arithmetic::SAFE_SUB" x="-2400" y="1300">
 		</FB>
-		<FB Name="Q_NumericValue" Type="isobus::UT::Q::Q_NumericValue" x="300" y="900">
+		<FB Name="UDINT_TO_AUDI" Type="adapter::conversion::unidirectional::AUDI_UDINT_TO_UDI" x="300" y="900">
+		</FB>
+		<FB Name="Q_NumericValue" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="1800" y="900">
 			<Parameter Name="u16ObjId" Value="OutputNumber_N1"/>
 		</FB>
 		<FB Name="F_BOOL_TO_UDINT" Type="iec61131::conversion::F_BOOL_TO_UDINT" x="-500" y="1900">
 		</FB>
-		<FB Name="Q_NumericValue_1" Type="isobus::UT::Q::Q_NumericValue" x="1300" y="1900">
+		<FB Name="UDINT_TO_AUDI_1" Type="adapter::conversion::unidirectional::AUDI_UDINT_TO_UDI" x="1300" y="1900">
+		</FB>
+		<FB Name="Q_NumericValue_1" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="2800" y="1900">
 			<Parameter Name="u16ObjId" Value="OutputNumber_N2"/>
 		</FB>
 		<EventConnections>
-			<Connection Source="InputNumber_I1.IND" Destination="F_DWORD_TO_UDINT.REQ" dx1="486.67"/>
-			<Connection Source="InputNumber_I2.IND" Destination="F_DWORD_TO_UDINT_1.REQ" dx1="486.67"/>
-			<Connection Source="F_DWORD_TO_UDINT.CNF" Destination="SAFE_SUB.REQ" dx1="833.33"/>
-			<Connection Source="F_DWORD_TO_UDINT_1.CNF" Destination="SAFE_SUB.REQ" dx1="833.33"/>
-			<Connection Source="SAFE_SUB.CNF" Destination="Q_NumericValue.REQ" dx1="686.67"/>
-			<Connection Source="SAFE_SUB.CNF" Destination="F_BOOL_TO_UDINT.REQ" dx1="686.67"/>
-			<Connection Source="F_BOOL_TO_UDINT.CNF" Destination="Q_NumericValue_1.REQ" dx1="686.67"/>
+			<Connection Source="AUDI_TO_UDINT_1.CNF" Destination="SAFE_SUB.REQ"/>
+			<Connection Source="AUDI_TO_UDINT_2.CNF" Destination="SAFE_SUB.REQ"/>
+			<Connection Source="SAFE_SUB.CNF" Destination="UDINT_TO_AUDI.REQ"/>
+			<Connection Source="SAFE_SUB.CNF" Destination="F_BOOL_TO_UDINT.REQ"/>
+			<Connection Source="F_BOOL_TO_UDINT.CNF" Destination="UDINT_TO_AUDI_1.REQ"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="InputNumber_I1.IN" Destination="F_DWORD_TO_UDINT.IN" dx1="406.67"/>
-			<Connection Source="InputNumber_I2.IN" Destination="F_DWORD_TO_UDINT_1.IN" dx1="406.67"/>
-			<Connection Source="F_DWORD_TO_UDINT.OUT" Destination="SAFE_SUB.IN1" dx1="833.33"/>
-			<Connection Source="F_DWORD_TO_UDINT_1.OUT" Destination="SAFE_SUB.IN2" dx1="1173.33"/>
-			<Connection Source="SAFE_SUB.OUT" Destination="Q_NumericValue.u32NewValue" dx1="686.67"/>
-			<Connection Source="SAFE_SUB.LIMIT_HIT" Destination="F_BOOL_TO_UDINT.IN" dx1="573.33"/>
-			<Connection Source="F_BOOL_TO_UDINT.OUT" Destination="Q_NumericValue_1.u32NewValue" dx1="686.67"/>
+			<Connection Source="AUDI_TO_UDINT_1.IN" Destination="SAFE_SUB.IN1"/>
+			<Connection Source="AUDI_TO_UDINT_2.IN" Destination="SAFE_SUB.IN2"/>
+			<Connection Source="SAFE_SUB.OUT" Destination="UDINT_TO_AUDI.OUT"/>
+			<Connection Source="SAFE_SUB.LIMIT_HIT" Destination="F_BOOL_TO_UDINT.IN"/>
+			<Connection Source="F_BOOL_TO_UDINT.OUT" Destination="UDINT_TO_AUDI_1.OUT"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="InputNumber_I1.IN" Destination="AD_TO_AUDI_1.AD_IN"/>
+			<Connection Source="InputNumber_I2.IN" Destination="AD_TO_AUDI_2.AD_IN"/>
+			<Connection Source="AD_TO_AUDI_1.AUDI_OUT" Destination="AUDI_TO_UDINT_1.AUDI_IN"/>
+			<Connection Source="AD_TO_AUDI_2.AUDI_OUT" Destination="AUDI_TO_UDINT_2.AUDI_IN"/>
+			<Connection Source="UDINT_TO_AUDI.AUDI_OUT" Destination="Q_NumericValue.u32NewValue"/>
+			<Connection Source="UDINT_TO_AUDI_1.AUDI_OUT" Destination="Q_NumericValue_1.u32NewValue"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

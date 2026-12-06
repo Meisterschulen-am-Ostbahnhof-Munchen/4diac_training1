@@ -40,7 +40,9 @@
 		</FB>
 		<FB Name="ARR08B_TO_BYTES" Type="logiBUS::utils::conversion::arr::forwarding::ARR08B_TO_BYTES" x="-100" y="5800">
 		</FB>
-		<FB Name="SPLIT_BYTE_INTO_BOOLS" Type="eclipse4diac::utils::splitting::SPLIT_BYTE_INTO_BOOLS" x="1700" y="5900">
+		<FB Name="BYTE_TO_AB" Type="adapter::conversion::unidirectional::AB_BYTE_TO_B" x="1300" y="5800">
+		</FB>
+		<FB Name="SPLIT_BYTE_INTO_BOOLS" Type="adapter::splitting::SPLIT_AB_INTO_AX" x="3400" y="5900">
 		</FB>
 		<SubApp Name="NetEv_Install" Type="MyLib::sys::NetEv_Install_Filter" x="-6300" y="4900">
 		</SubApp>
@@ -50,7 +52,7 @@
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_5.REQ" dx1="593.33"/>
 			<Connection Source="AlPgnRxNew8Bcylc.IND" Destination="STRUCT_DEMUX.REQ" dx1="366.67"/>
 			<Connection Source="STRUCT_DEMUX.CNF" Destination="ARR08B_TO_BYTES.REQ" dx1="473.33"/>
-			<Connection Source="ARR08B_TO_BYTES.CNF" Destination="SPLIT_BYTE_INTO_BOOLS.REQ" dx1="406.67"/>
+			<Connection Source="ARR08B_TO_BYTES.CNF" Destination="BYTE_TO_AB.REQ"/>
 			<Connection Source="AlPgnRxNew8Bcylc.installO" Destination="NmGetCfInfo_1.RSP" dx1="80" dx2="80" dy="200">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
@@ -71,8 +73,11 @@
 			<Connection Source="NmGetCfInfo_1.sNetEv" Destination="AlPgnRxNew8Bcylc.NmSource" dx1="2313.33"/>
 			<Connection Source="AlPgnRxNew8Bcylc.Data" Destination="STRUCT_DEMUX.IN" dx1="166.67"/>
 			<Connection Source="STRUCT_DEMUX.data" Destination="ARR08B_TO_BYTES.IN" dx1="473.33"/>
-			<Connection Source="ARR08B_TO_BYTES.OUT_00" Destination="SPLIT_BYTE_INTO_BOOLS.IN" dx1="406.67"/>
+			<Connection Source="ARR08B_TO_BYTES.OUT_00" Destination="BYTE_TO_AB.OUT"/>
 			<Connection Source="STRUCT_DEMUX_5.eNetEvent" Destination="NetEv_Install.eNetEvent" dx1="346.67"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="BYTE_TO_AB.AB_OUT" Destination="SPLIT_BYTE_INTO_BOOLS.IN"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
