@@ -55,15 +55,23 @@
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
 		</FB>
-		<FB Name="Umschalten" Type="iec61499::events::E_T_FF" x="-6900" y="3400">
+		<FB Name="Umschalten" Type="adapter::events::unidirectional::AX_T_FF" x="-6900" y="3400">
 		</FB>
-		<FB Name="Laenge" Type="iec61131::selection::F_SEL" Comment="Q=FALSE: 32 Byte (install), Q=TRUE: 16 Byte" x="-4600" y="2200">
-			<Parameter Name="IN0" Value="UINT#32"/>
-			<Parameter Name="IN1" Value="UINT#16"/>
+		<FB Name="Laenge_IN0" Type="adapter::types::unidirectional::AUDI::initval::initval_AUDI" x="-6900" y="2600">
+			<Parameter Name="INIT_VAL" Value="UDINT#32"/>
 		</FB>
-		<FB Name="Gedrueckt" Type="iec61499::events::E_SR" x="-4600" y="2900">
+		<FB Name="Laenge_IN1" Type="adapter::types::unidirectional::AUDI::initval::initval_AUDI" x="-6900" y="3000">
+			<Parameter Name="INIT_VAL" Value="UDINT#16"/>
 		</FB>
-		<FB Name="Nur_nach_Taste" Type="iec61499::events::E_PERMIT" Comment="SIZE erst nach dem ersten Klick" x="-2400" y="2500">
+		<FB Name="Laenge" Type="adapter::iec61131::selection::AUDI_AX_SEL_AUDI" Comment="Q=FALSE: 32, Q=TRUE: 16" x="-4600" y="2200">
+		</FB>
+		<FB Name="Laenge_AUI" Type="adapter::conversion::unidirectional::AUDI_TO_AUI" x="-2200" y="2200">
+		</FB>
+		<FB Name="Laenge_UINT" Type="adapter::conversion::unidirectional::AUI_UI_TO_UINT" x="-1500" y="2200">
+		</FB>
+		<FB Name="Gedrueckt" Type="adapter::events::unidirectional::AX_SR" x="-4600" y="2900">
+		</FB>
+		<FB Name="Nur_nach_Taste" Type="adapter::events::unidirectional::AX_E_PERMIT" Comment="SIZE erst nach dem ersten Klick" x="-2400" y="2500">
 		</FB>
 		<SubApp Name="NetEv_Install" Type="MyLib::sys::NetEv_Install_Filter" x="-6200" y="4900">
 		</SubApp>
@@ -87,12 +95,12 @@
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="AlPgnTxNew_TP.installO" Destination="NetEv_Install.SET" dx1="66.67" dx2="66.67" dy="1113.33"/>
-			<Connection Source="INIT_ARR_0032_BYTE.INITO" Destination="Laenge.REQ" dx1="460"/>
+			<Connection Source="INIT_ARR_0032_BYTE.INITO" Destination="Laenge_IN0.INIT"/>
+			<Connection Source="INIT_ARR_0032_BYTE.INITO" Destination="Laenge_IN1.INIT"/>
 			<Connection Source="INIT_ARR_0032_BYTE.INITO" Destination="AlPgnTxNew_TP.INIT" dx1="460"/>
 			<Connection Source="Taste_I2.IND" Destination="Gedrueckt.S" dx1="1220"/>
 			<Connection Source="Taste_I2.IND" Destination="Umschalten.CLK" dx1="1220"/>
-			<Connection Source="Umschalten.EO" Destination="Laenge.REQ" dx1="673.33"/>
-			<Connection Source="Laenge.CNF" Destination="Nur_nach_Taste.EI" dx1="866.67"/>
+			<Connection Source="Laenge_UINT.CNF" Destination="Nur_nach_Taste.EI" dx1="866.67"/>
 			<Connection Source="Nur_nach_Taste.EO" Destination="AlPgnTxNew_TP.SIZE" dx1="306.67"/>
 		</EventConnections>
 		<DataConnections>
@@ -104,9 +112,15 @@
 			<Connection Source="INIT_ARR_0032_BYTE.D1" Destination="F_STRING_TO_BYTES_TERM.DATA" dx1="320"/>
 			<Connection Source="F_STRING_TO_BYTES_TERM.DATA" Destination="AlPgnTxNew_TP.Data" dx1="2353.33"/>
 			<Connection Source="STRUCT_DEMUX_5.eNetEvent" Destination="NetEv_Install.eNetEvent" dx1="386.67"/>
-			<Connection Source="Gedrueckt.Q" Destination="Nur_nach_Taste.PERMIT" dx1="913.33"/>
-			<Connection Source="Umschalten.Q" Destination="Laenge.G" dx1="1026.67"/>
-			<Connection Source="Laenge.OUT" Destination="AlPgnTxNew_TP.u16DaSize" dx1="833.33"/>
+			<Connection Source="Laenge_UINT.IN" Destination="AlPgnTxNew_TP.u16DaSize" dx1="833.33"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="Gedrueckt.Q" Destination="Nur_nach_Taste.PERMIT"/>
+			<Connection Source="Umschalten.Q" Destination="Laenge.G"/>
+			<Connection Source="Laenge_IN0.OUT" Destination="Laenge.IN0"/>
+			<Connection Source="Laenge_IN1.OUT" Destination="Laenge.IN1"/>
+			<Connection Source="Laenge.OUT" Destination="Laenge_AUI.AUDI_IN"/>
+			<Connection Source="Laenge_AUI.AUI_OUT" Destination="Laenge_UINT.AUI_IN"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
