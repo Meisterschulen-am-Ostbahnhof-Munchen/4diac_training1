@@ -157,6 +157,10 @@ und Enter – oder einen Begriff aus dem Titel suchen und doppelklicken. Das Wer
 (`scripts_central/uebung_waehlen.py`) ändert nur `Type` von `Control` in der `.sys`;
 die IDE lädt das System danach neu.
 
+Unter den Übungen stehen (mit `[Meins]`) auch die eigenen Subapps aus dem Ordner `Meins`,
+die wie die Übungen keine Ein- und Ausgänge haben – z. B. die InputOutputTester:
+„DIDO“ ins Suchfeld tippen, doppelklicken.
+
 ### 5. Deploy
 
 Nutze die `.launch`-Dateien im Ordner `Ventilsteuerung/4diacIDE-workspace/test_*/Launches` bzw. die `.fboot`-Dateien im Ordner `Ventilsteuerung/boot-files`, um die Applikation auf dein Zielgerät (oder FORTE PC) zu laden.
