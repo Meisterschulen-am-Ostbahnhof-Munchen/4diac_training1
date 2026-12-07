@@ -33,7 +33,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I1" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="900">
+		<FB Name="LIT_TM_I1" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="1000">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I1" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="0">
@@ -53,7 +53,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I2" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="2400">
+		<FB Name="LIT_TM_I2" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="2500">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I2" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="1500">
@@ -73,7 +73,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I3" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="3900">
+		<FB Name="LIT_TM_I3" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="4000">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I3" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="3000">
@@ -93,7 +93,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I4" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="5400">
+		<FB Name="LIT_TM_I4" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="5500">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I4" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="4500">
@@ -113,7 +113,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I5" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="6900">
+		<FB Name="LIT_TM_I5" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="7000">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I5" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="6000">
@@ -133,7 +133,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I6" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="8400">
+		<FB Name="LIT_TM_I6" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="8600">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I6" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="7500">
@@ -153,7 +153,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I7" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="9900">
+		<FB Name="LIT_TM_I7" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="9900">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I7" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="9000">
@@ -173,7 +173,7 @@
 			<Parameter Name="TimeRateLimit" Value="50"/>
 			<Parameter Name="Timeout" Value="0"/>
 		</FB>
-		<FB Name="LIT_TM_I8" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-5000" y="11400">
+		<FB Name="LIT_TM_I8" Type="adapter::types::unidirectional::ATM::initval::initval_ATM" x="-4700" y="11500">
 			<Parameter Name="INIT_VAL" Value="T#300ms"/>
 		</FB>
 		<FB Name="PT1_I8" Type="OSCAT_adapter::Control::FT_PT1_AR" Comment="Tiefpass 0,3 s" x="-3500" y="10500">
@@ -186,49 +186,39 @@
 			<Parameter Name="Output" Value="Output_Q8"/>
 		</FB>
 		<Comment Comment="I1-I8: Frequenz in Hz, geglättet mit PT1 wie logiBUS_PI_Speed_OPC (Krauternter).&#10;PI_FREQ: ImpulseDelta 0, TimeDelta 250, TimeRateLimit 50, Timeout 0. PT1: TM 0,3 s, K 1.0.&#10;Qn an = gefilterte Frequenz an In größer 0 Hz.&#10;Watch: IN = Rohwert, PT1 AR_OUT = gefilterter Wert. Test: Frequenzgenerator an I1-I8." x="-6000" y="12500" width="7000" height="1200"/>
-		<EventConnections>
-			<Connection Source="PulseInput_I1.INITO" Destination="GT_0_I1.INIT"/>
-			<Connection Source="PulseInput_I2.INITO" Destination="GT_0_I2.INIT"/>
-			<Connection Source="PulseInput_I3.INITO" Destination="GT_0_I3.INIT"/>
-			<Connection Source="PulseInput_I4.INITO" Destination="GT_0_I4.INIT"/>
-			<Connection Source="PulseInput_I5.INITO" Destination="GT_0_I5.INIT"/>
-			<Connection Source="PulseInput_I6.INITO" Destination="GT_0_I6.INIT"/>
-			<Connection Source="PulseInput_I7.INITO" Destination="GT_0_I7.INIT"/>
-			<Connection Source="PulseInput_I8.INITO" Destination="GT_0_I8.INIT"/>
-		</EventConnections>
 		<AdapterConnections>
-			<Connection Source="PulseInput_I1.IN" Destination="PT1_I1.AR_IN"/>
-			<Connection Source="LIT_TM_I1.OUT" Destination="PT1_I1.TM"/>
-			<Connection Source="PT1_I1.AR_OUT" Destination="GT_0_I1.IN"/>
-			<Connection Source="GT_0_I1.AX_OUT" Destination="DigitalOutput_Q1.OUT"/>
-			<Connection Source="PulseInput_I2.IN" Destination="PT1_I2.AR_IN"/>
-			<Connection Source="LIT_TM_I2.OUT" Destination="PT1_I2.TM"/>
-			<Connection Source="PT1_I2.AR_OUT" Destination="GT_0_I2.IN"/>
-			<Connection Source="GT_0_I2.AX_OUT" Destination="DigitalOutput_Q2.OUT"/>
-			<Connection Source="PulseInput_I3.IN" Destination="PT1_I3.AR_IN"/>
-			<Connection Source="LIT_TM_I3.OUT" Destination="PT1_I3.TM"/>
-			<Connection Source="PT1_I3.AR_OUT" Destination="GT_0_I3.IN"/>
-			<Connection Source="GT_0_I3.AX_OUT" Destination="DigitalOutput_Q3.OUT"/>
-			<Connection Source="PulseInput_I4.IN" Destination="PT1_I4.AR_IN"/>
-			<Connection Source="LIT_TM_I4.OUT" Destination="PT1_I4.TM"/>
-			<Connection Source="PT1_I4.AR_OUT" Destination="GT_0_I4.IN"/>
-			<Connection Source="GT_0_I4.AX_OUT" Destination="DigitalOutput_Q4.OUT"/>
-			<Connection Source="PulseInput_I5.IN" Destination="PT1_I5.AR_IN"/>
-			<Connection Source="LIT_TM_I5.OUT" Destination="PT1_I5.TM"/>
-			<Connection Source="PT1_I5.AR_OUT" Destination="GT_0_I5.IN"/>
-			<Connection Source="GT_0_I5.AX_OUT" Destination="DigitalOutput_Q5.OUT"/>
-			<Connection Source="PulseInput_I6.IN" Destination="PT1_I6.AR_IN"/>
-			<Connection Source="LIT_TM_I6.OUT" Destination="PT1_I6.TM"/>
-			<Connection Source="PT1_I6.AR_OUT" Destination="GT_0_I6.IN"/>
-			<Connection Source="GT_0_I6.AX_OUT" Destination="DigitalOutput_Q6.OUT"/>
-			<Connection Source="PulseInput_I7.IN" Destination="PT1_I7.AR_IN"/>
-			<Connection Source="LIT_TM_I7.OUT" Destination="PT1_I7.TM"/>
-			<Connection Source="PT1_I7.AR_OUT" Destination="GT_0_I7.IN"/>
-			<Connection Source="GT_0_I7.AX_OUT" Destination="DigitalOutput_Q7.OUT"/>
-			<Connection Source="PulseInput_I8.IN" Destination="PT1_I8.AR_IN"/>
-			<Connection Source="LIT_TM_I8.OUT" Destination="PT1_I8.TM"/>
-			<Connection Source="PT1_I8.AR_OUT" Destination="GT_0_I8.IN"/>
-			<Connection Source="GT_0_I8.AX_OUT" Destination="DigitalOutput_Q8.OUT"/>
+			<Connection Source="PulseInput_I1.IN" Destination="PT1_I1.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I1.OUT" Destination="PT1_I1.TM" dx1="320"/>
+			<Connection Source="PT1_I1.AR_OUT" Destination="GT_0_I1.IN" dx1="640"/>
+			<Connection Source="GT_0_I1.AX_OUT" Destination="DigitalOutput_Q1.OUT" dx1="693.33"/>
+			<Connection Source="PulseInput_I2.IN" Destination="PT1_I2.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I2.OUT" Destination="PT1_I2.TM" dx1="320"/>
+			<Connection Source="PT1_I2.AR_OUT" Destination="GT_0_I2.IN" dx1="640"/>
+			<Connection Source="GT_0_I2.AX_OUT" Destination="DigitalOutput_Q2.OUT" dx1="693.33"/>
+			<Connection Source="PulseInput_I3.IN" Destination="PT1_I3.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I3.OUT" Destination="PT1_I3.TM" dx1="320"/>
+			<Connection Source="PT1_I3.AR_OUT" Destination="GT_0_I3.IN" dx1="640"/>
+			<Connection Source="GT_0_I3.AX_OUT" Destination="DigitalOutput_Q3.OUT" dx1="693.33"/>
+			<Connection Source="PulseInput_I4.IN" Destination="PT1_I4.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I4.OUT" Destination="PT1_I4.TM" dx1="320"/>
+			<Connection Source="PT1_I4.AR_OUT" Destination="GT_0_I4.IN" dx1="640"/>
+			<Connection Source="GT_0_I4.AX_OUT" Destination="DigitalOutput_Q4.OUT" dx1="693.33"/>
+			<Connection Source="PulseInput_I5.IN" Destination="PT1_I5.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I5.OUT" Destination="PT1_I5.TM" dx1="320"/>
+			<Connection Source="PT1_I5.AR_OUT" Destination="GT_0_I5.IN" dx1="640"/>
+			<Connection Source="GT_0_I5.AX_OUT" Destination="DigitalOutput_Q5.OUT" dx1="693.33"/>
+			<Connection Source="PulseInput_I6.IN" Destination="PT1_I6.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I6.OUT" Destination="PT1_I6.TM" dx1="320"/>
+			<Connection Source="PT1_I6.AR_OUT" Destination="GT_0_I6.IN" dx1="640"/>
+			<Connection Source="GT_0_I6.AX_OUT" Destination="DigitalOutput_Q6.OUT" dx1="693.33"/>
+			<Connection Source="PulseInput_I7.IN" Destination="PT1_I7.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I7.OUT" Destination="PT1_I7.TM" dx1="320"/>
+			<Connection Source="PT1_I7.AR_OUT" Destination="GT_0_I7.IN" dx1="640"/>
+			<Connection Source="GT_0_I7.AX_OUT" Destination="DigitalOutput_Q7.OUT" dx1="693.33"/>
+			<Connection Source="PulseInput_I8.IN" Destination="PT1_I8.AR_IN" dx1="660"/>
+			<Connection Source="LIT_TM_I8.OUT" Destination="PT1_I8.TM" dx1="320"/>
+			<Connection Source="PT1_I8.AR_OUT" Destination="GT_0_I8.IN" dx1="640"/>
+			<Connection Source="GT_0_I8.AX_OUT" Destination="DigitalOutput_Q8.OUT" dx1="693.33"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
