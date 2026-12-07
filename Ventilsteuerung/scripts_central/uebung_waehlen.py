@@ -6,6 +6,9 @@ Die Nummer steht auf der Einzelkarte (Uebung_161_AX_single.pdf → „161“):
 Nummer eintippen, Enter. Führende Nullen sind egal („1c2“ = „001c2“).
 Oder im Suchfeld einen Begriff aus dem Titel tippen und doppelklicken.
 
+Unter den Übungen stehen auch die eigenen Subapps aus dem Ordner Meins ohne Ein- und Ausgänge,
+z. B. die InputOutputTester – Teil des Namens oder Kommentars tippen („DIDO“).
+
 Geändert wird nur das Attribut Type des SubApps „Control“ in der .sys-Datei;
 die 4diac IDE liest die Datei danach neu ein (Launch mit Refresh ${project}).
 
@@ -28,15 +31,21 @@ _CONTROL_TAG = re.compile(r'<SubApp\b[^>]*\bName="' + CONTROL + r'"[^>]*>')
 _TYPE_ATTR = re.compile(r'\bType="([^"]*)"')
 
 
+MEINS = "Meins"
+
+
 @dataclass
 class Uebung:
-    key: str        # wie auf der Karte, ohne Projekt-Endung: "161", "001c2", "028a2_AR"
+    key: str        # wie auf der Karte, ohne Projekt-Endung: "161", "001c2", "028a2_AR";
+                    # bei eigenen Subapps aus Meins\ der Name: "InputOutputTesterButton_DIDO_OPC_UA"
     type: str       # voller Typname: "Uebungen::Uebung_161_AX"
     title: str
+    meins: bool = False
 
     @property
     def label(self) -> str:
-        return f"{self.key} – {self.title}" if self.title else self.key
+        text = f"{self.key} – {self.title}" if self.title else self.key
+        return f"[{MEINS}] {text}" if self.meins else text
 
 
 class Fehler(Exception):
@@ -77,13 +86,37 @@ def load(project: Path) -> list[Uebung]:
     out = []
     for f, root in roots:
         name = root.get("Name") or f.stem
-        info = root.find("CompilerInfo")
-        pkg = info.get("packageName", "") if info is not None else ""
         key = name[len("Uebung_"):]
         if suffix and key.endswith(suffix):
             key = key[:-len(suffix)]
-        out.append(Uebung(key, f"{pkg}::{name}" if pkg else name, " ".join((root.get("Comment") or "").split())))
-    return sorted(out, key=_sort_key)
+        out.append(_entry(key, name, root))
+    return sorted(out, key=_sort_key) + load_meins(project)
+
+
+def _entry(key: str, name: str, root: ET.Element, meins: bool = False) -> Uebung:
+    info = root.find("CompilerInfo")
+    pkg = info.get("packageName", "") if info is not None else ""
+    return Uebung(key, f"{pkg}::{name}" if pkg else name,
+                  " ".join((root.get("Comment") or "").split()), meins)
+
+
+def load_meins(project: Path) -> list[Uebung]:
+    """Eigene Subapps aus Meins\\ (z. B. die InputOutputTester), die auf „Control“ passen:
+    wie die Übungen ohne eigene Ein- und Ausgänge."""
+    out = []
+    for f in sorted((project / MEINS).rglob("*")):
+        if f.suffix.lower() != ".sub" or not f.is_file():
+            continue
+        try:
+            root = ET.parse(f).getroot()
+        except ET.ParseError:
+            continue
+        iface = root.find("SubAppInterfaceList")
+        if root.tag != "SubAppType" or (iface is not None and len(iface)):
+            continue
+        name = root.get("Name") or f.stem
+        out.append(_entry(name, name, root, meins=True))
+    return sorted(out, key=lambda u: u.key.lower())
 
 
 def _sort_key(u: Uebung):
@@ -106,7 +139,8 @@ def search(uebungen: list[Uebung], text: str) -> list[Uebung]:
     if not text.strip():
         return uebungen
     n, low = _norm(text), text.strip().lower()
-    return [u for u in uebungen if _norm(u.key).startswith(n) or low in u.title.lower()]
+    return [u for u in uebungen if _norm(u.key).startswith(n) or low in u.title.lower()
+            or (u.meins and low in u.key.lower())]
 
 
 def set_type(sys_file: Path, type_name: str) -> None:

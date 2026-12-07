@@ -158,6 +158,10 @@ Type the number from the single card (`Uebung_161_AX_single.pdf` → `161`) and 
 or search a word from the title and double-click. The tool
 (`scripts_central/uebung_waehlen.py`) only changes `Type` of `Control` in the `.sys`.
 
+Below the exercises, marked `[Meins]`, the list also shows your own subapps from the `Meins`
+folder that, like the exercises, have no inputs or outputs – e.g. the InputOutputTester:
+type "DIDO" into the search field and double-click.
+
 ### 5. Deploy
 
 Use the `.launch` files in `Ventilsteuerung/4diacIDE-workspace/test_*/Launches`, or the `.fboot` files in the `Ventilsteuerung/boot-files` folder, to load the application onto your target device (or the FORTE PC).
