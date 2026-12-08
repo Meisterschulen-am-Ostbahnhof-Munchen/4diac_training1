@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'apixon-servo.html',
+      input: 'Servo_Slider_OPC.html',
     },
   },
   test: {

@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'apixon-servo-ai3-calibrate-2p.html',
+      input: 'Servo_AI3_Calibrate_2P_OPC.html',
     },
   },
   test: {

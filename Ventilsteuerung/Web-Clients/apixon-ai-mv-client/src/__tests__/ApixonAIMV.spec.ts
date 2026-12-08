@@ -36,9 +36,9 @@ describe('ApixonAIMV', () => {
     expect(wrapper.find('.ai-mv').text()).toBe('0 mV')
   })
 
-  it('shows a dash for the scaled value while no value is known', () => {
+  it('shows no scaled value on the pure mV page', () => {
     const wrapper = mount(ApixonAIMV)
-    expect(wrapper.findAll('.ai-cal')).toHaveLength(8)
-    expect(wrapper.find('.ai-cal').text()).toBe('Wert: –')
+    expect(wrapper.findAll('.ai-cal')).toHaveLength(0)
+    expect(wrapper.find('h1').text()).toContain('AI Test (mV)')
   })
 })

@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'apixon-pwm.html',
+      input: 'InputOutputTesterButton_PWM_OPC_UA.html',
     },
   },
   test: {

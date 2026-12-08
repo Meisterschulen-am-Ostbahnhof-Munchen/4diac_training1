@@ -1,7 +1,7 @@
 ::Script
 :: DIDO-Tester auf die Trainings-Platine: Bootfile + Libs-Manifest + ELFs,
 :: DefaultPool.iop + DefaultPool.vis.json (Workspace_DIDO) und
-:: apixon-diodo.html - siehe scripts_central/make_4diac_training1_deploy_dido.py.
+:: InputOutputTesterButton_DIDO_OPC_UA.html - siehe scripts_central/make_4diac_training1_deploy_dido.py.
 :: Ziel Standard logibus.local, sonst als Argument (z.B. 169.254.50.85).
 :: Danach neu starten.
 

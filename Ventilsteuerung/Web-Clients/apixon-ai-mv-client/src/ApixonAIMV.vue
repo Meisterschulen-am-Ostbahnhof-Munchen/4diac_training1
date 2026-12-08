@@ -1,7 +1,7 @@
 <template>
   <div class="app">
     <header>
-      <h1>APIXON Node 20 — AI Test (mV)</h1>
+      <h1>APIXON Node 20 — {{ SCALED ? 'AI Test (mV + Umrechnung)' : 'AI Test (mV)' }}</h1>
       <div class="connection">
         <span class="dot" :class="statusClass"></span>
         <span v-if="connected" class="tick-badge" :class="{ pulse: tickPulse }">{{ tick }}</span>
@@ -16,7 +16,7 @@
 
     <section>
       <div class="scope-header">
-        <h2>Analog-Eingänge (Spannung am Pin in mV, Wert falls umgerechnet)</h2>
+        <h2>{{ SCALED ? 'Analog-Eingänge (Spannung am Pin in mV und umgerechneter Wert)' : 'Analog-Eingänge (Spannung am Pin in mV)' }}</h2>
         <label class="scope-window-label" for="scope-window-ai">
           Oszi-Zeitfenster:
           <select id="scope-window-ai" v-model.number="scopeWindowSec">
@@ -31,7 +31,7 @@
         <div v-for="n in 8" :key="'AI' + n" class="ai-item">
           <span class="ai-label">AI{{ n }}</span>
           <span class="ai-mv">{{ Math.round(mv[n - 1]) }} mV</span>
-          <span class="ai-cal">Wert: {{ cal[n - 1] !== null ? cal[n - 1]!.toFixed(1) : '–' }}</span>
+          <span v-if="SCALED" class="ai-cal">Wert: {{ cal[n - 1] !== null ? cal[n - 1]!.toFixed(1) : '–' }}</span>
           <div class="ai-bar-track">
             <div class="ai-bar-fill" :style="{ width: barPercent(mv[n - 1]) + '%' }"></div>
           </div>
@@ -93,6 +93,9 @@ const connecting = ref(false)
 /* Spannung am Pin in mV (DWORD, logiBUS_AI_MVA.IN, kalibriert).
  * Bereich laut Datenblatt: ESP32-S3 etwa 0-2900 mV, ESP32-P4 etwa 0-3300 mV. */
 const mv = ref<number[]>(new Array(8).fill(0))
+/* Seite fuer InputOutputTesterButton_AI_Scaled_OPC_UA (vite --mode scaled):
+ * zeigt zusaetzlich den umgerechneten Wert. Sonst reiner mV-Tester. */
+const SCALED = import.meta.env.MODE === 'scaled'
 /* Umgerechneter Wert (REAL, AI_In_CAL von logiBUS_AI_MVA_Scaled_OPC: mV * SCALE + OFFSET).
  * null = Knoten fehlt (reiner mV-Tester) oder noch kein gueltiger Wert. */
 const cal = ref<(number | null)[]>(new Array(8).fill(null))
@@ -274,7 +277,7 @@ async function connect() {
     /* Optional: umgerechnete Werte AI_I1_CAL-AI_I8_CAL (REAL, nur beim Tester mit Umrechnung).
      * Fehlt der Knoten, kommt ein schlechter StatusCode, dann bleibt die Anzeige '–'.
      * Lehnt der Server das Ueberwachen ganz ab, bleibt die Verbindung trotzdem bestehen. */
-    try {
+    if (SCALED) try {
       const calItems = Array.from({ length: 8 }, (_, i) => ({
         nodeId: coerceNodeId(`ns=1;s=AI_I${i + 1}_CAL`),
         attributeId: AttributeIds.Value,

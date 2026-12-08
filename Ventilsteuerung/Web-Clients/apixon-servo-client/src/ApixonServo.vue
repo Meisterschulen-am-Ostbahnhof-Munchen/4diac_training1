@@ -4,6 +4,7 @@
       <h1>APIXON Node 20 — Servo Test (Q2)</h1>
       <div class="connection">
         <span class="dot" :class="statusClass"></span>
+        <span v-if="connected" class="tick-badge" :class="{ pulse: tickPulse }">{{ tick }}</span>
         <span>{{ status }}</span>
         <label for="endpoint-url" class="sr-only">OPC-UA Endpoint-URL</label>
         <input id="endpoint-url" v-model="endpointUrl" class="url-input" :disabled="connected" />
@@ -85,6 +86,10 @@ const sliderAngle = ref(0)
  * siehe Kommentare im AI-Calibrate-Client). */
 const liveAngle = ref(0)
 
+/* Aktivitaetszaehler: System.Tick vom Controller (SystemTickSender_OPC) */
+const tick = ref<number | string>('–')
+const tickPulse = ref(false)
+
 const statusClass = computed(() => {
   if (status.value === 'Verbunden') return 'green'
   if (status.value.startsWith('Fehler')) return 'red'
@@ -114,6 +119,7 @@ function handleLost() {
   connected.value = false
   status.value = 'Fehler: Verbindung verloren'
   liveAngle.value = 0
+  tick.value = '–'
   const lostClient = client
   session = null
   client = null
@@ -156,6 +162,18 @@ async function connect() {
     )
     angleGroup.on('changed', (_item: any, dataValue: any) => {
       liveAngle.value = Number(dataValue.value?.value ?? 0)
+    })
+
+    /* Monitor the heartbeat/tick counter */
+    const tickGroup = await subscription.monitorItemsP(
+      [{ nodeId: coerceNodeId('ns=1;s=System.Tick'), attributeId: AttributeIds.Value }],
+      { samplingInterval: 100, discardOldest: true, queueSize: 2 },
+      TimestampsToReturn.Neither
+    )
+    tickGroup.on('changed', (_item: any, dataValue: any) => {
+      tick.value = dataValue.value?.value ?? '–'
+      tickPulse.value = true
+      setTimeout(() => { tickPulse.value = false }, 400)
     })
 
     /* Erst jetzt, da alles erfolgreich war, committen und die Lost-Handler scharf schalten. */
@@ -202,6 +220,7 @@ async function disconnect() {
   connected.value = false
   status.value = 'Getrennt'
   liveAngle.value = 0
+  tick.value = '–'
   session = null
   client = null
 }
@@ -260,6 +279,17 @@ h1 {
 .dot.green  { background: #4caf50; box-shadow: 0 0 6px #4caf50; }
 .dot.red    { background: #f44336; }
 .dot.yellow { background: #ff9800; }
+
+.tick-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #4caf50;
+  min-width: 1.5rem;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+.tick-badge.pulse { color: #fff; }
 
 .url-input {
   flex: 1;

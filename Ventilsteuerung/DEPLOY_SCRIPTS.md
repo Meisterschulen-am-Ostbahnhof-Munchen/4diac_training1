@@ -39,7 +39,7 @@ Libs-Manifest und ELFs wie das normale Deploy hoch. Zusätzlich kommen nach
 
 - der VT-Pool `DefaultPool.iop`,
 - die Sichtbarkeitstabelle `DefaultPool.vis.json` (aus `Workspace_DIDO`),
-- der Web-Client `apixon-diodo.html`.
+- der Web-Client `InputOutputTesterButton_DIDO_OPC_UA.html`.
 
 Ziel: Standard `logibus.local`, sonst als Argument. Das Skript baut nichts
 selbst: Bootfile (4diac IDE), Pool (ISO-Designer) und Web-Client
