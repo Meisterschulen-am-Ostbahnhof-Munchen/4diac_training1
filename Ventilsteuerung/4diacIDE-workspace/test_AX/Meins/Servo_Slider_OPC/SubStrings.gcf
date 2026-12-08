@@ -9,6 +9,7 @@
 	<GlobalConstants>
 		<VarDeclaration Name="SERVO_Q2_ANGLE_SET" Type="WSTRING" InitialValue="&quot;opc_ua[READ;/Objects/Servo/Q02/ANGLE_SET,1:s=SERVO_Q2_ANGLE_SET]&quot;"/>
 		<VarDeclaration Name="SERVO_Q2_ANGLE" Type="WSTRING" InitialValue="&quot;opc_ua[WRITE;/Objects/Servo/Q02/ANGLE,1:s=SERVO_Q2_ANGLE]&quot;"/>
+		<VarDeclaration Name="Tick_WRITE" Type="WSTRING" Comment="Tick fuer Web-Client" InitialValue="&quot;opc_ua[WRITE;/Objects/System/Tick,1:s=System.Tick]&quot;"/>
 	</GlobalConstants>
 	<OriginalSource><![CDATA[PACKAGE Meins::Servo_Slider_OPC;
 
@@ -17,6 +18,7 @@ GLOBALCONSTANTS SubStrings
 	VAR_GLOBAL CONSTANT
 		SERVO_Q2_ANGLE_SET : WSTRING := "opc_ua[READ;/Objects/Servo/Q02/ANGLE_SET,1:s=SERVO_Q2_ANGLE_SET]";
 		SERVO_Q2_ANGLE : WSTRING := "opc_ua[WRITE;/Objects/Servo/Q02/ANGLE,1:s=SERVO_Q2_ANGLE]";
+		Tick_WRITE : WSTRING := "opc_ua[WRITE;/Objects/System/Tick,1:s=System.Tick]"; // Tick fuer Web-Client
 	END_VAR
 END_GLOBALCONSTANTS
 ]]></OriginalSource>

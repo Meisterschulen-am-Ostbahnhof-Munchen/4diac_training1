@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'apixon-diodo.html',
+      input: 'InputOutputTesterButton_DIDO_OPC_UA.html',
     },
   },
   test: {
