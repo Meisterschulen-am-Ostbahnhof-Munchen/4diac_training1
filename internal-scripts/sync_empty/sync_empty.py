@@ -13,7 +13,15 @@ training1 noch aufloesbar sind.
 
 Ohne --apply: reiner Trockenlauf, nichts wird geschrieben.
 """
-import argparse, collections, io, re, subprocess, sys, tarfile, tempfile, tomllib
+import argparse
+import collections
+import io
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+import tomllib
 from pathlib import Path
 
 
@@ -55,7 +63,7 @@ def read_tree(repo, ref):
 
 def blob_ids(repo, ref):
     out = git(repo, "-c", "core.quotepath=off", "ls-tree", "-r", "-z", "--format=%(objectname) %(path)", check_ref(ref))
-    return {l.split(" ", 1)[1]: l.split(" ", 1)[0] for l in out.split("\0") if l}
+    return {ln.split(" ", 1)[1]: ln.split(" ", 1)[0] for ln in out.split("\0") if ln}
 
 
 def hash_blob(content):
@@ -70,16 +78,23 @@ def glob_re(pat):
     while i < len(pat):
         c = pat[i]
         if pat.startswith("**/", i):
-            out += "(?:.*/)?"; i += 3; continue
+            out += "(?:.*/)?"
+            i += 3
+            continue
         if pat.startswith("**", i):
-            out += ".*"; i += 2; continue
-        if c == "*": out += "[^/]*"
-        elif c == "?": out += "[^/]"
+            out += ".*"
+            i += 2
+            continue
+        if c == "*":
+            out += "[^/]*"
+        elif c == "?":
+            out += "[^/]"
         elif c == "{":
             j = pat.index("}", i)
             out += "(?:" + "|".join(re.escape(x) for x in pat[i + 1:j].split(",")) + ")"
             i = j
-        else: out += re.escape(c)
+        else:
+            out += re.escape(c)
         i += 1
     return re.compile(out + r"\Z")
 
@@ -120,12 +135,14 @@ def t_script_prune(files, removed, cfg, log):
         out, drop_next_if = [], False
         for ln in lines:
             if drop_next_if and re.match(r"\s*if errorlevel", ln, re.I):
-                drop_next_if = False; continue
+                drop_next_if = False
+                continue
             drop_next_if = False
             toks = set(re.findall(r"[\w.\-]+\.(?:bat|sh)", ln))
             if toks & removed_names and re.search(r"\b(call|bash|sh|\./|start)\b|^\s*[\w.\-]+\.(bat|sh)", ln):
                 log.append(f"script_prune: {p}: - {ln.strip()}")
-                drop_next_if = True; continue
+                drop_next_if = True
+                continue
             out.append(ln)
         files[p] = "".join(out).encode("utf-8")
 
@@ -219,7 +236,8 @@ def main():
             continue
         hit = exc.hit(p)
         if hit and not keep.hit(p):
-            removed.add(p); why[hit] += 1
+            removed.add(p)
+            why[hit] += 1
             continue
         res[p] = c
     for p, c in tgt.items():           # empty-eigene Dateien
@@ -263,7 +281,7 @@ def main():
            f"Ziel heute: {len(tids)} Dateien", "",
            f"identisch: {same}  neu: {len(added)}  geaendert: {len(changed)}  geloescht: {len(deleted)}", "",
            "## Ausschluss je Regel", *[f"  {v:5}  {k}" for k, v in why.most_common()], "",
-           "## Transformationen", *["  " + l for l in log], "",
+           "## Transformationen", *["  " + ln for ln in log], "",
            "## Neu (nach Ordner)", grp(added), "", "## Geaendert (nach Ordner)", grp(changed), "",
            "## Geloescht (nach Ordner)", grp(deleted), "",
            f"## Durch Filter kaputte Referenzen ({len(broken)})"]
