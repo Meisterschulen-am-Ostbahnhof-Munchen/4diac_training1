@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'apixon-ai-calibrate-3p.html',
+      input: 'InputOutputTesterButton_AI_Calibrate_3P_OPC_UA.html',
     },
   },
   test: {

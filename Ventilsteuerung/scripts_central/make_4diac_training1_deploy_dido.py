@@ -3,7 +3,7 @@
 Trainings-Platine: Bootfile + Libs-Manifest + ELFs wie
 make_4diac_training1_deploy.py, zusaetzlich VT-Pool (DefaultPool.iop),
 Sichtbarkeitstabelle (DefaultPool.vis.json) und Web-Client
-(apixon-diodo.html), alles nach /data/ des Knotens.
+(apixon-diodo.html, Quelle InputOutputTesterButton_DIDO_OPC_UA.html), alles nach /data/ des Knotens.
 
 Nutzt die Upload-Logik von make_4diac_training1_deploy.py unveraendert
 (Hash-Vergleich, alte Bootfiles/Manifeste aufraeumen, Architektur per
@@ -29,7 +29,7 @@ DIDO_FILES: dict[str, str] = {
     "test_AX_FORTE_PC_AX.fboot": "boot-files/test_AX_FORTE_PC_AX.fboot",
     "DefaultPool.iop": "ISO-DesignerProjects/Workspace_DIDO/DefaultPool/Output/DefaultPool.iop",
     "DefaultPool.vis.json": "ISO-DesignerProjects/Workspace_DIDO/DefaultPool/Output/DefaultPool.vis.json",
-    "apixon-diodo.html": "Web-Clients/apixon-diodo-client/dist/apixon-diodo.html",
+    "apixon-diodo.html": "Web-Clients/apixon-diodo-client/dist/InputOutputTesterButton_DIDO_OPC_UA.html",
 }
 
 

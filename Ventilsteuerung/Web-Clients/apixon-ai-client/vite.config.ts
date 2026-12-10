@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'apixon-ai.html',
+      input: 'InputOutputTesterButton_AI_OPC_UA.html',
     },
   },
   test: {

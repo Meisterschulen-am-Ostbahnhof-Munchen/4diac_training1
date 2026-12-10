@@ -304,12 +304,12 @@ def update(t: Table, csv_dir: Path, const_dir: Path, apply: bool, report: list[s
     for v, c in recomment:
         set_comment(lines, v.attrib["Name"], c)
     for e in missing:
-        xs = next(i for i, l in enumerate(lines) if l.strip() == "<GlobalConstants>") + 1
-        xe = next(i for i, l in enumerate(lines) if l.strip() == "</GlobalConstants>")
+        xs = next(i for i, ln in enumerate(lines) if ln.strip() == "<GlobalConstants>") + 1
+        xe = next(i for i, ln in enumerate(lines) if ln.strip() == "</GlobalConstants>")
         insert_sorted(lines, {e.value: xml_line(t, e)}, val_from, (xs, xe), e.group)
-        ss = next(i for i, l in enumerate(lines) if "VAR_GLOBAL CONSTANT" in l) + 1
+        ss = next(i for i, ln in enumerate(lines) if "VAR_GLOBAL CONSTANT" in ln) + 1
         # einige GCFs haben mehrere VAR_GLOBAL-Bloecke (je Vehicle System): bis zum letzten END_VAR
-        se = max(i for i, l in enumerate(lines) if l.strip() == "END_VAR")
+        se = max(i for i, ln in enumerate(lines) if ln.strip() == "END_VAR")
         insert_sorted(lines, {e.value: src_line(t, e)}, val_from, (ss, se), e.group)
     path.write_text("\n".join(lines), encoding="utf-8", newline="")
     ET.parse(path)

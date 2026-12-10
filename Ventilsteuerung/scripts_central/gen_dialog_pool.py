@@ -4,7 +4,10 @@ Aufruf: python gen_dialog_pool.py <pool_dir>
 Erwartet einen frischen Pool aus Workspace_Empty (DataMask_M1, SoftKeyMask_S1, SoftKey_F1),
 ohne DefaultPool.jops (sonst hängt ISODesigner /Compile). Danach den Pool bauen.
 """
-import base64, random, re, sys
+import base64
+import random
+import re
+import sys
 from pathlib import Path
 
 pool = Path(sys.argv[1])
@@ -304,9 +307,12 @@ def test_widgets(start_z, buttons):
     c = []
     z = start_z
     for n, (bid, left, top) in enumerate(buttons):
-        c.append(component('CButton', 'Button', bid, left, top, z)); z += 1
-    c.append(component('COutputText', 'Text', 11014, 20, 420, z)); z += 1
-    c.append(component('COutputNumber', 'Text', 12000, 100, 420, z)); z += 1
+        c.append(component('CButton', 'Button', bid, left, top, z))
+        z += 1
+    c.append(component('COutputText', 'Text', 11014, 20, 420, z))
+    z += 1
+    c.append(component('COutputNumber', 'Text', 12000, 100, 420, z))
+    z += 1
     c.append(component('CGroup', 'Group', 3400, 0, 0, z))   # Dialog immer zuletzt = oben
     return c
 
@@ -328,14 +334,19 @@ t = re.sub(r'\t\t<Component .*?</Component>\n', '', t, flags=re.S)
 vm.write_text(t, encoding='utf-8', newline='\n')
 vc = []
 z = 0
-vc.append(component('CRectangle', 'Rectangle', 14400, 0, 0, z)); z += 1
+vc.append(component('CRectangle', 'Rectangle', 14400, 0, 0, z))
+z += 1
 for n in range(4):
-    vc.append(component('CGroup', 'Group', 3402 + n, 10 + 30 * n, 10, z)); z += 1
-    vc.append(component('COutputText', 'Text', 11410 + n, 10, 40 + 20 * n, z)); z += 1
+    vc.append(component('CGroup', 'Group', 3402 + n, 10 + 30 * n, 10, z))
+    z += 1
+    vc.append(component('COutputText', 'Text', 11410 + n, 10, 40 + 20 * n, z))
+    z += 1
 for n in range(6):
-    vc.append(component('CGroup', 'Group', 3410 + n, 10, 130 + 50 * n, z)); z += 1
+    vc.append(component('CGroup', 'Group', 3410 + n, 10, 130 + 50 * n, z))
+    z += 1
 for n, jid in enumerate([11020, 11021, 11022]):
-    vc.append(component('COutputText', 'Text', jid, 380 if n else 10, 10 + 120 * n if n else 440, z)); z += 1
+    vc.append(component('COutputText', 'Text', jid, 380 if n else 10, 10 + 120 * n if n else 440, z))
+    z += 1
 add_components(vm, vc)
 
 skm = pool / 'SoftKeyMask_S1.jvi'

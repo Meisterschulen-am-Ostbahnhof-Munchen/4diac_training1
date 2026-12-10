@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'apixon-pi.html',
+      input: 'InputOutputTesterButton_PI_OPC_UA.html',
     },
   },
   test: {

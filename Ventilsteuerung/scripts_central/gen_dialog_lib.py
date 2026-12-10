@@ -3,7 +3,8 @@
 Aufruf: python gen_dialog_lib.py <training1_root>
 Liest die Objekt-IDs aus Workspace_Dialog/DefaultPool/Output/DefaultPool.iop.h.
 """
-import re, sys
+import re
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -31,9 +32,9 @@ LIB_IDS = ['Container_Dialog', 'Container_Dlg_Box', 'Rectangle_Dlg_Cover', 'Fill
            'Button_Dlg_Yes', 'Button_Dlg_No']
 missing = [n for n in LIB_IDS if n not in ids]
 assert not missing, missing
-I = {n: ids[n] for n in LIB_IDS}
+OID = {n: ids[n] for n in LIB_IDS}
 BTN = ['OK', 'Cancel', 'Abort', 'Retry', 'Ignore', 'Yes', 'No']           # Index 0..6 = KeyCode-1 = RESULT-1
-assert [I[f'Button_Dlg_{b}'] for b in BTN] == list(range(I['Button_Dlg_OK'], I['Button_Dlg_OK'] + 7))
+assert [OID[f'Button_Dlg_{b}'] for b in BTN] == list(range(OID['Button_Dlg_OK'], OID['Button_Dlg_OK'] + 7))
 
 def write(rel, text):
     p = lib / rel
@@ -111,7 +112,7 @@ def gcf(name, comment, consts, header):
             f'\tEND_VAR\nEND_GLOBALCONSTANTS\n]]></OriginalSource>\n\t<Attribute Name="eclipse4diac::core::TypeHash" Value="\'\'"/>\n</GlobalConstants>\n')
 
 write('typelib/DialogIDs.gcf', gcf('DialogIDs', 'Objekt-IDs der Dialog-Vorlage',
-      [(n, 'UINT', f'UINT#{I[n]}', 'Vorlage Workspace_Dialog') for n in LIB_IDS],
+      [(n, 'UINT', f'UINT#{OID[n]}', 'Vorlage Workspace_Dialog') for n in LIB_IDS],
       'Feste IDs aus ISO-DesignerProjects/Workspace_Dialog. Projekte uebernehmen die Vorlage mit denselben IDs.'))
 consts = [('DLG_BTN_NONE', 0, 'keine Tasten (Toast)'), ('DLG_BTN_OK', 1, 'OK'), ('DLG_BTN_OKCANCEL', 2, 'OK, Abbrechen'),
           ('DLG_BTN_ABORTRETRYIGNORE', 3, 'Abbrechen, Wiederholen, Ignorieren'), ('DLG_BTN_YESNOCANCEL', 4, 'Ja, Nein, Abbrechen'),
@@ -158,36 +159,36 @@ v_int = (var('xPendingShow', 'BOOL', 'neues SHOW wartet') + var('xPendingClose',
 
 N = 65535
 prep = f'''(* Pointer-Ziele aus der Vorlage Workspace_Dialog, IDs siehe DialogIDs.gcf *)
-IF MODAL THEN COVER_ID := {I['Rectangle_Dlg_Cover']}; ELSE COVER_ID := {N}; END_IF;
+IF MODAL THEN COVER_ID := {OID['Rectangle_Dlg_Cover']}; ELSE COVER_ID := {N}; END_IF;
 CASE ICON OF
-  1: ICON_ID := {I['Container_Dlg_Icon_Info']}; TITLE_COLOUR := 2;      (* gruen *)
-  2: ICON_ID := {I['Container_Dlg_Icon_Question']}; TITLE_COLOUR := 15; (* navy *)
-  3: ICON_ID := {I['Container_Dlg_Icon_Warning']}; TITLE_COLOUR := 6;   (* oliv *)
-  4: ICON_ID := {I['Container_Dlg_Icon_Error']}; TITLE_COLOUR := 12;    (* rot *)
+  1: ICON_ID := {OID['Container_Dlg_Icon_Info']}; TITLE_COLOUR := 2;      (* gruen *)
+  2: ICON_ID := {OID['Container_Dlg_Icon_Question']}; TITLE_COLOUR := 15; (* navy *)
+  3: ICON_ID := {OID['Container_Dlg_Icon_Warning']}; TITLE_COLOUR := 6;   (* oliv *)
+  4: ICON_ID := {OID['Container_Dlg_Icon_Error']}; TITLE_COLOUR := 12;    (* rot *)
 ELSE
   ICON_ID := {N}; TITLE_COLOUR := 2;
 END_CASE;
 IF TITLE_ID <> {N} THEN
   TITLE_ID_O := UINT_TO_UDINT(TITLE_ID);
 ELSIF ICON >= 1 AND ICON <= 4 THEN
-  TITLE_ID_O := {I['OutputString_Dlg_Title_Info'] - 1} + USINT_TO_UDINT(ICON);
+  TITLE_ID_O := {OID['OutputString_Dlg_Title_Info'] - 1} + USINT_TO_UDINT(ICON);
 ELSE
-  TITLE_ID_O := {I['OutputString_Dlg_Title_Info']};
+  TITLE_ID_O := {OID['OutputString_Dlg_Title_Info']};
 END_IF;
 TEXT_ID_O := UINT_TO_UDINT(TEXT_ID);
 (* FOCUS_K: 0 OK, 1 Cancel, 2 Abort, 3 Retry, 4 Ignore, 5 Yes, 6 No, 7 kein Fokus *)
 FOCUS_K := 7;
 CASE BUTTONS OF
-  1: BUTTONS_ID := {I['Container_Dlg_Buttons_OK']}; FOCUS_K := 0;
-  2: BUTTONS_ID := {I['Container_Dlg_Buttons_OKCancel']};
+  1: BUTTONS_ID := {OID['Container_Dlg_Buttons_OK']}; FOCUS_K := 0;
+  2: BUTTONS_ID := {OID['Container_Dlg_Buttons_OKCancel']};
      IF DEFAULT_BUTTON = 2 THEN FOCUS_K := 1; ELSE FOCUS_K := 0; END_IF;
-  3: BUTTONS_ID := {I['Container_Dlg_Buttons_AbortRetryIgnore']};
+  3: BUTTONS_ID := {OID['Container_Dlg_Buttons_AbortRetryIgnore']};
      IF DEFAULT_BUTTON = 2 THEN FOCUS_K := 3; ELSIF DEFAULT_BUTTON = 3 THEN FOCUS_K := 4; ELSE FOCUS_K := 2; END_IF;
-  4: BUTTONS_ID := {I['Container_Dlg_Buttons_YesNoCancel']};
+  4: BUTTONS_ID := {OID['Container_Dlg_Buttons_YesNoCancel']};
      IF DEFAULT_BUTTON = 2 THEN FOCUS_K := 6; ELSIF DEFAULT_BUTTON = 3 THEN FOCUS_K := 1; ELSE FOCUS_K := 5; END_IF;
-  5: BUTTONS_ID := {I['Container_Dlg_Buttons_YesNo']};
+  5: BUTTONS_ID := {OID['Container_Dlg_Buttons_YesNo']};
      IF DEFAULT_BUTTON = 2 THEN FOCUS_K := 6; ELSE FOCUS_K := 5; END_IF;
-  6: BUTTONS_ID := {I['Container_Dlg_Buttons_RetryCancel']};
+  6: BUTTONS_ID := {OID['Container_Dlg_Buttons_RetryCancel']};
      IF DEFAULT_BUTTON = 2 THEN FOCUS_K := 1; ELSE FOCUS_K := 3; END_IF;
 ELSE
   BUTTONS_ID := {N};
@@ -425,7 +426,11 @@ t.fb('MSG', f'{PKG}::DLG_MessageBox', 0, 0, [('BUTTONS', 'USINT#0'), ('DEFAULT_B
 for v in ['QI', 'TEXT_ID', 'TITLE_ID', 'ICON', 'TIMEOUT']:
     t.d(v, f'MSG.{v}')
 t.d('MSG.QO', 'QO')
-t.e('INIT', 'MSG.INIT'); t.e('MSG.INITO', 'INITO'); t.e('SHOW', 'MSG.SHOW'); t.e('CLOSE', 'MSG.CLOSE'); t.e('MSG.CNF', 'CNF')
+t.e('INIT', 'MSG.INIT')
+t.e('MSG.INITO', 'INITO')
+t.e('SHOW', 'MSG.SHOW')
+t.e('CLOSE', 'MSG.CLOSE')
+t.e('MSG.CNF', 'CNF')
 write('typelib/DLG_Toast.SUB', subapp(
     'DLG_Toast', 'Hinweis ohne Tasten, verschwindet nach TIMEOUT',
     [('INIT', 'EInit', 'Initialisierung'), ('SHOW', 'Event', 'Hinweis zeigen'), ('CLOSE', 'Event', 'Hinweis schliessen')],
