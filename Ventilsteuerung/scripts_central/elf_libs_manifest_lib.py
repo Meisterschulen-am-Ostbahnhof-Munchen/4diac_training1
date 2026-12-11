@@ -471,6 +471,20 @@ TYPE_NAME_TO_LIB = {
     "SEC_SWITCH_LR_QUARTER_LWORD": "logiBUS_sections_quarter",
     "SEC_MASK_QUARTER_CMD": "logiBUS_sections_quarter",
     "SEC_MASK_QUARTER_ACT": "logiBUS_sections_quarter",
+    # powerlink: Typen ohne Paket (Wurzel-Namensraum), deshalb je Typname
+    "POWERLINK_MN": "powerlink",
+    "X20AI2622": "powerlink",
+    "X20AI4622": "powerlink",
+    "X20AO4622": "powerlink",
+    "X20AT2402": "powerlink",
+    "X20AT4222": "powerlink",
+    "X20DI4653": "powerlink",
+    "X20DI9371": "powerlink",
+    "X20DI9372": "powerlink",
+    "X20DO4623": "powerlink",
+    "X20DO4649": "powerlink",
+    "X20DO9321": "powerlink",
+    "X20DO9322": "powerlink",
 }
 
 # Lib-Version, die aktuell als ELF gebaut/erwartet wird. 1:1 aus
@@ -534,6 +548,7 @@ LIB_VERSIONS = {
     "logiBUS_utils_adapter": "3.0.0",
     "logiBUS_version": "3.0.0",
     "net_adapter": "3.0.0",
+    "powerlink": "3.0.0",
     "quarter": "3.0.0",
     "reconfiguration": "3.0.0",
     "rtevents": "3.0.0",
@@ -600,6 +615,7 @@ LIB_DIR_NAME = {
     "logiBUS_utils_adapter": "logiBUS_utils_adapter-3.0.0",
     "logiBUS_version": "logiBUS_version-3.0.0",
     "net_adapter": "net_adapter-3.0.0",
+    "powerlink": "powerlink-3.0.0",
     "quarter": "quarter-3.0.0",
     "reconfiguration": "reconfiguration-3.0.0",
     "rtevents": "rtevents-3.0.0",
