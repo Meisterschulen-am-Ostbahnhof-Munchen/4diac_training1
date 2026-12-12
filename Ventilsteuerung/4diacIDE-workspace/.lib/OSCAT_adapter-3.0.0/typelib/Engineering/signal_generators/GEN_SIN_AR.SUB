@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="GEN_SIN_AR" Comment="AR-Adapter-Wrapper um OSCAT GEN_SIN (Sinus-Signalgenerator): REQ/RST bleiben Events&#10;(wie bei FB_AR_RANDOM), der Ausgang Out liegt als AR-Plug an. Jeder Aufruf (REQ/RST) liefert&#10;ein AR-Event, auch bei gleichem Wert (kein Aenderungsfilter), weil z.B. ein Callback jede Anfrage beantworten muss.">
+	<Identification Standard="61499-2">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Moritz Ortmeier" Date="2026-12-12" Remarks="initial API and implementation (AR-Wrapper um GEN_SIN fuer SIN_TO_PCAN_Callback_*_AX)">
+	</VersionInfo>
+	<CompilerInfo packageName="OSCAT_adapter::Engineering::signal_generators">
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<SubAppEventInputs>
+			<SubAppEvent Name="REQ" Type="Event" Comment="Normal Execution Request (naechsten Abtastwert berechnen)">
+			</SubAppEvent>
+			<SubAppEvent Name="RST" Type="Event" Comment="Reset">
+			</SubAppEvent>
+		</SubAppEventInputs>
+		<InputVars>
+			<VarDeclaration Name="PT" Type="TIME" Comment="Period Time"/>
+			<VarDeclaration Name="AM" Type="REAL" Comment="Amplitude" InitialValue="1.0"/>
+			<VarDeclaration Name="OS" Type="REAL" Comment="Offset"/>
+			<VarDeclaration Name="DL" Type="REAL" Comment="Delay"/>
+		</InputVars>
+		<Plugs>
+			<AdapterDeclaration Name="OUT" Type="adapter::types::unidirectional::AR" Comment="Analog Output (REAL)"/>
+		</Plugs>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="GEN_SIN" Type="OSCAT::Basic::POUs::Engineering::signal_generators::GEN_SIN" x="0" y="0">
+		</FB>
+		<EventConnections>
+			<Connection Source="REQ" Destination="GEN_SIN.REQ"/>
+			<Connection Source="RST" Destination="GEN_SIN.RST"/>
+			<Connection Source="GEN_SIN.CNF" Destination="OUT.E1"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="PT" Destination="GEN_SIN.PT"/>
+			<Connection Source="AM" Destination="GEN_SIN.AM"/>
+			<Connection Source="OS" Destination="GEN_SIN.OS"/>
+			<Connection Source="DL" Destination="GEN_SIN.DL"/>
+			<Connection Source="GEN_SIN.Out" Destination="OUT.D1"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>
