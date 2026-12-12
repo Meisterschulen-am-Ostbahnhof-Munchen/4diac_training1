@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="DlPgnRequest_AX" Comment="AX-Wrapper fuer DlPgnRequest: Anfrage senden (REQ) ueber AX-Adapter statt Event-Eingang REQ. Der AX-Socket wird bei TRUE (D1) ausgeloest, d.h. mit logiBUS_IXA direkt verbindbar (Steigende Flanke/Tasten-Druck); der Rest der Schnittstelle (install, NmDestin/NmSource, Data, Fehlerausgaenge) ist unveraendert durchgereicht.">
+	<Identification Standard="61499-2">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Moritz Ortmeier" Date="2026-12-12" Remarks="initial API and implementation (AX-Wrapper fuer CAN Tx/Rx)">
+	</VersionInfo>
+	<CompilerInfo packageName="MyLib::sys">
+		<Import declaration="isobus::pgn::ISONETEVENT_T"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<SubAppEventOutputs>
+			<SubAppEvent Name="CNF" Type="Event" Comment="Request sent (see s16Status)">
+			</SubAppEvent>
+		</SubAppEventOutputs>
+		<InputVars>
+			<VarDeclaration Name="u32Pgn" Type="UDINT" Comment="Requested PGN - Range: 0 - 0x3FFFF"/>
+			<VarDeclaration Name="NmDestin" Type="isobus::pgn::ISONETEVENT_T" Comment="Sender (s16OwnCfHnd) and receiver (s16Handle)"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="s16Status" Type="INT" Comment="Return value of iso_DlPgnRequest(): 0 = OK"/>
+		</OutputVars>
+		<Sockets>
+			<AdapterDeclaration Name="REQ" Type="adapter::types::unidirectional::AX" Comment="Anfrage senden (REQ) ueber AX-Adapter"/>
+		</Sockets>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="AX_X_TO_BOOL" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="0" y="0">
+		</FB>
+		<FB Name="E_SWITCH" Type="iec61499::events::E_SWITCH" x="2600" y="0">
+		</FB>
+		<FB Name="DlPgnRequest" Type="isobus::pgn::tx::DlPgnRequest" x="5200" y="0">
+		</FB>
+		<EventConnections>
+			<Connection Source="AX_X_TO_BOOL.CNF" Destination="E_SWITCH.EI"/>
+			<Connection Source="E_SWITCH.EO1" Destination="DlPgnRequest.REQ"/>
+			<Connection Source="DlPgnRequest.CNF" Destination="CNF"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="AX_X_TO_BOOL.IN" Destination="E_SWITCH.G"/>
+			<Connection Source="u32Pgn" Destination="DlPgnRequest.u32Pgn"/>
+			<Connection Source="NmDestin" Destination="DlPgnRequest.NmDestin"/>
+			<Connection Source="DlPgnRequest.s16Status" Destination="s16Status"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="REQ" Destination="AX_X_TO_BOOL.AX_IN"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
