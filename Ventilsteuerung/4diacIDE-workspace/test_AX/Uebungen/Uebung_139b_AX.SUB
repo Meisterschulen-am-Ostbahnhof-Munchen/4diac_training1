@@ -42,7 +42,9 @@
 		</FB>
 		<FB Name="F_BYTES_TO_STRING" Type="logiBUS::utils::dyn_arr::F_BYTES_TO_STRING" x="0" y="3700">
 		</FB>
-		<FB Name="Q_StringValue" Type="isobus::UT::Q::Q_StringValue" x="2300" y="3700">
+		<FB Name="STRING_TO_S" Type="adapter::conversion::unidirectional::AIS_STRING_TO_S" x="400" y="4500">
+		</FB>
+		<FB Name="Q_StringValue" Type="isobus::UT::Q::Q_StringValue_AIS" x="2300" y="3700">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="u16ObjId" Value="OutputString"/>
 		</FB>
@@ -55,7 +57,7 @@
 			<Connection Source="INIT_ARR_0256_BYTE.INITO" Destination="AlPgnRxNew_TP.INIT"/>
 			<Connection Source="NetEv2NetEv.CNF" Destination="AlPgnRxNew_TP.install"/>
 			<Connection Source="AlPgnRxNew_TP.IND" Destination="F_BYTES_TO_STRING.REQ"/>
-			<Connection Source="F_BYTES_TO_STRING.CNF" Destination="Q_StringValue.REQ"/>
+			<Connection Source="F_BYTES_TO_STRING.CNF" Destination="STRING_TO_S.REQ"/>
 			<Connection Source="AlPgnRxNew_TP.installO" Destination="NmGetCfInfo_1.RSP">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
@@ -78,8 +80,11 @@
 			<Connection Source="INIT_ARR_0256_BYTE.D1" Destination="AlPgnRxNew_TP.Data"/>
 			<Connection Source="AlPgnRxNew_TP.u16DaSize" Destination="F_BYTES_TO_STRING.SIZE"/>
 			<Connection Source="AlPgnRxNew_TP.Data" Destination="F_BYTES_TO_STRING.DATA"/>
-			<Connection Source="F_BYTES_TO_STRING." Destination="Q_StringValue.pau8String"/>
+			<Connection Source="F_BYTES_TO_STRING." Destination="STRING_TO_S.OUT"/>
 			<Connection Source="STRUCT_DEMUX_5.eNetEvent" Destination="NetEv_Install.eNetEvent"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="STRING_TO_S.AIS_OUT" Destination="Q_StringValue.pau8String"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
