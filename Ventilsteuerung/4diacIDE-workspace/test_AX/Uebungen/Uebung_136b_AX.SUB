@@ -42,9 +42,11 @@
 			<Parameter Name="u16DaSize" Value="8"/>
 			<Parameter Name="u8Priority" Value="3"/>
 		</FB>
-		<FB Name="InputString_S1" Type="isobus::UT::io::StringValue::StringValue_IS" x="-10100" y="1400">
+		<FB Name="InputString_S1" Type="isobus::UT::io::StringValue::StringValue_AIS" x="-10100" y="1400">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="u16ObjId" Value="InputString_S1"/>
+		</FB>
+		<FB Name="S_TO_STRING" Type="adapter::conversion::unidirectional::AIS_S_TO_STRING" x="-7800" y="1900">
 		</FB>
 		<SubApp Name="NetEv_Install" Type="MyLib::sys::NetEv_Install_Filter" x="-6000" y="5000">
 		</SubApp>
@@ -52,7 +54,7 @@
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_3.REQ" dx1="566.67"/>
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_4.REQ" dx1="513.33"/>
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_5.REQ" dx1="513.33"/>
-			<Connection Source="InputString_S1.IND" Destination="STRING_TO_CAN_MSG.REQ" dx1="2126.67"/>
+			<Connection Source="S_TO_STRING.CNF" Destination="STRING_TO_CAN_MSG.REQ" dx1="2126.67"/>
 			<Connection Source="STRING_TO_CAN_MSG.CNF" Destination="AlPgnTxNew8B.REQ" dx1="706.67"/>
 			<Connection Source="NetEv2NetEv.CNF" Destination="AlPgnTxNew8B.install" dx1="846.67"/>
 			<Connection Source="AlPgnTxNew8B.installO" Destination="NmGetCfInfo_1.RSP" dx1="80" dx2="80" dy="146.67">
@@ -73,10 +75,13 @@
 			<Connection Source="NmGetCfInfo_1.sNetEv" Destination="STRUCT_DEMUX_5.IN" dx1="513.33"/>
 			<Connection Source="NmGetCfInfo_1.sCfInfo" Destination="STRUCT_DEMUX_4.IN" dx1="513.33"/>
 			<Connection Source="NmGetCfInfo_1.sNetEv" Destination="NetEv2NetEv.IN" dx1="2013.33"/>
-			<Connection Source="InputString_S1.IN" Destination="STRING_TO_CAN_MSG.IN" dx1="2126.67"/>
+			<Connection Source="S_TO_STRING.IN" Destination="STRING_TO_CAN_MSG.IN" dx1="2126.67"/>
 			<Connection Source="NetEv2NetEv." Destination="AlPgnTxNew8B.NmDestin" dx1="846.67"/>
 			<Connection Source="STRING_TO_CAN_MSG.MSG" Destination="AlPgnTxNew8B.Data" dx1="706.67"/>
 			<Connection Source="STRUCT_DEMUX_5.eNetEvent" Destination="NetEv_Install.eNetEvent" dx1="346.67"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="InputString_S1.IN" Destination="S_TO_STRING.AIS_IN"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
