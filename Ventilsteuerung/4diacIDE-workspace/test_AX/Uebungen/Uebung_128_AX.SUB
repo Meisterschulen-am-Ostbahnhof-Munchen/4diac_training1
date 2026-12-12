@@ -31,16 +31,15 @@
 		<FB Name="STRUCT_DEMUX_5" Type="eclipse4diac::convert::STRUCT_DEMUX" x="-7900" y="4900">
 			<Attribute Name="StructuredType" Type="STRING" Value="isobus::pgn::ISONETEVENT_T"/>
 		</FB>
-		<FB Name="AlPgnTxNew8B" Type="isobus::pgn::tx::AlPgnTxNew8B" x="-2400" y="3600">
+		<SubApp Name="AlPgnTxNew8B" Type="MyLib::sys::AlPgnTxNew8B_AX" x="-2400" y="3600">
 			<Parameter Name="u32Pgn" Value="61184"/>
 			<Parameter Name="u16DaSize" Value="8"/>
 			<Parameter Name="u8Priority" Value="3"/>
 			<Parameter Name="Data" Value="(data := [16#FA, 16#FB, 16#FC, 16#FD, 16#FE, 16#FF, 16#F1, 16#F2])"/>
-		</FB>
-		<FB Name="DigitalInput_CLK_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-10100" y="2700">
+		</SubApp>
+		<FB Name="DigitalInput_CLK_I1" Type="logiBUS::io::DI::logiBUS_IXA" x="-10100" y="2700">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
-			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
 		</FB>
 		<FB Name="NetEv2NetEv" Type="isobus::pgn::NetEv2NetEv" x="-4900" y="4100">
 			<Parameter Name="s16Handle" Value="GLOBAL_A"/>
@@ -51,7 +50,6 @@
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_3.REQ" dx1="593.33"/>
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_4.REQ" dx1="593.33"/>
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_5.REQ" dx1="593.33"/>
-			<Connection Source="DigitalInput_CLK_I1.IND" Destination="AlPgnTxNew8B.REQ" dx1="1160"/>
 			<Connection Source="NetEv2NetEv.CNF" Destination="AlPgnTxNew8B.install" dx1="853.33"/>
 			<Connection Source="AlPgnTxNew8B.installO" Destination="NmGetCfInfo_1.RSP">
 				<Attribute Name="Visible" Value="false"/>
@@ -74,5 +72,8 @@
 			<Connection Source="NetEv2NetEv." Destination="AlPgnTxNew8B.NmDestin" dx1="680"/>
 			<Connection Source="STRUCT_DEMUX_5.eNetEvent" Destination="NetEv_Install.eNetEvent"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="DigitalInput_CLK_I1.IN" Destination="AlPgnTxNew8B.REQ"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

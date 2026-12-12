@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="AlPgnTxNew8Bcycl_AX" Comment="AX-Wrapper fuer AlPgnTxNew8Bcycl: Daten aktualisieren (UPD) ueber AX-Adapter statt Event-Eingang UPD. Der AX-Socket wird bei TRUE (D1) ausgeloest, d.h. mit logiBUS_IXA direkt verbindbar (Steigende Flanke/Tasten-Druck); der Rest der Schnittstelle (install, NmDestin/NmSource, Data, Fehlerausgaenge) ist unveraendert durchgereicht.">
+	<Identification Standard="61499-2">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Moritz Ortmeier" Date="2026-12-12" Remarks="initial API and implementation (AX-Wrapper fuer CAN Tx/Rx)">
+	</VersionInfo>
+	<CompilerInfo packageName="MyLib::sys">
+		<Import declaration="isobus::pgn::CAN_MSG"/>
+		<Import declaration="isobus::pgn::ISONETEVENT_T"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<SubAppEventInputs>
+			<SubAppEvent Name="install" Type="Event" Comment="installs a Transmit PGN (TX) ">
+			</SubAppEvent>
+			<SubAppEvent Name="CHG" Type="Event" Comment="Change destination to NmDestin.s16Handle">
+			</SubAppEvent>
+			<SubAppEvent Name="RATE" Type="Event" Comment="Set repetition rate (needs limits at install)">
+			</SubAppEvent>
+		</SubAppEventInputs>
+		<SubAppEventOutputs>
+			<SubAppEvent Name="installO" Type="Event" Comment="install Done">
+			</SubAppEvent>
+			<SubAppEvent Name="UPDO" Type="Event" Comment="Data was Updated">
+			</SubAppEvent>
+			<SubAppEvent Name="CNF" Type="Event" Comment="Data was sent">
+			</SubAppEvent>
+			<SubAppEvent Name="dataERR" Type="Event">
+			</SubAppEvent>
+			<SubAppEvent Name="pgnERR" Type="Event">
+			</SubAppEvent>
+		</SubAppEventOutputs>
+		<InputVars>
+			<VarDeclaration Name="u32Pgn" Type="UDINT" Comment="PGN - Range: 0 - 0x3FFFF "/>
+			<VarDeclaration Name="NmDestin" Type="isobus::pgn::ISONETEVENT_T" Comment="Define the Communication Partner"/>
+			<VarDeclaration Name="u16DaSize" Type="UINT" Comment="Data length of this PGN (0..8)"/>
+			<VarDeclaration Name="u8Priority" Type="USINT" Comment="Default priority of this PGN (0..7) 0=highest" InitialValue="7"/>
+			<VarDeclaration Name="u16DefRepRate" Type="UINT" Comment="0 ... 0xFDFF ms for time interval of cyclic transmission" InitialValue="0"/>
+			<VarDeclaration Name="Data" Type="isobus::pgn::CAN_MSG"/>
+			<VarDeclaration Name="u16RepRateMin" Type="UINT" Comment="Min. repetition rate ms for requests, 0 = off"/>
+			<VarDeclaration Name="u16RepRateMax" Type="UINT" Comment="Max. repetition rate ms for requests, 0 = off"/>
+			<VarDeclaration Name="u16RepRateMs" Type="UINT" Comment="New repetition rate in ms (RATE)"/>
+		</InputVars>
+		<OutputVars>
+			<VarDeclaration Name="PGN_handle" Type="INT" Comment="PGN-handle on success, HANDLE_UNVALID in case of an error "/>
+			<VarDeclaration Name="dataERRC" Type="INT" Comment="dataERR error Code"/>
+			<VarDeclaration Name="pgnERRC" Type="INT" Comment="pgnERR error Code"/>
+		</OutputVars>
+		<Sockets>
+			<AdapterDeclaration Name="UPD" Type="adapter::types::unidirectional::AX" Comment="Daten aktualisieren (UPD) ueber AX-Adapter"/>
+		</Sockets>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="AX_X_TO_BOOL" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="0" y="0">
+		</FB>
+		<FB Name="E_SWITCH" Type="iec61499::events::E_SWITCH" x="2600" y="0">
+		</FB>
+		<FB Name="AlPgnTxNew8Bcycl" Type="isobus::pgn::tx::AlPgnTxNew8Bcycl" x="5200" y="0">
+		</FB>
+		<EventConnections>
+			<Connection Source="AX_X_TO_BOOL.CNF" Destination="E_SWITCH.EI"/>
+			<Connection Source="E_SWITCH.EO1" Destination="AlPgnTxNew8Bcycl.UPD"/>
+			<Connection Source="install" Destination="AlPgnTxNew8Bcycl.install"/>
+			<Connection Source="CHG" Destination="AlPgnTxNew8Bcycl.CHG"/>
+			<Connection Source="RATE" Destination="AlPgnTxNew8Bcycl.RATE"/>
+			<Connection Source="AlPgnTxNew8Bcycl.installO" Destination="installO"/>
+			<Connection Source="AlPgnTxNew8Bcycl.UPDO" Destination="UPDO"/>
+			<Connection Source="AlPgnTxNew8Bcycl.CNF" Destination="CNF"/>
+			<Connection Source="AlPgnTxNew8Bcycl.dataERR" Destination="dataERR"/>
+			<Connection Source="AlPgnTxNew8Bcycl.pgnERR" Destination="pgnERR"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="AX_X_TO_BOOL.IN" Destination="E_SWITCH.G"/>
+			<Connection Source="u32Pgn" Destination="AlPgnTxNew8Bcycl.u32Pgn"/>
+			<Connection Source="NmDestin" Destination="AlPgnTxNew8Bcycl.NmDestin"/>
+			<Connection Source="u16DaSize" Destination="AlPgnTxNew8Bcycl.u16DaSize"/>
+			<Connection Source="u8Priority" Destination="AlPgnTxNew8Bcycl.u8Priority"/>
+			<Connection Source="u16DefRepRate" Destination="AlPgnTxNew8Bcycl.u16DefRepRate"/>
+			<Connection Source="Data" Destination="AlPgnTxNew8Bcycl.Data"/>
+			<Connection Source="u16RepRateMin" Destination="AlPgnTxNew8Bcycl.u16RepRateMin"/>
+			<Connection Source="u16RepRateMax" Destination="AlPgnTxNew8Bcycl.u16RepRateMax"/>
+			<Connection Source="u16RepRateMs" Destination="AlPgnTxNew8Bcycl.u16RepRateMs"/>
+			<Connection Source="AlPgnTxNew8Bcycl.PGN_handle" Destination="PGN_handle"/>
+			<Connection Source="AlPgnTxNew8Bcycl.dataERRC" Destination="dataERRC"/>
+			<Connection Source="AlPgnTxNew8Bcycl.pgnERRC" Destination="pgnERRC"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="UPD" Destination="AX_X_TO_BOOL.AX_IN"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
