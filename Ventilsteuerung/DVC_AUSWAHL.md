@@ -276,7 +276,10 @@ Güllefass-Controller übertragen dürfen, wird im **4diac-Projekt** festgelegt,
 nicht in der Firmware. Stand heute ist nur HR Agrartechnik zugelassen
 (`isobus::pgn::M_HR_AGRARTECHNIK` = 1116).
 
-Vorschlag: ein neuer Baustein, z. B. `TC_DVC_SOURCE` in `isobus_TC-3.0.0`.
+Entschieden (Franz, 2026-12-16): ein neuer Baustein `TC_DVC_SOURCE` in einer
+**eigenen Bibliothek** `isobus_tc_dvc-1.0.0` (Paket `isobus::tc_dvc`, FORTE-Modul
+`isobus_tc_dvc`), nicht in `isobus_TC-3.0.0`. Abhängigkeiten: `core`,
+`isobus_pgn` (für `NAMEFIELD_T`).
 
 | Eingang | Typ | Bedeutung |
 |---|---|---|
@@ -296,10 +299,11 @@ Vorschlag: ein neuer Baustein, z. B. `TC_DVC_SOURCE` in `isobus_TC-3.0.0`.
 - Der Baustein übergibt den Filter bei `INIT` an die Firmware. Ändert sich der
   Filter, gilt er ab dem nächsten Address Claim.
 
-**Neuer FB-Typ:** `isobus_TC-3.0.0` liefert ELFs mit (`elf/riscv32`,
-`elf/xtensa`). Der Baustein braucht deshalb neu gebaute ELFs, und die
-Firmware braucht eine Host-Funktion, die den Filter entgegennimmt. Beides
-macht ELFMASTER.
+**Neue Bibliothek:** `isobus_tc_dvc-1.0.0` braucht eigene ELFs
+(`elf/riscv32`, `elf/xtensa`), einen Eintrag in `LIB_VERSIONS` der
+Deploy-Skripte und in `lib_sync.toml`-Zielen, sobald sie ausgeliefert wird. Die
+Firmware braucht eine Host-Funktion, die den Filter entgegennimmt. ELFs und
+Host-Funktion macht ELFMASTER, den `.fbt` schreibe ich in training1.
 
 ## Wechsel zur Laufzeit: Neustart des TC-Clients
 
@@ -366,7 +370,7 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    das Güllefass ohne eigenes Anbaugerät mit File Server. Erkannt wird
    sie über den Eintrag `[fallback]` im Verzeichnis, mit Umstieg und Ersatz
    nach der bisherigen Regel (siehe
-   [Ausweich-DVC](#ausweich-dvc), Vorschlag zur Bestätigung).
+   [Ausweich-DVC](#ausweich-dvc), genehmigt von Franz 2026-12-16).
 4. **Wartezeit:** Entschieden (Franz, 2026-12-16): Beim Start wartet der
    Güllefass-Controller **bis zu 10 s** auf den File Server des Anbaugeräts.
    Kommt keiner, meldet er sich mit der Ausweich-DVC am TC an. Wird später
@@ -384,12 +388,13 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    [Filter im 4diac-Projekt](#filter-im-4diac-projekt)). Der Ablauf selbst
    (Auswahl, Prüfsumme, Übertragung, Neustart des TC-Clients) liegt in der
    Firmware. Neuer FB-Typ → neue ELFs. Noch offen: Name und Bibliothek des
-   Bausteins (Vorschlag `TC_DVC_SOURCE` in `isobus_TC-3.0.0`).
+   Bausteins: `TC_DVC_SOURCE` in der eigenen Bibliothek `isobus_tc_dvc-1.0.0`
+   (entschieden 2026-12-16).
 7. **Prüfsumme:** Das Libs-Manifest liegt in `/data` und ist über den Bus
    nicht erreichbar. Vorschlag: Die Firmware des Anbaugeräts legt
    `\\LOGIBUS\DVC\DVC.JSON` (Datei, Größe, SHA-256) und eine Kopie der
-   aktiven DVC in `/data/fs` ab (siehe [Prüfsumme](#prüfsumme)). Zur
-   Bestätigung durch Franz. Die DVC steht außerdem auf jeden Fall in
+   aktiven DVC in `/data/fs` ab (siehe [Prüfsumme](#prüfsumme)). Genehmigt
+   von Franz 2026-12-16. Die DVC steht außerdem auf jeden Fall in
    `files[]` des Libs-Manifests (entschieden 2026-12-16).
 8. **„Neuer“:** Entschieden (Franz, 2026-12-16): Prüfsumme nicht identisch.
 
