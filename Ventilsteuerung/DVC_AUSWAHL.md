@@ -74,50 +74,67 @@ Fehler, die beim Umbau gleich mit behoben werden sollen:
 ISO 11783-13 kennt keinen Befehl, der eine Prüfsumme liefert. Der Client
 kommt nur über Lesen an den Inhalt.
 
-**Vorschlag: SHA-256 aus dem Libs-Manifest des Anbaugeräts.**
+**Hindernis (laut ELFMASTER):** Der logiBUS-File-Server gibt nicht `/data`
+frei, sondern nur `/data/fs` (Volume `\\LOGIBUS\`, `IsoFileServer.cpp`,
+`kRoot "/data/fs"`). Die DVC des Anbaugeräts und das Libs-Manifest liegen
+direkt in `/data`. Ein fremder FS-Client sieht also keins von beiden. Ganz
+`/data` freizugeben kommt nicht in Frage, weil dann `wlan.ini`
+(Passwörter), `functionalities.ini` und die ELFs über den Bus lesbar und
+schreibbar wären.
 
-Auf jedem logiBUS-Knoten liegt in `/data` ein `<knoten>.libs.json` (bzw.
-`elf_grundausstattung.libs.json`). Es wird beim Deploy von
-`scripts_central/make_libs_manifest.py` erzeugt und hat schon heute je Datei
-einen Eintrag `{"file", "size", "sha256"}`. Die DVC des Anbaugeräts kommt
-beim Deploy mit in dieses Manifest.
+**Vorschlag: DVC-Info in `/data/fs`, von der Firmware des Anbaugeräts
+erzeugt.**
 
-1. Der Güllefass-Controller sucht per FsDir in `/data` des Anbaugeräts die
-   Datei `*.libs.json` und holt sie per FsGet (heute rund 6 KB).
-2. Er sucht den Eintrag mit der Endung `.dvc` und nimmt dessen `sha256` und
-   `size`.
-3. Er vergleicht `sha256` mit der im Verzeichnis gespeicherten Prüfsumme zu
-   diesem NAME. Bei Gleichheit wird nichts weiter übertragen.
-4. Sonst holt er die DVC, rechnet SHA-256 über die übertragene Datei und
-   vergleicht mit dem Manifest. Stimmt sie nicht, wird die Datei verworfen
-   und die alte bleibt gültig.
+Das Anbaugerät legt beim Boot und immer dann, wenn sich seine DVC ändert,
+zwei Dateien im freigegebenen Bereich ab:
 
-Vorteile: Format, Erzeugung und SHA-256 gibt es schon. Die Prüfsumme ist
-echt (nicht nur ein Label), und die Übertragung lässt sich gegen das Manifest
-prüfen.
+```
+\\LOGIBUS\DVC\DVC.JSON    → /data/fs/DVC/DVC.JSON
+\\LOGIBUS\DVC\<name>.DVC  → /data/fs/DVC/<name>.DVC   (Kopie der aktiven DVC)
+```
 
-Zu klären mit ELFMASTER (Loader `elf_libs_loader.c`):
+```json
+{ "format": 1, "file": "SCHLAUCH.DVC", "size": 4711, "sha256": "3f9a…" }
+```
 
-- Ob der Loader die Einträge in `files[]` beim Boot prüft. Wenn ja, könnte
-  eine später per FTP oder Web ausgetauschte DVC FORTE am Start hindern. Dann
-  bekommt die DVC einen eigenen Abschnitt, z. B. `"dvc": [...]`, der nicht in
-  `manifest_sha256` eingeht.
-- Ob es sicher genau ein `*.libs.json` in `/data` gibt.
+- Fester Name, keine Suche nötig. 8.3-Namen in Großbuchstaben, damit auch
+  ältere FS-Clients sie lesen können.
+- Weil die Firmware die Datei selbst aus der aktiven DVC erzeugt, stimmt sie
+  immer, egal ob die DVC per Deploy, FTP oder Web-Client kam. Ein Abgleich
+  mit dem Libs-Manifest entfällt.
+- Ablauf beim Güllefass-Controller:
+  1. `DVC.JSON` per FsGet holen (unter 200 Bytes).
+  2. `sha256` mit der im Verzeichnis gespeicherten Prüfsumme zu diesem NAME
+     vergleichen. Sind sie gleich, wird nichts weiter übertragen.
+  3. Sonst die DVC holen, SHA-256 über die übertragene Datei rechnen und mit
+     `DVC.JSON` vergleichen. Stimmt sie nicht, wird die Datei verworfen und
+     die alte bleibt gültig.
+- **Kein `DVC.JSON`** (fremdes Anbaugerät): Der Controller sucht per FsDir
+  eine `*.DVC` im Volume, liest sie ganz und rechnet selbst. Ein DDOP ist
+  meist nur einige KB groß.
+- Die Kopie zählt gegen das Kontingent von `/data/fs`.
 
-Grenzen und Rückfall:
+Die Firmware hat alles, was dafür nötig ist: cJSON (wird vom ELF-Loader
+benutzt) und SHA-256 über PSA Crypto (`sha256_buf()` in
+`elf_libs_loader.c`). Auf dem P4 mit ECC-PSRAM muss über einen 4-KB-Puffer
+im internen RAM gerechnet werden, wie der Loader es tut.
 
-- Das Manifest ist nur so aktuell wie das letzte Deploy. Wird die DVC am
-  Anbaugerät anders ausgetauscht, passt die `sha256` nicht mehr. Schritt 4
-  fängt das ab: Die Datei wird dann verworfen und ein Fehler geloggt.
-- **Kein Manifest oder keine DVC darin** (z. B. Anbaugerät ohne
-  logiBUS-Deploy): Der Controller liest die ganze DVC und rechnet SHA-256
-  selbst. Ein DDOP ist meist nur einige KB groß, das Lesen kostet also wenig.
-- Die lokale Prüfsumme jeder DVC steht im Verzeichnis (`sha256`), damit nicht
-  bei jedem Start alle lokalen Dateien neu gelesen werden.
+Zusätzlich kann `make_libs_manifest.py` die DVC in `files[]` des
+Libs-Manifests aufnehmen. So zeigt die Hash-Anzeige im Web-File-Server an, ob
+die DVC zum Deploy passt. Der Loader prüft `files[]` beim Boot nur
+syntaktisch und liest die Dateien nicht. Eine später getauschte DVC hindert
+FORTE also nicht am Start. Ein **ungültiger** Eintrag macht aber das ganze
+Manifest ungültig, und dann werden keine ELFs geladen. Der Eintrag muss also
+exakt stimmen.
 
-Verworfen: Structure Label und Localization Label aus dem DDOP. Sie sind
-keine echte Prüfsumme und ändern sich nicht zuverlässig bei jeder Änderung
-der Datei.
+Verworfen:
+
+- **Libs-Manifest direkt lesen:** liegt in `/data`, über den Bus nicht
+  erreichbar.
+- **Deploy legt die Info-Datei ab statt der Firmware:** stimmt nicht mehr,
+  sobald die DVC anders ausgetauscht wird.
+- **Zweites Volume nur zum Lesen:** mehr Aufwand im FS-Kern.
+- **Structure Label und Localization Label:** keine echte Prüfsumme.
 
 ### „Neuer“
 
@@ -353,9 +370,11 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    (Auswahl, Prüfsumme, Übertragung, Neustart des TC-Clients) liegt in der
    Firmware. Neuer FB-Typ → neue ELFs. Noch offen: Name und Bibliothek des
    Bausteins (Vorschlag `TC_DVC_SOURCE` in `isobus_TC-3.0.0`).
-7. **Prüfsumme:** Vorschlag: **SHA-256 aus dem Libs-Manifest** des
-   Anbaugeräts, mit Rückfall auf das Lesen der ganzen Datei (siehe
-   [Prüfsumme](#prüfsumme)). Offen bis zur Antwort von ELFMASTER zum Loader.
+7. **Prüfsumme:** Das Libs-Manifest liegt in `/data` und ist über den Bus
+   nicht erreichbar. Vorschlag: Die Firmware des Anbaugeräts legt
+   `\\LOGIBUS\DVC\DVC.JSON` (Datei, Größe, SHA-256) und eine Kopie der
+   aktiven DVC in `/data/fs` ab (siehe [Prüfsumme](#prüfsumme)). Zur
+   Bestätigung durch Franz.
 8. **„Neuer“:** Entschieden (Franz, 2026-12-16): Prüfsumme nicht identisch.
 
 ## Abgrenzung
