@@ -104,7 +104,7 @@ Device-Objekt oder eine Versionsnummer im Dateinamen.
 |---|---|
 | keine DVC lokal | kein DDOP, Fehlermeldung wie heute |
 | eine DVC lokal | diese (Verhalten wie heute) |
-| mehrere DVC lokal | siehe offene Frage 3 |
+| mehrere DVC lokal | die **Ausweich-DVC** (z. B. Prallkopf), siehe Frage 3 |
 
 Jede Entscheidung wird geloggt: welche Dateien gefunden wurden, welche
 Kennung das Anbaugerät hat und welche Datei warum genommen wurde.
@@ -156,9 +156,12 @@ getauscht) gilt als neues Gerät und bekommt eine eigene Datei.
 2. **Keine passende DVC auf dem Güllefass:** Nach dem Soll-Ablauf wird die
    DVC des Anbaugeräts übertragen. Gilt das immer, oder nur für bestimmte
    Geräte (Hersteller-Code)?
-3. **Mehrere DVC, kein Anbaugerät erreichbar:** Standard-DVC (festen Namen
-   vorgeben, z. B. per ini-Schlüssel), zuletzt benutzte DVC (gespeichert) oder
-   gar keine?
+3. **Mehrere DVC, kein Anbaugerät erreichbar:** Entschieden (Franz,
+   2026-12-16): Es gilt eine **Ausweich-DVC**, z. B. für den Prallkopf, also
+   das Güllefass ohne eigenes Anbaugerät mit File Server. Noch offen: Woran
+   erkennt die Firmware die Ausweich-DVC (fester Dateiname wie
+   `default.dvc`, oder ein ini-Schlüssel mit dem Dateinamen)? Zählt sie in die
+   10 Dateien mit? Was gilt, wenn sie fehlt?
 4. **Wartezeit:** Wie lange wartet der Güllefass-Controller beim Start auf den
    File Server des Anbaugeräts, bevor er sich mit Fall „kein Anbaugerät“ am TC
    anmeldet?
