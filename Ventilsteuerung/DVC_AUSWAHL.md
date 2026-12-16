@@ -72,21 +72,52 @@ Fehler, die beim Umbau gleich mit behoben werden sollen:
 ### Prüfsumme
 
 ISO 11783-13 kennt keinen Befehl, der eine Prüfsumme liefert. Der Client
-kommt nur über Lesen an den Inhalt. Damit der Vergleich ohne Übertragung der
-ganzen Datei geht, gibt es diese Möglichkeiten (offene Frage 7):
+kommt nur über Lesen an den Inhalt.
 
-- **Begleitdatei** auf dem Anbaugerät, z. B. `<name>.dvc.sha256` (oder
-  CRC32). Sie ist klein und wird per FsGet oder FsRead gelesen. Sie muss beim
-  Ablegen der DVC mit erzeugt werden.
-- **Structure Label und Localization Label** aus dem Device-Objekt am Anfang
-  des DDOP, per FsRead nur die ersten Bytes. Das ist keine echte Prüfsumme,
-  aber im Standard genau als Änderungskennung gedacht.
-- **Größe und Datum aus FsDir** als Vorprüfung. Allein reicht das nicht, weil
-  Datum und Uhrzeit beim Kopieren verloren gehen können.
+**Vorschlag: SHA-256 aus dem Libs-Manifest des Anbaugeräts.**
 
-Lokal rechnet der Güllefass-Controller die Prüfsummen seiner eigenen Dateien
-selbst und speichert sie zwischen, damit nicht bei jedem Start alles neu
-gelesen wird.
+Auf jedem logiBUS-Knoten liegt in `/data` ein `<knoten>.libs.json` (bzw.
+`elf_grundausstattung.libs.json`). Es wird beim Deploy von
+`scripts_central/make_libs_manifest.py` erzeugt und hat schon heute je Datei
+einen Eintrag `{"file", "size", "sha256"}`. Die DVC des Anbaugeräts kommt
+beim Deploy mit in dieses Manifest.
+
+1. Der Güllefass-Controller sucht per FsDir in `/data` des Anbaugeräts die
+   Datei `*.libs.json` und holt sie per FsGet (heute rund 6 KB).
+2. Er sucht den Eintrag mit der Endung `.dvc` und nimmt dessen `sha256` und
+   `size`.
+3. Er vergleicht `sha256` mit der im Verzeichnis gespeicherten Prüfsumme zu
+   diesem NAME. Bei Gleichheit wird nichts weiter übertragen.
+4. Sonst holt er die DVC, rechnet SHA-256 über die übertragene Datei und
+   vergleicht mit dem Manifest. Stimmt sie nicht, wird die Datei verworfen
+   und die alte bleibt gültig.
+
+Vorteile: Format, Erzeugung und SHA-256 gibt es schon. Die Prüfsumme ist
+echt (nicht nur ein Label), und die Übertragung lässt sich gegen das Manifest
+prüfen.
+
+Zu klären mit ELFMASTER (Loader `elf_libs_loader.c`):
+
+- Ob der Loader die Einträge in `files[]` beim Boot prüft. Wenn ja, könnte
+  eine später per FTP oder Web ausgetauschte DVC FORTE am Start hindern. Dann
+  bekommt die DVC einen eigenen Abschnitt, z. B. `"dvc": [...]`, der nicht in
+  `manifest_sha256` eingeht.
+- Ob es sicher genau ein `*.libs.json` in `/data` gibt.
+
+Grenzen und Rückfall:
+
+- Das Manifest ist nur so aktuell wie das letzte Deploy. Wird die DVC am
+  Anbaugerät anders ausgetauscht, passt die `sha256` nicht mehr. Schritt 4
+  fängt das ab: Die Datei wird dann verworfen und ein Fehler geloggt.
+- **Kein Manifest oder keine DVC darin** (z. B. Anbaugerät ohne
+  logiBUS-Deploy): Der Controller liest die ganze DVC und rechnet SHA-256
+  selbst. Ein DDOP ist meist nur einige KB groß, das Lesen kostet also wenig.
+- Die lokale Prüfsumme jeder DVC steht im Verzeichnis (`sha256`), damit nicht
+  bei jedem Start alle lokalen Dateien neu gelesen werden.
+
+Verworfen: Structure Label und Localization Label aus dem DDOP. Sie sind
+keine echte Prüfsumme und ändern sich nicht zuverlässig bei jeder Änderung
+der Datei.
 
 ### „Neuer“
 
@@ -316,12 +347,15 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    [Wechsel zur Laufzeit](#wechsel-zur-laufzeit-neustart-des-tc-clients)).
    Beim Abstecken: Rückfall auf die Ausweich-DVC (Franz, 2026-12-16), bei
    laufendem Auftrag verzögert.
-6. **Wo entscheiden:** Folgt aus Frage 2. Der Ablauf (Auswahl, Prüfsumme,
-   Übertragung, Neustart des TC-Clients) liegt in der Firmware. Das
-   4diac-Projekt liefert nur den Filter, welche Anbaugeräte zugelassen sind.
-   Noch offen: Name und Bibliothek des Bausteins (Vorschlag unten).
-7. **Prüfsumme:** Begleitdatei (welcher Algorithmus: SHA-256 oder CRC32), die
-   Labels aus dem DDOP oder beides?
+6. **Wo entscheiden:** Entschieden (Franz, 2026-12-16): **Baustein.** Ein
+   4diac-Baustein liefert die Konfiguration (Filter, siehe
+   [Filter im 4diac-Projekt](#filter-im-4diac-projekt)). Der Ablauf selbst
+   (Auswahl, Prüfsumme, Übertragung, Neustart des TC-Clients) liegt in der
+   Firmware. Neuer FB-Typ → neue ELFs. Noch offen: Name und Bibliothek des
+   Bausteins (Vorschlag `TC_DVC_SOURCE` in `isobus_TC-3.0.0`).
+7. **Prüfsumme:** Vorschlag: **SHA-256 aus dem Libs-Manifest** des
+   Anbaugeräts, mit Rückfall auf das Lesen der ganzen Datei (siehe
+   [Prüfsumme](#prüfsumme)). Offen bis zur Antwort von ELFMASTER zum Loader.
 8. **„Neuer“:** Entschieden (Franz, 2026-12-16): Prüfsumme nicht identisch.
 
 ## Abgrenzung
