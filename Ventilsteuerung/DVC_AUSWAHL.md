@@ -135,6 +135,11 @@ Ablauf mit NAME:
 4. Bei anderer Prüfsumme und neuerem Stand am Anbaugerät: übertragen und unter
    `<NAME>.dvc` ablegen.
 
+Bestand: Bis zu 10 DVC-Dateien liegen nebeneinander in `/data`, eine je
+Anbaugerät. Ältere DVCs mit alten Namen bleiben liegen. Hat dasselbe Gerät
+eine neuere Datei, wird seine Datei überschrieben, und es entsteht keine
+zweite.
+
 Hinweis: Ein Anbaugerät mit neuer Identity Number (z. B. Steuergerät
 getauscht) gilt als neues Gerät und bekommt eine eigene Datei.
 
@@ -142,9 +147,12 @@ getauscht) gilt als neues Gerät und bekommt eine eigene Datei.
 
 1. **Ablage nach NAME:** ~~voller NAME oder ohne Identity Number?~~
    Entschieden (Franz, 2026-12-16): **voller NAME**, inklusive Identity
-   Number. Noch offen: Dateiname `<NAME hex>.dvc` oder ein Index
-   NAME → Dateiname? Was passiert mit vorhandenen DVCs mit alten Namen
-   (umbenennen, ignorieren oder als Standard-DVC behalten)?
+   Number. Vorhandene DVCs mit alten Namen **bleiben liegen**. Es können bis
+   zu **10 DVC-Dateien** liegen, eine je Anbaugerät. Hat dasselbe Gerät eine
+   neuere Datei, wird seine Datei **überschrieben**. Noch offen: Dateiname
+   `<NAME hex>.dvc` oder ein Index NAME → Dateiname? Was passiert beim
+   11. Anbaugerät (älteste bzw. am längsten nicht benutzte Datei löschen oder
+   ablehnen)? Zählen die alten Dateien in die 10 mit?
 2. **Keine passende DVC auf dem Güllefass:** Nach dem Soll-Ablauf wird die
    DVC des Anbaugeräts übertragen. Gilt das immer, oder nur für bestimmte
    Geräte (Hersteller-Code)?
