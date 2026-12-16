@@ -100,7 +100,11 @@ Anbaugerät ist damit die Quelle der Wahrheit für seine eigene DVC.
 | Lokal zum NAME des Anbaugeräts | Prüfsumme identisch | Prüfsumme nicht identisch |
 |---|---|---|
 | DVC zum NAME im Verzeichnis | lokale nehmen, nichts übertragen | übertragen, ersetzen, nehmen |
-| keine DVC zu diesem NAME | – | übertragen, ablegen, nehmen (offene Frage 2) |
+| keine DVC zu diesem NAME | – | übertragen, ablegen, nehmen |
+
+Übertragen wird nur, wenn der Filter im 4diac-Projekt das Anbaugerät zulässt.
+Sonst nimmt der Controller die lokale DVC zu diesem NAME, falls vorhanden,
+und andernfalls die Ausweich-DVC.
 
 | Anbaugerät abgesteckt (Adresse weg oder FS-Status etwa 6 s aus) | |
 |---|---|
@@ -202,6 +206,38 @@ automatisch gelöscht oder überschrieben.
 Hinweis: Ein Anbaugerät mit neuer Identity Number (z. B. Steuergerät
 getauscht) gilt als neues Gerät und bekommt eine eigene Datei.
 
+## Filter im 4diac-Projekt
+
+Entschieden (Franz, 2026-12-16): Welche Anbaugeräte ihre DVC an den
+Güllefass-Controller übertragen dürfen, wird im **4diac-Projekt** festgelegt,
+nicht in der Firmware. Stand heute ist nur HR Agrartechnik zugelassen
+(`isobus::pgn::M_HR_AGRARTECHNIK` = 1116).
+
+Vorschlag: ein neuer Baustein, z. B. `TC_DVC_SOURCE` in `isobus_TC-3.0.0`.
+
+| Eingang | Typ | Bedeutung |
+|---|---|---|
+| `QI` | BOOL | Filter aktiv |
+| `NAME_n` | `isobus::pgn::NAMEFIELD_T` | erlaubter NAME, n = 1…4 |
+| `MASK_n` | `isobus::pgn::NAMEFIELD_T` | welche Felder von `NAME_n` geprüft werden |
+
+- NAME und Maske funktionieren wie bei den Übungen 157–159b
+  (`FS_ADD_LOGIBUS` / `FS_FLT_LOGIBUS` in `FileServer.gcf`). Für HR
+  Agrartechnik wird nur `wManufCode` geprüft, die übrigen Felder sind
+  maskiert.
+- Ein Anbaugerät ist zugelassen, wenn sein NAME zu mindestens einem
+  aktiven Paar passt.
+- **Ohne Baustein oder mit `QI = FALSE` überträgt die Firmware nichts.**
+  Sie nimmt dann nur DVCs, die schon lokal im Verzeichnis stehen, sonst die
+  Ausweich-DVC.
+- Der Baustein übergibt den Filter bei `INIT` an die Firmware. Ändert sich der
+  Filter, gilt er ab dem nächsten Address Claim.
+
+**Neuer FB-Typ:** `isobus_TC-3.0.0` liefert ELFs mit (`elf/riscv32`,
+`elf/xtensa`). Der Baustein braucht deshalb neu gebaute ELFs, und die
+Firmware braucht eine Host-Funktion, die den Filter entgegennimmt. Beides
+macht ELFMASTER.
+
 ## Wechsel zur Laufzeit: Neustart des TC-Clients
 
 Entschieden mit ELFMASTER (2026-12-16): gehört in den **ersten Schritt**,
@@ -257,9 +293,11 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    **Verzeichnis NAME → Dateiname** (entschieden 2026-12-16). Das 11. und
    jedes weitere Anbaugerät ist kein Problem, solange der Flash nicht voll
    ist (Franz, 2026-12-16). Bei vollem Flash siehe Bestand.
-2. **Keine passende DVC auf dem Güllefass:** Nach dem Soll-Ablauf wird die
-   DVC des Anbaugeräts übertragen. Gilt das immer, oder nur für bestimmte
-   Geräte (Hersteller-Code)?
+2. **Von welchen Anbaugeräten wird übertragen?** Entschieden (Franz,
+   2026-12-16): Nur von Anbaugeräten, die der Filter im 4diac-Projekt zulässt.
+   Heute ist das nur HR Agrartechnik (Hersteller-Code 1116). Der Filter steht
+   **nicht fest in der Firmware**, sondern ist frei im 4diac-Projekt
+   konfigurierbar (siehe [Filter im 4diac-Projekt](#filter-im-4diac-projekt)).
 3. **Mehrere DVC, kein Anbaugerät erreichbar:** Entschieden (Franz,
    2026-12-16): Es gilt eine **Ausweich-DVC**, z. B. für den Prallkopf, also
    das Güllefass ohne eigenes Anbaugerät mit File Server. Erkannt wird
@@ -278,9 +316,10 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    [Wechsel zur Laufzeit](#wechsel-zur-laufzeit-neustart-des-tc-clients)).
    Beim Abstecken: Rückfall auf die Ausweich-DVC (Franz, 2026-12-16), bei
    laufendem Auftrag verzögert.
-6. **Wo entscheiden:** ganz in der Firmware, oder liefert ein 4diac-Baustein
-   (z. B. im `isobus_fs`-Umfeld) den Dateinamen an die Firmware? Ein neuer
-   Baustein bräuchte neue ELFs.
+6. **Wo entscheiden:** Folgt aus Frage 2. Der Ablauf (Auswahl, Prüfsumme,
+   Übertragung, Neustart des TC-Clients) liegt in der Firmware. Das
+   4diac-Projekt liefert nur den Filter, welche Anbaugeräte zugelassen sind.
+   Noch offen: Name und Bibliothek des Bausteins (Vorschlag unten).
 7. **Prüfsumme:** Begleitdatei (welcher Algorithmus: SHA-256 oder CRC32), die
    Labels aus dem DDOP oder beides?
 8. **„Neuer“:** Entschieden (Franz, 2026-12-16): Prüfsumme nicht identisch.
