@@ -111,8 +111,10 @@ Kennung das Anbaugerät hat und welche Datei warum genommen wurde.
 
 ## Vergleichskriterium: ISOBUS NAME des Anbaugeräts
 
-Der Güllefass-Controller merkt sich jede DVC über den **ISOBUS NAME**
-(64 Bit, ISO 11783-5) des Anbaugeräts, von dem sie stammt. Der NAME kommt aus
+Der Güllefass-Controller merkt sich jede DVC über den **vollen ISOBUS NAME**
+(64 Bit, ISO 11783-5, inklusive Identity Number) des Anbaugeräts, von dem sie
+stammt. Baugleiche Geräte mit anderer Seriennummer bekommen also jeweils eine
+eigene Datei. Der NAME kommt aus
 dem Address Claim des Anbaugeräts. Er ist eindeutig, weil er die
 Identity Number (Seriennummer) und den Hersteller-Code enthält.
 
@@ -138,10 +140,11 @@ getauscht) gilt als neues Gerät und bekommt eine eigene Datei.
 
 ## Offene Fragen
 
-1. **Ablage nach NAME:** Dateiname `<NAME hex>.dvc` oder ein Index mit
-   NAME → Dateiname? Der volle NAME oder ohne Identity Number (dann gilt
-   dieselbe DVC für baugleiche Geräte)? Was passiert mit vorhandenen DVCs mit
-   alten Namen (umbenennen, ignorieren oder als Standard-DVC behalten)?
+1. **Ablage nach NAME:** ~~voller NAME oder ohne Identity Number?~~
+   Entschieden (Franz, 2026-12-16): **voller NAME**, inklusive Identity
+   Number. Noch offen: Dateiname `<NAME hex>.dvc` oder ein Index
+   NAME → Dateiname? Was passiert mit vorhandenen DVCs mit alten Namen
+   (umbenennen, ignorieren oder als Standard-DVC behalten)?
 2. **Keine passende DVC auf dem Güllefass:** Nach dem Soll-Ablauf wird die
    DVC des Anbaugeräts übertragen. Gilt das immer, oder nur für bestimmte
    Geräte (Hersteller-Code)?
