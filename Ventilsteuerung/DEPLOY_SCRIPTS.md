@@ -32,6 +32,17 @@ leer, mit geladener Grundausstattung.
 - Ein späteres normales Deploy ersetzt das Grundausstattungs-Manifest. Die
   ELFs bleiben liegen und werden per Hash übersprungen.
 
+**DVC-Dateien im Manifest:** Steht für einen Knoten eine `*.dvc` in
+`NODE_BASES` (`deploy_common.py`, mit Pfad in `REPO_PATHS`), lädt das Deploy
+sie nach `/data/` und trägt sie **immer** in `files[]` des Libs-Manifests ein.
+Dann zeigt die Hash-Anzeige im Web-File-Server, ob die DVC zum Deploy passt
+(siehe `DVC_AUSWAHL.md`). Braucht das `.fboot` keine ELF-Libs, kommt die
+Grundausstattung in `libs[]`. Der Loader liest nur **ein** `*.libs.json`, und
+ein Manifest mit leerem `libs[]` würde die Grundausstattung verdrängen.
+Dateinamen in `files[]` müssen kürzer als 48 Zeichen sein und dürfen keinen
+Pfad enthalten. Ein ungültiges Manifest verhindert den Start von FORTE ganz,
+deshalb bricht die Manifest-Erzeugung bei einem solchen Namen vorher ab.
+
 **`make_4diac_training1_deploy_dido.py`** ist für den DIDO-Tester
 (`InputOutputTesterButton_DIDO_OPC_UA`) gedacht. Es lädt Bootfile,
 Libs-Manifest und ELFs wie das normale Deploy hoch. Zusätzlich kommen nach
