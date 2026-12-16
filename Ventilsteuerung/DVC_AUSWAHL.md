@@ -129,12 +129,15 @@ zum Deploy passt.
   (`NODE_BASES`). Steht die DVC in `NODE_BASES`, landet sie automatisch in
   `files[]`. Heute erzeugt das Deploy das Manifest aber nur, wenn das
   `.fboot` ELF-Libs braucht. Damit die DVC auf jeden Fall drinsteht, muss das
-  Manifest auch ohne ELF-Libs erzeugt werden, dann mit leerem `libs[]`.
+  Manifest auch ohne ELF-Libs erzeugt werden. `libs[]` bekommt dann die
+  Grundausstattung, weil der Loader nur **ein** `*.libs.json` liest und ein
+  leeres `libs[]` die Grundausstattung verdrängen würde. Umgesetzt in PR #472.
 - Der Loader prüft `files[]` beim Boot nur syntaktisch (Name ohne Pfad,
   unter 48 Zeichen, `sha256` mit 64 Zeichen) und liest die Dateien nicht.
   Eine später getauschte DVC hindert FORTE also nicht am Start.
 - Ein **ungültiger** Eintrag oder eine falsche `manifest_sha256` macht das
-  ganze Manifest ungültig, und dann werden keine ELFs geladen. Der Eintrag
+  ganze Manifest ungültig, und dann **startet FORTE gar nicht**
+  (`main.c` ruft `forte_main()` nur bei `ESP_OK` auf). Der Eintrag
   muss also exakt stimmen.
 - `libs[]` und `files[]` zusammen höchstens 64 Einträge, das Manifest
   höchstens 64 KB.
