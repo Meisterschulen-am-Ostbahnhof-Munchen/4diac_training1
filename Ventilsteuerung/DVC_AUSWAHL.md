@@ -50,7 +50,10 @@ Fehler, die beim Umbau gleich mit behoben werden sollen:
 ## Soll-Ablauf
 
 1. **Anbaugerät erkennen:** Der Güllefass-Controller findet den File Server
-   des Anbaugeräts am Bus (FS-Client, wie in den Übungen 156–159b).
+   des Anbaugeräts am Bus (FS-Client, wie in den Übungen 156–159b). Beim
+   Start wartet er bis zu 10 s und nimmt danach die Ausweich-DVC. Kommt später
+   der Address Claim eines Anbaugeräts herein, beginnt der Ablauf neu, und der
+   Controller wechselt die DVC zur Laufzeit.
 2. **Prüfsumme vergleichen:** Er holt die Prüfsumme der DVC des Anbaugeräts
    (siehe [Prüfsumme](#prüfsumme)) und vergleicht sie mit der Prüfsumme der
    DVC, die er sich zum ISOBUS NAME dieses Anbaugeräts gemerkt hat.
@@ -162,13 +165,21 @@ getauscht) gilt als neues Gerät und bekommt eine eigene Datei.
    erkennt die Firmware die Ausweich-DVC (fester Dateiname wie
    `default.dvc`, oder ein ini-Schlüssel mit dem Dateinamen)? Zählt sie in die
    10 Dateien mit? Was gilt, wenn sie fehlt?
-4. **Wartezeit:** Wie lange wartet der Güllefass-Controller beim Start auf den
-   File Server des Anbaugeräts, bevor er sich mit Fall „kein Anbaugerät“ am TC
-   anmeldet?
-5. **Wechsel zur Laufzeit:** Wird das Anbaugerät im Betrieb getauscht, muss
-   die DVC neu gewählt werden. Dafür müssen das Flag `called` zurückgesetzt,
-   die Teilbreiten neu gezählt und der Pool über die TC-Treiber-API neu
-   angemeldet werden. Gehört das in den ersten Schritt oder später?
+4. **Wartezeit:** Entschieden (Franz, 2026-12-16): Beim Start wartet der
+   Güllefass-Controller **bis zu 10 s** auf den File Server des Anbaugeräts.
+   Kommt keiner, meldet er sich mit der Ausweich-DVC am TC an. Wird später
+   ein Anbaugerät angesteckt (sein **Address Claim kommt herein**), startet
+   die Auswahl erneut. Noch offen: Woran erkennt die Firmware, dass der neue
+   Teilnehmer ein Anbaugerät mit File Server ist und nicht irgendein anderes
+   Steuergerät (Funktion im NAME, FS-Statusmeldung)?
+5. **Wechsel zur Laufzeit:** Folgt aus Frage 4 und gehört damit in den
+   **ersten Schritt**. Wenn ein Anbaugerät nach dem Start angesteckt wird,
+   muss die Firmware von der Ausweich-DVC auf die DVC des Geräts wechseln.
+   Dafür muss sie das Flag `called` zurücksetzen, die Teilbreiten neu zählen
+   und den Pool über die TC-Treiber-API neu anmelden. Noch offen: Was passiert,
+   wenn das Anbaugerät wieder abgesteckt wird (zurück zur Ausweich-DVC oder
+   die aktuelle DVC behalten)? Darf der Wechsel während eines laufenden
+   Auftrags am TC passieren?
 6. **Wo entscheiden:** ganz in der Firmware, oder liefert ein 4diac-Baustein
    (z. B. im `isobus_fs`-Umfeld) den Dateinamen an die Firmware? Ein neuer
    Baustein bräuchte neue ELFs.
