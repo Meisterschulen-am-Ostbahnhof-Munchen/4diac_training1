@@ -26,17 +26,22 @@
 	<SubAppNetwork>
 		<FB Name="GEN_SIN" Type="OSCAT::Basic::POUs::Engineering::signal_generators::GEN_SIN" x="0" y="0">
 		</FB>
+		<FB Name="AR_REAL_TO_R" Type="adapter::conversion::unidirectional::AR_REAL_TO_R" x="1800" y="0">
+		</FB>
 		<EventConnections>
 			<Connection Source="REQ" Destination="GEN_SIN.REQ"/>
 			<Connection Source="RST" Destination="GEN_SIN.RST"/>
-			<Connection Source="GEN_SIN.CNF" Destination="OUT.E1"/>
+			<Connection Source="GEN_SIN.CNF" Destination="AR_REAL_TO_R.REQ"/>
 		</EventConnections>
 		<DataConnections>
 			<Connection Source="PT" Destination="GEN_SIN.PT"/>
 			<Connection Source="AM" Destination="GEN_SIN.AM"/>
 			<Connection Source="OS" Destination="GEN_SIN.OS"/>
 			<Connection Source="DL" Destination="GEN_SIN.DL"/>
-			<Connection Source="GEN_SIN.Out" Destination="OUT.D1"/>
+			<Connection Source="GEN_SIN.Out" Destination="AR_REAL_TO_R.OUT"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="AR_REAL_TO_R.AR_OUT" Destination="OUT"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
