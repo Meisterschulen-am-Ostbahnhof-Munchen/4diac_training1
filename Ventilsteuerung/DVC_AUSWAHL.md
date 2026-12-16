@@ -119,13 +119,25 @@ benutzt) und SHA-256 über PSA Crypto (`sha256_buf()` in
 `elf_libs_loader.c`). Auf dem P4 mit ECC-PSRAM muss über einen 4-KB-Puffer
 im internen RAM gerechnet werden, wie der Loader es tut.
 
-Zusätzlich kann `make_libs_manifest.py` die DVC in `files[]` des
-Libs-Manifests aufnehmen. So zeigt die Hash-Anzeige im Web-File-Server an, ob
-die DVC zum Deploy passt. Der Loader prüft `files[]` beim Boot nur
-syntaktisch und liest die Dateien nicht. Eine später getauschte DVC hindert
-FORTE also nicht am Start. Ein **ungültiger** Eintrag macht aber das ganze
-Manifest ungültig, und dann werden keine ELFs geladen. Der Eintrag muss also
-exakt stimmen.
+**Pflicht: DVC im Libs-Manifest** (Franz, 2026-12-16, „auf alle Fälle“).
+Das Deploy nimmt die DVC des Geräts immer in `files[]` des Libs-Manifests
+auf. Die Hash-Anzeige im Web-File-Server zeigt dann, ob die DVC auf dem Gerät
+zum Deploy passt.
+
+- Umsetzung in training1: `make_4diac_training1_deploy.py` übergibt an
+  `build_libs_manifest()` alle Dateien, die es für den Knoten hochlädt
+  (`NODE_BASES`). Steht die DVC in `NODE_BASES`, landet sie automatisch in
+  `files[]`. Heute erzeugt das Deploy das Manifest aber nur, wenn das
+  `.fboot` ELF-Libs braucht. Damit die DVC auf jeden Fall drinsteht, muss das
+  Manifest auch ohne ELF-Libs erzeugt werden, dann mit leerem `libs[]`.
+- Der Loader prüft `files[]` beim Boot nur syntaktisch (Name ohne Pfad,
+  unter 48 Zeichen, `sha256` mit 64 Zeichen) und liest die Dateien nicht.
+  Eine später getauschte DVC hindert FORTE also nicht am Start.
+- Ein **ungültiger** Eintrag oder eine falsche `manifest_sha256` macht das
+  ganze Manifest ungültig, und dann werden keine ELFs geladen. Der Eintrag
+  muss also exakt stimmen.
+- `libs[]` und `files[]` zusammen höchstens 64 Einträge, das Manifest
+  höchstens 64 KB.
 
 Verworfen:
 
@@ -374,7 +386,8 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    nicht erreichbar. Vorschlag: Die Firmware des Anbaugeräts legt
    `\\LOGIBUS\DVC\DVC.JSON` (Datei, Größe, SHA-256) und eine Kopie der
    aktiven DVC in `/data/fs` ab (siehe [Prüfsumme](#prüfsumme)). Zur
-   Bestätigung durch Franz.
+   Bestätigung durch Franz. Die DVC steht außerdem auf jeden Fall in
+   `files[]` des Libs-Manifests (entschieden 2026-12-16).
 8. **„Neuer“:** Entschieden (Franz, 2026-12-16): Prüfsumme nicht identisch.
 
 ## Abgrenzung
