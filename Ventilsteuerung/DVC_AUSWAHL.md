@@ -404,6 +404,22 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    in `DVC.JSON` eingetragen, nach `\\LOGIBUS\DVC\` kopiert und zum
    Güllefass übertragen. Das entspricht der bisherigen Regel in
    `AppTCC_LoadDvc()`, nur mit fester Sortierung statt Readdir-Reihenfolge.
+10. **Filter fehlt beim Boot** (Rückfrage Q4 von ELFMASTER): FORTE startet
+    oft erst nach den 10 s, der Filter aus `TC_DVC_SOURCE` fehlt dann bei der
+    ersten Auswahl. Ein `INIT` mit geändertem Filter prüft die schon bekannten
+    Anbaugeräte sofort neu. Zusätzlich (Franz, 2026-12-17): eine **Boot-Zeit
+    wie beim VT**, im NVS gespeichert. Vorschlag zur Umsetzung:
+    - Die Firmware misst bei jedem Boot die Zeit vom Start bis zum ersten
+      `INIT` von `TC_DVC_SOURCE` und speichert sie im NVS (z. B. Schlüssel
+      `dvc_boot_ms`).
+    - Beim nächsten Boot wartet die Auswahl so lange auf das `INIT`, höchstens
+      aber 60 s. Ohne gespeicherten Wert gelten die 10 s.
+    - Kommt bis dahin kein `INIT`, gilt die Ausweich-DVC. Das spätere `INIT`
+      löst die Auswahl neu aus, wie oben.
+    - Offen: Ob zusätzlich der letzte Filter im NVS liegen soll, damit die
+      erste Auswahl gar nicht auf FORTE warten muss. Dann wäre ein Projekt
+      ohne `TC_DVC_SOURCE` erst nach dem ersten Boot ohne Baustein wieder
+      ohne Filter.
 
 ## Abgrenzung
 
