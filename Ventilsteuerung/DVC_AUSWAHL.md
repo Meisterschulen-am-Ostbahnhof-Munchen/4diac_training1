@@ -476,6 +476,23 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
         `IMPL_NAME` (`NAMEFIELD_T`), `PENDING` (Wechsel wartet auf das Ende
         des Auftrags).
       - Mehrere Instanzen: Es gilt das letzte `INIT`, mit Warnung im Log.
+13. **Wartezeit auf den File Server des Anbaugeräts** (ergänzt Frage 4):
+    Weder ISO 11783-13 noch die CCI-Lib kennen eine Boot-Zeit des File
+    Servers (die FS-Eigenschaften enthalten nur Version, maximal offene
+    Dateien und Capabilities; Prüfung ELFMASTER 2026-12-17). Entschieden
+    (Franz, 2026-12-17): Die Wartezeit wird **je Anbaugerät gelernt**, nach
+    denselben Regeln wie die Boot-Zeit in Frage 10:
+    - Gemessen wird ab dem Address Claim des Anbaugeräts bis `DVC.JSON`
+      gelesen ist oder feststeht, dass es keine gibt. Der erste FS-Status
+      genügt nicht: Das Anbaugerät sendet ihn sofort, die DVC-Kopie legt es
+      aber erst später an.
+    - Gespeichert in `/data/dvc_index.ini`, im Abschnitt des NAME, Schlüssel
+      `fs_ms`.
+    - Wartezeit = gemessen × 1,5 + 2 s. Ohne Eintrag 10 s, höchstens 60 s.
+      Geschrieben wird nur bei Erfolg und mehr als 20 % Abweichung.
+    - Ist die Zeit um, gilt die lokale DVC zum NAME oder die Ausweich-DVC.
+      Taucht der File Server später auf, startet die Auswahl neu, wie beim
+      Wechsel zur Laufzeit (15 s Mindestabstand, nie während eines Auftrags).
 
 ## Abgrenzung
 
