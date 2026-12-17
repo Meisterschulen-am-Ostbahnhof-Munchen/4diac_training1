@@ -634,6 +634,8 @@ ELF_DIR = "elf-libs"
 # war hier noch faelschlich 16 (laut Quelle veralteter Wert, vor Commit 554f77b75).
 MAX_LIBS = 64
 MAX_LIBS_PLUS_FILES = 64
+# Dateinamen in files[] muessen kuerzer als 48 Zeichen sein (Loader, safe_name)
+MAX_FILE_NAME = 48
 MAX_REQ = 8
 MAX_MANIFEST_BYTES = 65536
 
@@ -882,6 +884,12 @@ def build_libs_manifest(arch: str, files: list[Path], out_path: Path, libs: list
     file_json_entries = []
     for f in files:
         fname = f.name
+        # Gleiche Regel wie safe_name() im Loader: ein ungueltiger files[]-
+        # Eintrag macht das ganze Manifest ungueltig, dann laedt der Knoten
+        # KEINE ELF-Libs. Deshalb hier vorher abbrechen.
+        if not fname or len(fname) >= MAX_FILE_NAME or "/" in fname or "\\" in fname or fname in (".", ".."):
+            print(f"  WARNUNG: Dateiname '{fname}' fuer files[] ungueltig (max. {MAX_FILE_NAME - 1} Zeichen, ohne Pfad) - uebersprungen.")
+            return ManifestResult(False)
         size = f.stat().st_size
         sha = sha256_of(f)
         canon_lines.append(f"{fname}:{sha}")

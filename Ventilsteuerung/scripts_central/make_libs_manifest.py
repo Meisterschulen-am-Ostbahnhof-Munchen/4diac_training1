@@ -14,7 +14,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from deploy_common import NODE_BASES, NODE_ORDER, VENTILSTEUERUNG_DIR, resolve_local_path
+from deploy_common import NODE_BASES, NODE_ORDER, VENTILSTEUERUNG_DIR, preload_libs_with_requires, resolve_local_path
 from elf_libs_manifest_lib import NODE_ARCH, build_libs_manifest, resolve_required_libs
 
 
@@ -48,9 +48,16 @@ def main() -> int:
             continue
 
         required_libs = resolve_required_libs(fboot_path)
-        if not required_libs:
+        # Eine DVC steht immer in files[] (DVC_AUSWAHL.md), daher Manifest
+        # auch ohne Libs - gleiche Regel wie make_4diac_training1_deploy.py.
+        has_dvc = any(b.lower().endswith(".dvc") for b in NODE_BASES.get(ip, []))
+        if not required_libs and not has_dvc:
             print(f"{fboot_base} ({ip}): keine bekannten ausgelagerten Libs referenziert - kein Manifest noetig.")
             continue
+        if not required_libs:
+            # Nur wegen der DVC: Grundausstattung als libs[], sonst verdraengt
+            # das Manifest elf_grundausstattung.libs.json (nur EIN Manifest).
+            required_libs = preload_libs_with_requires()
 
         node_files = [p for base in NODE_BASES.get(ip, []) if (p := resolve_local_path(base)) is not None]
 
