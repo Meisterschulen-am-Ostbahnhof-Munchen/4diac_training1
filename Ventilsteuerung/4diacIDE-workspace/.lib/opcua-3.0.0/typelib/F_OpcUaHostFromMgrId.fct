@@ -34,6 +34,7 @@ VAR_INPUT
 END_VAR
 VAR
 	pos : INT;
+	length : INT;
 	address : WSTRING;
 END_VAR
 VAR CONSTANT
@@ -43,7 +44,8 @@ END_VAR
 (* devices deployed via OPC UA use the endpoint URL as MGR_ID *)
 pos := FIND(mgrId, SEPARATOR_SCHEME);
 IF GT(pos, 0) THEN
-	address := RIGHT(mgrId, LEN(mgrId) - pos - 2);
+	length := LEN(mgrId);
+	address := RIGHT(mgrId, length - pos - 2);
 ELSE
 	address := mgrId;
 END_IF;
