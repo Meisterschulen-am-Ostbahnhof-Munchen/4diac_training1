@@ -397,6 +397,13 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
    von Franz 2026-12-16. Die DVC steht außerdem auf jeden Fall in
    `files[]` des Libs-Manifests (entschieden 2026-12-16).
 8. **„Neuer“:** Entschieden (Franz, 2026-12-16): Prüfsumme nicht identisch.
+9. **Aktive DVC auf dem Anbaugerät** (Rückfrage Q3 von ELFMASTER):
+   Entschieden (Franz, 2026-12-17): Ein Anbaugerät hat im Normalfall **nur
+   eine DVC**. Mehrere DVCs gibt es nur auf dem Güllefass-Controller. Liegen
+   auf dem Anbaugerät doch mehrere, gilt die **alphabetisch erste**. Sie wird
+   in `DVC.JSON` eingetragen, nach `\\LOGIBUS\DVC\` kopiert und zum
+   Güllefass übertragen. Das entspricht der bisherigen Regel in
+   `AppTCC_LoadDvc()`, nur mit fester Sortierung statt Readdir-Reihenfolge.
 
 ## Abgrenzung
 
