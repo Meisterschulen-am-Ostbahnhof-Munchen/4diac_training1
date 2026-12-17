@@ -420,6 +420,27 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
       erste Auswahl gar nicht auf FORTE warten muss. Dann wäre ein Projekt
       ohne `TC_DVC_SOURCE` erst nach dem ersten Boot ohne Baustein wieder
       ohne Filter.
+11. **Abstecken und Entprellen** (Rückfrage Q6 von ELFMASTER): Vorschlag von
+    ELFMASTER nach Prüfung der CCI-Lib (2026-12-17), noch nicht freigegeben.
+    Die Zeiten kommen aus der CCI-Lib, wo sie eine vorgibt:
+    - **Abgesteckt** heißt: Die CCI-Lib meldet den File Server des
+      Anbaugeräts als verloren (kein FS-Status für rund 6 s) oder als
+      inaktiv im Netzwerkmanagement. Die Firmware misst dafür keine eigene
+      Zeit.
+    - **Nur die Adresse hat sich geändert** (gleicher NAME, neue
+      Source Address): kein DVC-Wechsel, nur die FS-Verbindung wird neu
+      aufgebaut.
+    - **Neustart des TC-Clients:** schließen, auf die Abmeldung warten, dann
+      neu anlegen. Die CCI-Lib erlaubt nur eine TC-Instanz je Steuergerät.
+      Bleibt die Abmeldung aus, wird nach 6 s trotzdem neu angelegt.
+    - Ein Neustart dauert selbst mindestens rund 6 bis 8 s plus Pool-Upload,
+      weil die CCI-Lib vor der Anmeldung fest 6 s wartet.
+    - **Entprellen:** mindestens 15 s zwischen zwei Neustarts. Diesen Wert
+      gibt die CCI-Lib nicht vor, er ist unser eigener. Er liegt knapp über
+      Erkennen (rund 6 s) plus Neustart (6 bis 8 s), damit sich zwei
+      Neustarts nicht überlappen.
+    - Eine Sperre während eines laufenden Auftrags kennt die CCI-Lib nicht.
+      Sie bleibt in `App_TCClient.cpp`.
 
 ## Abgrenzung
 
