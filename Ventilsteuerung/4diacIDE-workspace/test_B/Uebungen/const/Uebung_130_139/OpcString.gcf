@@ -7,25 +7,29 @@
 	<CompilerInfo packageName="Uebungen::const::Uebung_130_139">
 	</CompilerInfo>
 	<GlobalConstants>
-		<VarDeclaration Name="U137_TEXT_NODE" Type="WSTRING" Comment="137c: Knoten Text" InitialValue="&quot;/Objects/Uebungen/U137/Text,1:s=U137_Text&quot;"/>
-		<VarDeclaration Name="U137_TEXT_WRITE" Type="WSTRING" Comment="137c: Text lokal schreiben" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, U137_TEXT_NODE)"/>
-		<VarDeclaration Name="U139_TEXT_NODE" Type="WSTRING" Comment="139c: Knoten Text" InitialValue="&quot;/Objects/Uebungen/U139/Text,1:s=U139_Text&quot;"/>
-		<VarDeclaration Name="U139_TEXT_WRITE" Type="WSTRING" Comment="139c: Text lokal schreiben" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, U139_TEXT_NODE)"/>
+		<VarDeclaration Name="U137_TEXT_BROWSE" Type="WSTRING" Comment="137c: Knoten Text" InitialValue="&quot;/Objects/Uebungen/U137/Text&quot;"/>
+		<VarDeclaration Name="U137_TEXT_ID" Type="WSTRING" InitialValue="&quot;1:s=U137_Text&quot;"/>
+		<VarDeclaration Name="U137_TEXT_WRITE" Type="WSTRING" Comment="137c: Text lokal schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(U137_TEXT_BROWSE, U137_TEXT_ID)"/>
+		<VarDeclaration Name="U139_TEXT_BROWSE" Type="WSTRING" Comment="139c: Knoten Text" InitialValue="&quot;/Objects/Uebungen/U139/Text&quot;"/>
+		<VarDeclaration Name="U139_TEXT_ID" Type="WSTRING" InitialValue="&quot;1:s=U139_Text&quot;"/>
+		<VarDeclaration Name="U139_TEXT_WRITE" Type="WSTRING" Comment="139c: Text lokal schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(U139_TEXT_BROWSE, U139_TEXT_ID)"/>
 	</GlobalConstants>
 	<OriginalSource><![CDATA[(*
  * OPC-UA-IDs fuer STRING ueber CAN: der empfangene Text wird lokal per PUBLISH (WRITE)
  * auf einen Knoten geschrieben und kann z. B. mit UaExpert angesehen werden.
- * Aufbau der IDs: *_NODE einmal, dazu MyLib_OPC::F_OPC_LOCAL.
+ * Aufbau der IDs: *_BROWSE/*_ID einmal, dazu eclipse4diac::opcua::F_OpcUaCreateWriteId.
  *)
 PACKAGE Uebungen::const::Uebung_130_139;
 
 GLOBALCONSTANTS OpcString
 	VAR_GLOBAL CONSTANT
-		U137_TEXT_NODE : WSTRING := "/Objects/Uebungen/U137/Text,1:s=U137_Text"; // 137c: Knoten Text
-		U137_TEXT_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", U137_TEXT_NODE); // 137c: Text lokal schreiben
+		U137_TEXT_BROWSE : WSTRING := "/Objects/Uebungen/U137/Text"; // 137c: Knoten Text
+		U137_TEXT_ID : WSTRING := "1:s=U137_Text";
+		U137_TEXT_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(U137_TEXT_BROWSE, U137_TEXT_ID); // 137c: Text lokal schreiben
 
-		U139_TEXT_NODE : WSTRING := "/Objects/Uebungen/U139/Text,1:s=U139_Text"; // 139c: Knoten Text
-		U139_TEXT_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", U139_TEXT_NODE); // 139c: Text lokal schreiben
+		U139_TEXT_BROWSE : WSTRING := "/Objects/Uebungen/U139/Text"; // 139c: Knoten Text
+		U139_TEXT_ID : WSTRING := "1:s=U139_Text";
+		U139_TEXT_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(U139_TEXT_BROWSE, U139_TEXT_ID); // 139c: Text lokal schreiben
 	END_VAR
 END_GLOBALCONSTANTS
 ]]></OriginalSource>

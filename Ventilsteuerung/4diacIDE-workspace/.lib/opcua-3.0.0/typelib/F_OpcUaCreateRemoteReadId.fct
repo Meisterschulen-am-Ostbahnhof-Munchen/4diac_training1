@@ -43,6 +43,7 @@ VAR_INPUT
 END_VAR
 VAR
 	nodeIdPart : WSTRING;
+	pos : INT;
 END_VAR
 VAR CONSTANT
 	PREFIX : WSTRING := "opc_ua[READ;opc.tcp://";
@@ -53,7 +54,10 @@ VAR CONSTANT
 	NODEID_TYPE : WSTRING := "s=";
 	NODEID_ASSIGN : WSTRING := "=";
 END_VAR
-IF GT(FIND(instanceNodeId, NODEID_ASSIGN), 0) THEN
+pos := FIND(instanceNodeId, NODEID_ASSIGN);
+IF EQ(instanceNodeId, "") THEN
+	nodeIdPart := ""; (* browse path only, the comma must be omitted as well *)
+ELSIF GT(pos, 0) THEN
 	nodeIdPart := CONCAT(NODEID_SEPARATOR, instanceNodeId); (* full NodeId, e.g. 1:s=X or i=85 *)
 ELSE
 	nodeIdPart := CONCAT(NODEID_SEPARATOR, NODEID_TYPE, instanceNodeId); (* plain string identifier *)
