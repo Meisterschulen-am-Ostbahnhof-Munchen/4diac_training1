@@ -1,6 +1,6 @@
 # DVC-Auswahl passend zum Anbaugerät
 
-Konzept und Auftrag an die Firmware (ELFMASTER, LOGIBUS-Repo). Stand 2026-12-16.
+Konzept und Auftrag an die Firmware (ELFMASTER, LOGIBUS-Repo). Stand 2026-12-17.
 
 ## Ausgangslage
 
@@ -109,9 +109,9 @@ zwei Dateien im freigegebenen Bereich ab:
   3. Sonst die DVC holen, SHA-256 über die übertragene Datei rechnen und mit
      `DVC.JSON` vergleichen. Stimmt sie nicht, wird die Datei verworfen und
      die alte bleibt gültig.
-- **Kein `DVC.JSON`** (fremdes Anbaugerät): Der Controller sucht per FsDir
-  eine `*.DVC` im Volume, liest sie ganz und rechnet selbst. Ein DDOP ist
-  meist nur einige KB groß.
+- **Kein `DVC.JSON`** (fremdes Anbaugerät): Es wird **nichts übertragen**
+  (Franz, 2026-12-17, Frage 12). Es gilt die lokale DVC zu diesem NAME oder
+  die Ausweich-DVC.
 - Die Kopie zählt gegen das Kontingent von `/data/fs`.
 
 Die Firmware hat alles, was dafür nötig ist: cJSON (wird vom ELF-Loader
@@ -416,12 +416,21 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
       aber 60 s. Ohne gespeicherten Wert gelten die 10 s.
     - Kommt bis dahin kein `INIT`, gilt die Ausweich-DVC. Das spätere `INIT`
       löst die Auswahl neu aus, wie oben.
-    - Offen: Ob zusätzlich der letzte Filter im NVS liegen soll, damit die
-      erste Auswahl gar nicht auf FORTE warten muss. Dann wäre ein Projekt
-      ohne `TC_DVC_SOURCE` erst nach dem ersten Boot ohne Baustein wieder
-      ohne Filter.
+    - **Entschieden (Franz, 2026-12-17), nach Prüfung des CCI-VT-Clients
+      durch ELFMASTER**, ersetzt die beiden Punkte oben, wo sie abweichen:
+      - Gespeichert wird **nicht im NVS**, sondern wie bei VT und TC in einer
+        INI: `/data/dvc_index.ini`, Abschnitt `[boot]`, Schlüssel `init_ms`.
+        Löschen von `/data` setzt den Wert mit zurück.
+      - Wartezeit = gemessene Zeit × 1,5 + 2 s, Default 10 s, höchstens 60 s.
+        Anders als beim VT meldet kein Gerät die Zeit, sie ist gemessen,
+        daher der Zuschlag.
+      - Geschrieben wird nur, wenn das `INIT` kam und der neue Wert um mehr
+        als 20 % abweicht. So wird `/data` nicht bei jedem Boot beschrieben.
+      - Der letzte Filter wird **nicht** gespeichert. Ohne `INIT` gibt es
+        keinen Filter, und ohne Filter wird nichts übertragen.
 11. **Abstecken und Entprellen** (Rückfrage Q6 von ELFMASTER): Vorschlag von
-    ELFMASTER nach Prüfung der CCI-Lib (2026-12-17), noch nicht freigegeben.
+    ELFMASTER nach Prüfung der CCI-Lib (2026-12-17), **genehmigt von Franz
+    2026-12-17**.
     Die Zeiten kommen aus der CCI-Lib, wo sie eine vorgibt:
     - **Abgesteckt** heißt: Die CCI-Lib meldet den File Server des
       Anbaugeräts als verloren (kein FS-Status für rund 6 s) oder als
@@ -441,6 +450,32 @@ Test: mit echten Terminals (CCI 1200 und mindestens ein weiteres).
       Neustarts nicht überlappen.
     - Eine Sperre während eines laufenden Auftrags kennt die CCI-Lib nicht.
       Sie bleibt in `App_TCClient.cpp`.
+12. **Weitere Rückfragen von ELFMASTER**, entschieden von Franz 2026-12-17:
+    - **Q1, mehrere zugelassene File Server am Bus** (z. B. ein weiterer
+      logiBUS): Der File Server mit `\\LOGIBUS\DVC\DVC.JSON` hat Vorrang.
+      Haben mehrere eins, gilt die niedrigste Adresse, mit Warnung im Log.
+    - **Q2, fremdes Anbaugerät ohne `DVC.JSON`:** Es wird nichts übertragen.
+      Es gilt die lokale DVC zu diesem NAME oder die Ausweich-DVC. Keine Suche
+      nach `*.DVC` auf fremden Laufwerken.
+    - **Q5, FS-Verbindungen:** Die DVC-Auswahl belegt eine der 4
+      FS-Client-Verbindungen nur während einer Übertragung. Sind alle
+      belegt, wird später erneut versucht.
+    - **Q7, Lieferung in drei Commits**, nach jedem wird geflasht und
+      getestet:
+      (a) Verzeichnis `dvc_index.ini`, Ausweich-DVC, Fehlerbehebungen in
+      `AppTCC_LoadDvc()`, `DVC.JSON` am Anbaugerät;
+      (b) Holen per FS-Client, Filter, forte-Modul `TC_DVC_SOURCE`;
+      (c) Wechsel zur Laufzeit mit Neustart des TC-Clients.
+    - **Schnittstelle `TC_DVC_SOURCE`: die volle Variante.**
+      - `INIT` → `INITO` mit `QO`, `STATUS`. Eingänge `QI`, `NAME_1..4`,
+        `MASK_1..4` (`NAMEFIELD_T`). Ein Paar zählt nur, wenn seine Maske
+        nicht 0 ist. Für HR Agrartechnik reicht `MASK.wManufCode = 16#7FF`.
+      - `REQ` → `CNF`, und `IND`, wenn die Firmware eine Änderung meldet.
+        Beide mit `QO`, `STATUS`, `DVC_FILE`, `SOURCE` (USINT: 0 = kein
+        DDOP, 1 = Ausweich-DVC, 2 = lokal zum NAME, 3 = gerade übertragen),
+        `IMPL_NAME` (`NAMEFIELD_T`), `PENDING` (Wechsel wartet auf das Ende
+        des Auftrags).
+      - Mehrere Instanzen: Es gilt das letzte `INIT`, mit Warnung im Log.
 
 ## Abgrenzung
 
