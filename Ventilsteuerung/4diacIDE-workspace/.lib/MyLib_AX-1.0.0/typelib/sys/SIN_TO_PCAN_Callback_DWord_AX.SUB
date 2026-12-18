@@ -2,7 +2,7 @@
 <SubAppType Name="SIN_TO_PCAN_Callback_DWord_AX" Comment="AX-Variante: GEN_SIN ueber GEN_SIN_AR (AR-Adapter) und Adapter-Konverter. Sinus-Signalgenerator (GEN_SIN) als PCAN-Callback-CAN-Botschaft senden, Wert als&#10;volle DWORD-Genauigkeit gepackt. Diagnose/Debug-Baustein zum Plotten auf PCAN&#10;Explorer.">
 	<Identification Standard="61499-2">
 	</Identification>
-	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Moritz Ortmeier" Date="2026-12-12" Remarks="AX-Variante von MyLib_B::SIN_TO_PCAN_Callback_DWord (GEN_SIN -> GEN_SIN_AR, F_REAL_TO_DWORD -> AR_TO_AUDI + AUDI_UDI_TO_UDINT + F_UDINT_TO_DWORD)">
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Moritz Ortmeier" Date="2026-12-12" Remarks="AX-Variante von MyLib_B::SIN_TO_PCAN_Callback_DWord (GEN_SIN -> GEN_SIN_AR, F_REAL_TO_DWORD -> AR_TO_AUDI + AUDI_UDI_TO_UDINT + F_UDINT_TO_DWORD; GEN_SIN_AR (AR_REAL_TO_R) 2026-12-18 korrigiert)">
 	</VersionInfo>
 	<CompilerInfo packageName="MyLib::sys">
 	</CompilerInfo>
@@ -23,12 +23,12 @@
 		<FB Name="BYTES_TO_ARR08B" Type="logiBUS::utils::conversion::arr::reversing::DWORDS_TO_ARR08B" x="-4500" y="200">
 			<Parameter Name="IN_01" Value="16#00"/>
 		</FB>
-		<FB Name="GEN_SIN" Type="OSCAT_adapter::Engineering::signal_generators::GEN_SIN_AR" x="-9000" y="-100">
+		<SubApp Name="GEN_SIN" Type="OSCAT_adapter::Engineering::signal_generators::GEN_SIN_AR" x="-9000" y="-100">
 			<Parameter Name="PT" Value="T#10s"/>
 			<Parameter Name="AM" Value="10.0"/>
 			<Parameter Name="OS" Value="5.0"/>
 			<Parameter Name="DL" Value="0.0"/>
-		</FB>
+		</SubApp>
 		<FB Name="AR_TO_AUDI" Type="adapter::conversion::unidirectional::AR_TO_AUDI" x="-7800" y="0">
 		</FB>
 		<FB Name="AUDI_UDI_TO_UDINT" Type="adapter::conversion::unidirectional::AUDI_UDI_TO_UDINT" x="-6900" y="0">
