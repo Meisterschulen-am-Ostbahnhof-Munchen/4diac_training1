@@ -1,6 +1,6 @@
 # Übungen für Schalter (rastend) – Konzept
 
-Stand: 2026-12-20, Entwurf; Abschnitte 4 und 5 festgelegt. Branch `feature/uebungen-schalter`.
+Stand: 2026-12-20, Entwurf; Abschnitte 4 bis 6 festgelegt. Branch `feature/uebungen-schalter`.
 
 ## 1. Ausgangslage
 
@@ -57,7 +57,7 @@ Nur dort, wo es um Ein und Aus geht. Übungen, die gerade den Klick, den Doppelk
 | Schrittketten, Lauflicht | `035…063` | Start/Stopp per Schalter: Kette läuft, solange „Ein“; „Aus“ stoppt oder setzt zurück |
 | Speichern | `004a11a/b` | entfällt; der Schalter speichert selbst (Hinweis in der Doku) |
 
-Erste Lieferung: die Übungsreihen **Toggle bei Flanken** (Abschnitt 4) und **SR-Flip-Flop bei Flanken** (Abschnitt 5). Danach die Gruppen **Ein/Aus** und **Blinker**, die übrigen, wenn die Grundform passt.
+Erste Lieferung: die Übungsreihen **Toggle bei Flanken** (Abschnitt 4) **SR-Flip-Flop bei Flanken** (Abschnitt 5) und **Wechselschaltung** (Abschnitt 6). Danach die Gruppen **Ein/Aus** und **Blinker**, die übrigen, wenn die Grundform passt.
 
 ## 4. Erste Übungsreihe: Toggle bei Flanken (Basis `Uebung_004a`)
 
@@ -141,15 +141,31 @@ Festgelegt am 2026-12-20. Vorbild sind `test_B/Uebungen/Uebung_006.SUB` und `tes
 - S1–S6: Mit einem Schalter als `START` setzt schon das Einschalten (S2/S4), das Ausschalten (S3/S5) oder beides (S1/S6). Ein- und Ausschalten des `START`-Schalters setzt bei S1/S6 zweimal, ändert also nichts mehr, nachdem einmal gesetzt ist.
 - S7/S8: Erst die Kombination „steigend setzt, fallend setzt zurück“ macht aus dem SR-Flip-Flop eine Schalter-Auswertung. Der Vergleich mit `logiBUS_IX` direkt auf den Ausgang (`Uebung_001`) zeigt: Für einen reinen Schalter braucht man das Flip-Flop nicht. Man braucht es erst, wenn ein zweiter Befehl (`STOP`) dazukommt.
 
-## 6. Benennung und Ablage
+## 6. Dritte Übungsreihe: Wechselschaltung (Basis `Uebung_004a`)
 
-- Neue Übungen mit dem Suffix `_S` und einer laufenden Nummer, z. B. `Uebung_004a_S1.SUB` neben `Uebung_004a.SUB`. Es gibt bisher keine Datei mit `_S`.
+Festgelegt am 2026-12-20. Die klassische Wechselschaltung aus der Elektroinstallation (Treppenhaus): eine Lampe, zwei Schalter an zwei Stellen. **Jeder Schalter löst an jeder Flanke einen Wechsel aus**, egal in welcher Stellung der andere steht.
+
+Aufbau wie `Uebung_004a` / `Uebung_004a_AX`, aber mit zwei Schaltern: `Input_I1` und `Input_I2`, beide auf `CLK` desselben T-Flip-Flops (`E_T_FF` bzw. `AX_T_FF`), `Q` auf `DigitalOutput_Q1`.
+
+| Datei (B / AX) | je Schalter (`Input_I1`, `Input_I2`) | auf `CLK` |
+|---|---|---|
+| `Uebung_004a_W1` / `Uebung_004a_W1_AX` | `logiBUS_IX` + `E_RF_TRIG` (AX: `logiBUS_IXA` + `AX_RF_TRIG`) | `ER` und `EF` beider Trigger, also vier Event-Verbindungen |
+| `Uebung_004a_W2` / `Uebung_004a_W2_AX` | 2× `logiBUS_IE` `BUTTON_PRESS_DOWN` / `BUTTON_PRESS_UP` | `IND` aller vier `logiBUS_IE` |
+
+- FB-Namen: `Schalter1_I1`, `Schalter2_I2`, Trigger `Schalter1_TRIG`, `Schalter2_TRIG`; bei W2 `Schalter1_DOWN`, `Schalter1_UP`, `Schalter2_DOWN`, `Schalter2_UP`.
+- Mehrere Event-Verbindungen auf `CLK` ohne `E_MERGE`, wie in `Uebung_004a3`.
+- Was die Reihe zeigen soll: Elektrisch braucht die Wechselschaltung zwei Wechselschalter und zwei Korrespondierende. In der Steuerung genügen zwei einfache Schalter und ein T-Flip-Flop. Der Zustand steckt im Programm, nicht in der Stellung der Schalter. Deshalb verrät die Schalterstellung nicht, ob die Lampe an ist.
+- Mögliche Erweiterung später: Kreuzschaltung mit drei Schaltern (`Input_I3` ebenso auf `CLK`), zeigt, dass das Programm beliebig viele Stellen ohne Mehraufwand kann.
+
+## 7. Benennung und Ablage
+
+- Neue Übungen mit dem Suffix `_S` (Schalter) bzw. `_W` (Wechselschaltung) und einer laufenden Nummer, z. B. `Uebung_004a_S1.SUB` neben `Uebung_004a.SUB`. Es gibt bisher keine Datei mit `_S` oder `_W`.
 - Kommentar der Übung beginnt mit „Schalter:“, damit man sie in der Liste von `uebung_waehlen.py` sofort erkennt.
 - B und AX werden gleich zusammen angelegt (`Uebung_004a_S1_AX.SUB` mit `logiBUS_IXA`); Vorgehen nach dem Skill `4diac-ax-uebungen-umstellung`.
 - Keine neuen FB-Typen nötig, deshalb auch keine neuen ELFs.
 - Doku der Übungen im Wiki 4.2 (`4diac-exercises-docs`) als eigener Abschnitt „Schalter“.
 
-## 7. Offene Fragen
+## 8. Offene Fragen
 
 1. Grundform A (`logiBUS_IX` mit `REQ` beim Start) für alle Schalter-Übungen, oder B als Grundform?
 2. Nach der Flanken-Reihe: nur Ein/Aus, SR und Blinker, oder gleich alle Gruppen aus Abschnitt 3?
