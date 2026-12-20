@@ -13,27 +13,26 @@
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-<xs:include schemaLocation="system.xsd"/>
-<xs:include schemaLocation="common.xsd"/>
+<xs:include schemaLocation="datatype.xsd"/>
 
-<xs:include schemaLocation="fbnetwork.xsd"/>
-<xs:element name="DeviceType">
+<xs:element name="AttributeDeclaration">
   <xs:complexType>
     <xs:complexContent>
       <xs:extension base="LibraryElement">
         <xs:sequence>
-          <xs:element ref="VarDeclaration" minOccurs="0" maxOccurs="unbounded"/>
-          <xs:element name="ResourceTypeName" type="ResourceTypeName" minOccurs="0" maxOccurs="unbounded"/>
-          <xs:element name="Resource"         type="Resource"         minOccurs="0" maxOccurs="unbounded"/>
-          <xs:element name="DataConnections"  type="DataConnections"  minOccurs="0" maxOccurs="1"/>
+          <xs:choice>
+            <xs:element ref="DirectlyDerivedType"/>
+            <xs:element ref="EnumeratedType"/>
+            <xs:element ref="SubrangeType"/>
+            <xs:element ref="ArrayType"/>
+            <xs:element ref="StructuredType"/>
+          </xs:choice>
+          <xs:group ref="AttributeGroup"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
 </xs:element>
 
-<xs:complexType name="ResourceTypeName">
-  <xs:attribute name="Name" type="ImportDeclaration" use="required"/>
-</xs:complexType>
 
 </xs:schema>

@@ -47,7 +47,7 @@ python -m pip install lxml
 Run the validator by passing the path of the XML file:
 
 ```bash
-python .agents/skills/iec61499-creator/scripts/validate.py <path_to_xml_file>
+python .claude/skills/iec61499-creator/scripts/validate.py <path_to_xml_file>
 ```
 
 **Gap: `check_keywords.py` does not check `packageName`.** It only checks `Name`/`Var`-style identifiers, not the `::`-separated segments of a `CompilerInfo packageName` attribute. The real 4diac IDE *does* flag a reserved keyword there ("Package Name: 'X' is a reserved keyword in segment of package name..."), e.g. `Override` (matches `OVERRIDE` in [Keywords.md](references/Keywords.md)). When choosing a new package/folder segment, check it against Keywords.md by hand — a clean `validate.py` run does not guarantee the package name is safe.

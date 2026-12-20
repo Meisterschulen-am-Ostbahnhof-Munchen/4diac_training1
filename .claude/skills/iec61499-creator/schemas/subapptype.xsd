@@ -13,23 +13,21 @@
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-<xs:include schemaLocation="block-common.xsd"/>
+<xs:include schemaLocation="subappnetwork.xsd"/>
 
-<xs:include schemaLocation="common.xsd"/>
-<xs:element name="AdapterType">
+<xs:element name="SubAppType">
   <xs:complexType>
     <xs:complexContent>
       <xs:extension base="LibraryElement">
         <xs:sequence>
-          <xs:element name="InterfaceList" type="InterfaceList"/>
-          <xs:element name="Service"       type="Service" minOccurs="0"/>
+          <xs:element name="SubAppInterfaceList" type="SubAppInterfaceList"/>
+          <xs:element name="SubAppNetwork"       type="SubAppNetwork"/>
+          <xs:element name="Service"             type="Service" minOccurs="0"/>
           <xs:group ref="AttributeGroup"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
 </xs:element>
-
-
 
 </xs:schema>

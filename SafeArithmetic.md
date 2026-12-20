@@ -105,7 +105,7 @@ carries both `OUT` and `LIMIT_HIT`:
 - `SAFE_DIV.fbt` — fixed 2-input, `ANY_NUM`.
 
 All 8 validated with
-`python .agents/skills/iec61499-creator/scripts/validate.py <file>`
+`python .claude/skills/iec61499-creator/scripts/validate.py <file>`
 against `schemas/fbtype.xsd`.
 
 ## Part B — Native FORTE backend (repo: `C:\git2\ms\4diac-forte`)

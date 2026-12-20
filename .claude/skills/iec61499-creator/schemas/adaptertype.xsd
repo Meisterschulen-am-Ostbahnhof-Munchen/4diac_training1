@@ -13,25 +13,22 @@
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-<xs:include schemaLocation="subappnetwork.xsd"/>
+<xs:include schemaLocation="block-common.xsd"/>
 
-<xs:include schemaLocation="common.xsd"/>
-<xs:element name="ResourceType">
+<xs:element name="AdapterType">
   <xs:complexType>
     <xs:complexContent>
       <xs:extension base="LibraryElement">
         <xs:sequence>
-          <xs:element name="FBTypeName"    type="FBTypeName"    minOccurs="0" maxOccurs="unbounded"/>
-          <xs:element ref="VarDeclaration" minOccurs="0"        maxOccurs="unbounded"/>
-          <xs:element name="FBNetwork" type="SubAppNetwork" minOccurs="0" maxOccurs="1"/>
+          <xs:element name="InterfaceList" type="InterfaceList"/>
+          <xs:element name="Service"       type="Service" minOccurs="0"/>
+          <xs:group ref="AttributeGroup"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
 </xs:element>
 
-<xs:complexType name="FBTypeName">
-  <xs:attribute name="Name" type="ImportDeclaration" use="required"/>
-</xs:complexType>
+
 
 </xs:schema>
