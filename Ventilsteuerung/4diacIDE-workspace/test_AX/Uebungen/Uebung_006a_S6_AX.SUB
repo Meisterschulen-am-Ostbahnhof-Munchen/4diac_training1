@@ -15,36 +15,36 @@
 	<SubAppInterfaceList>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" x="-2500" y="1200">
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" x="-2400" y="1000">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="DigitalInput_S_DOWN_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+		<FB Name="DigitalInput_S_DOWN_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7700" y="-700">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="DigitalInput_S_UP_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="500">
+		<FB Name="DigitalInput_S_UP_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="300">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
 		</FB>
-		<FB Name="DigitalInput_R_DOWN_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1200">
+		<FB Name="DigitalInput_R_DOWN_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1300">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="DigitalInput_R_UP_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1900">
+		<FB Name="DigitalInput_R_UP_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="2300">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
 		</FB>
-		<FB Name="DigitalInput_CLK_DOWN_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="2600">
+		<FB Name="DigitalInput_CLK_DOWN_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="3300">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I3"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="DigitalInput_CLK_UP_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="3300">
+		<FB Name="DigitalInput_CLK_UP_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-7500" y="4300">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I3"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
@@ -52,15 +52,15 @@
 		<FB Name="AX_T_FF_SR" Type="adapter::events::unidirectional::AX_T_FF_SR" x="-4200" y="1200">
 		</FB>
 		<EventConnections>
-			<Connection Source="DigitalInput_S_DOWN_I1.IND" Destination="AX_T_FF_SR.S"/>
-			<Connection Source="DigitalInput_S_UP_I1.IND" Destination="AX_T_FF_SR.S"/>
-			<Connection Source="DigitalInput_R_DOWN_I2.IND" Destination="AX_T_FF_SR.R"/>
-			<Connection Source="DigitalInput_R_UP_I2.IND" Destination="AX_T_FF_SR.R"/>
-			<Connection Source="DigitalInput_CLK_DOWN_I3.IND" Destination="AX_T_FF_SR.CLK"/>
-			<Connection Source="DigitalInput_CLK_UP_I3.IND" Destination="AX_T_FF_SR.CLK"/>
+			<Connection Source="DigitalInput_S_DOWN_I1.IND" Destination="AX_T_FF_SR.S" dx1="1360"/>
+			<Connection Source="DigitalInput_S_UP_I1.IND" Destination="AX_T_FF_SR.S" dx1="1240"/>
+			<Connection Source="DigitalInput_R_DOWN_I2.IND" Destination="AX_T_FF_SR.R" dx1="1220"/>
+			<Connection Source="DigitalInput_R_UP_I2.IND" Destination="AX_T_FF_SR.R" dx1="1360"/>
+			<Connection Source="DigitalInput_CLK_DOWN_I3.IND" Destination="AX_T_FF_SR.CLK" dx1="1760"/>
+			<Connection Source="DigitalInput_CLK_UP_I3.IND" Destination="AX_T_FF_SR.CLK" dx1="1706.67"/>
 		</EventConnections>
 		<AdapterConnections>
-			<Connection Source="AX_T_FF_SR.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="AX_T_FF_SR.Q" Destination="DigitalOutput_Q1.OUT" dx1="473.33"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

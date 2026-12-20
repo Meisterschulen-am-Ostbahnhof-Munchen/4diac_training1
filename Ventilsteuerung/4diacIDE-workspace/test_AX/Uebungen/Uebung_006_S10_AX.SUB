@@ -17,7 +17,7 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="START_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+		<FB Name="START_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-600">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
@@ -30,11 +30,11 @@
 		<FB Name="AX_SR" Type="adapter::events::unidirectional::AX_SR" x="-4200" y="-200">
 		</FB>
 		<EventConnections>
-			<Connection Source="START_DOWN.IND" Destination="AX_SR.S"/>
-			<Connection Source="START_UP.IND" Destination="AX_SR.R"/>
+			<Connection Source="START_DOWN.IND" Destination="AX_SR.S" dx1="1253.33"/>
+			<Connection Source="START_UP.IND" Destination="AX_SR.R" dx1="1253.33"/>
 		</EventConnections>
 		<AdapterConnections>
-			<Connection Source="AX_SR.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="AX_SR.Q" Destination="DigitalOutput_Q1.OUT" dx1="586.67"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

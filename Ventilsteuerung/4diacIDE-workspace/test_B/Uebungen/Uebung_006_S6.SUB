@@ -18,12 +18,12 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="START_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+		<FB Name="START_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-900">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="START_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="500">
+		<FB Name="START_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="100">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
@@ -33,7 +33,7 @@
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="STOP_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1900">
+		<FB Name="STOP_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="2200">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
@@ -41,14 +41,14 @@
 		<FB Name="E_SR" Type="iec61499::events::E_SR" x="-4200" y="500">
 		</FB>
 		<EventConnections>
-			<Connection Source="START_DOWN.IND" Destination="E_SR.S"/>
-			<Connection Source="START_UP.IND" Destination="E_SR.S"/>
-			<Connection Source="STOP_DOWN.IND" Destination="E_SR.R"/>
-			<Connection Source="STOP_UP.IND" Destination="E_SR.R"/>
-			<Connection Source="E_SR.EO" Destination="DigitalOutput_Q1.REQ"/>
+			<Connection Source="START_DOWN.IND" Destination="E_SR.S" dx1="1253.33"/>
+			<Connection Source="START_UP.IND" Destination="E_SR.S" dx1="1253.33"/>
+			<Connection Source="STOP_DOWN.IND" Destination="E_SR.R" dx1="1700"/>
+			<Connection Source="STOP_UP.IND" Destination="E_SR.R" dx1="1720"/>
+			<Connection Source="E_SR.EO" Destination="DigitalOutput_Q1.REQ" dx1="613.33"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="E_SR.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="E_SR.Q" Destination="DigitalOutput_Q1.OUT" dx1="613.33"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>

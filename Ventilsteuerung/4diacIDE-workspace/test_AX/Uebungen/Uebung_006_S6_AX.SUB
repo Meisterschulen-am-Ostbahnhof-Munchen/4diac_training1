@@ -18,12 +18,12 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="START_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+		<FB Name="START_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-1100">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="START_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="500">
+		<FB Name="START_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-100">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
@@ -33,7 +33,7 @@
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="STOP_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1900">
+		<FB Name="STOP_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="2200">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
@@ -41,13 +41,13 @@
 		<FB Name="AX_SR" Type="adapter::events::unidirectional::AX_SR" x="-4200" y="500">
 		</FB>
 		<EventConnections>
-			<Connection Source="START_DOWN.IND" Destination="AX_SR.S"/>
-			<Connection Source="START_UP.IND" Destination="AX_SR.S"/>
-			<Connection Source="STOP_DOWN.IND" Destination="AX_SR.R"/>
-			<Connection Source="STOP_UP.IND" Destination="AX_SR.R"/>
+			<Connection Source="START_DOWN.IND" Destination="AX_SR.S" dx1="1253.33"/>
+			<Connection Source="START_UP.IND" Destination="AX_SR.S" dx1="1253.33"/>
+			<Connection Source="STOP_DOWN.IND" Destination="AX_SR.R" dx1="1486.67"/>
+			<Connection Source="STOP_UP.IND" Destination="AX_SR.R" dx1="1480"/>
 		</EventConnections>
 		<AdapterConnections>
-			<Connection Source="AX_SR.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="AX_SR.Q" Destination="DigitalOutput_Q1.OUT" dx1="586.67"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

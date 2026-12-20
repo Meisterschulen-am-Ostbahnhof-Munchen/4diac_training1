@@ -18,22 +18,22 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="Schalter1_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+		<FB Name="Schalter1_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-600">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="Schalter1_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="500">
+		<FB Name="Schalter1_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="400">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
 		</FB>
-		<FB Name="Schalter2_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1200">
+		<FB Name="Schalter2_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1400">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="Schalter2_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1900">
+		<FB Name="Schalter2_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="2400">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
@@ -41,13 +41,13 @@
 		<FB Name="AX_T_FF" Type="adapter::events::unidirectional::AX_T_FF" x="-4200" y="500">
 		</FB>
 		<EventConnections>
-			<Connection Source="Schalter1_DOWN.IND" Destination="AX_T_FF.CLK"/>
-			<Connection Source="Schalter1_UP.IND" Destination="AX_T_FF.CLK"/>
-			<Connection Source="Schalter2_DOWN.IND" Destination="AX_T_FF.CLK"/>
-			<Connection Source="Schalter2_UP.IND" Destination="AX_T_FF.CLK"/>
+			<Connection Source="Schalter1_DOWN.IND" Destination="AX_T_FF.CLK" dx1="1253.33"/>
+			<Connection Source="Schalter1_UP.IND" Destination="AX_T_FF.CLK" dx1="1253.33"/>
+			<Connection Source="Schalter2_DOWN.IND" Destination="AX_T_FF.CLK" dx1="1253.33"/>
+			<Connection Source="Schalter2_UP.IND" Destination="AX_T_FF.CLK" dx1="1253.33"/>
 		</EventConnections>
 		<AdapterConnections>
-			<Connection Source="AX_T_FF.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="AX_T_FF.Q" Destination="DigitalOutput_Q1.OUT" dx1="540"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

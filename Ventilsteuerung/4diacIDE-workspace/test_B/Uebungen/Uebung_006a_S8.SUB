@@ -19,17 +19,17 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="DigitalInput_S_DOWN_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+		<FB Name="DigitalInput_S_DOWN_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7700" y="-600">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="DigitalInput_S_UP_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="500">
+		<FB Name="DigitalInput_S_UP_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="400">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
 		</FB>
-		<FB Name="DigitalInput_R_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1200">
+		<FB Name="DigitalInput_R_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1400">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
@@ -42,14 +42,14 @@
 		<FB Name="E_T_FF_SR" Type="iec61499::events::E_T_FF_SR" x="-4200" y="1200">
 		</FB>
 		<EventConnections>
-			<Connection Source="DigitalInput_S_DOWN_I1.IND" Destination="E_T_FF_SR.S"/>
-			<Connection Source="DigitalInput_S_UP_I1.IND" Destination="E_T_FF_SR.R"/>
-			<Connection Source="DigitalInput_R_I2.IND" Destination="E_T_FF_SR.R"/>
-			<Connection Source="DigitalInput_CLK_I3.IND" Destination="E_T_FF_SR.CLK"/>
-			<Connection Source="E_T_FF_SR.EO" Destination="DigitalOutput_Q1.REQ"/>
+			<Connection Source="DigitalInput_S_DOWN_I1.IND" Destination="E_T_FF_SR.S" dx1="1833.33"/>
+			<Connection Source="DigitalInput_S_UP_I1.IND" Destination="E_T_FF_SR.R" dx1="1240"/>
+			<Connection Source="DigitalInput_R_I2.IND" Destination="E_T_FF_SR.R" dx1="1253.33"/>
+			<Connection Source="DigitalInput_CLK_I3.IND" Destination="E_T_FF_SR.CLK" dx1="2173.33"/>
+			<Connection Source="E_T_FF_SR.EO" Destination="DigitalOutput_Q1.REQ" dx1="493.33"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="E_T_FF_SR.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="E_T_FF_SR.Q" Destination="DigitalOutput_Q1.OUT" dx1="493.33"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>

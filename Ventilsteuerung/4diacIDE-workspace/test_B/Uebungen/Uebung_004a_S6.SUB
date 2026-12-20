@@ -17,12 +17,12 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="DigitalInput_DOWN_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+		<FB Name="DigitalInput_DOWN_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-800">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
 		</FB>
-		<FB Name="DigitalInput_UP_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="500">
+		<FB Name="DigitalInput_UP_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="200">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
@@ -30,12 +30,12 @@
 		<FB Name="E_T_FF" Type="iec61499::events::E_T_FF" x="-4200" y="-200">
 		</FB>
 		<EventConnections>
-			<Connection Source="DigitalInput_DOWN_I1.IND" Destination="E_T_FF.CLK"/>
-			<Connection Source="DigitalInput_UP_I1.IND" Destination="E_T_FF.CLK"/>
-			<Connection Source="E_T_FF.EO" Destination="DigitalOutput_Q1.REQ"/>
+			<Connection Source="DigitalInput_DOWN_I1.IND" Destination="E_T_FF.CLK" dx1="1240"/>
+			<Connection Source="DigitalInput_UP_I1.IND" Destination="E_T_FF.CLK" dx1="1253.33"/>
+			<Connection Source="E_T_FF.EO" Destination="DigitalOutput_Q1.REQ" dx1="566.67"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="E_T_FF.Q" Destination="DigitalOutput_Q1.OUT"/>
+			<Connection Source="E_T_FF.Q" Destination="DigitalOutput_Q1.OUT" dx1="566.67"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>
