@@ -68,7 +68,7 @@ Anbindung alter Event-Logik: String-Eingang (`StringValue_AIS`) -> `AIS_S_TO_STR
 
 ## 8. Abhängigkeiten
 
-Neue Wrapper-Typen aus fremden Bibliotheken brauchen in `MANIFEST.MF` der Bibliothek (z. B. MyLib_AX) je ein `<Required SymbolicName="..." Version="..."/>` (benutzt: `isobus_pgn 3.0.0`, `convert 3.0.0`, `iec61131-3 3.0.1`, `logiBUS_utils 3.0.0`, `OSCAT_adapter 3.0.0`) und in `.project` den passenden Link `External Libraries/<lib>` (`WORKSPACE_LOC/.lib/<lib>-<ver>/typelib` plus `MANIFEST.MF`). Vorbild: MyLib_B. Die Bibliotheken liegen unter `Ventilsteuerung/4diacIDE-workspace/.lib/`.
+Neue Wrapper-Typen aus fremden Bibliotheken brauchen in `MANIFEST.MF` der Bibliothek (z. B. MyLib_AX) je ein `<Required SymbolicName="..." Version="..."/>` (benutzt: `isobus_pgn 3.0.0`, `convert 3.0.0`, `iec61131-3 3.0.1`, `logiBUS_utils 3.0.0`, `OSCAT_adapter 3.0.0`) und in `.project` den passenden Link `External Libraries/<lib>` (`WORKSPACE_LOC/.lib/<lib>-<ver>/typelib` plus `MANIFEST.MF`). Auch ein *nachträglich* eingebauter Konverter braucht sein `Required` (Fall `GEN_SIN_AR`: `AR_REAL_TO_R` aus `adapter_conversion`, in `OSCAT_adapter` vorher entfernt, da ungenutzt). Die IDE zeigt das nicht immer als Fehler; deshalb nach jedem Wrapper-Umbau pro Bibliothek die Pakete aller verwendeten Typen gegen die `Required`-Liste prüfen. Vorbild: MyLib_B. Die Bibliotheken liegen unter `Ventilsteuerung/4diacIDE-workspace/.lib/`.
 
 ## 9. Gebaute Wrapper (Stand dieser Session)
 
