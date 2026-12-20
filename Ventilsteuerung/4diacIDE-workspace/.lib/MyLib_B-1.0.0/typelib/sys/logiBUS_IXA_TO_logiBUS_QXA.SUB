@@ -31,24 +31,24 @@
 		</OutputVars>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="logiBUS_QXA" Type="logiBUS::io::DQ::logiBUS_QXA" x="-1900" y="-1000">
+		<FB Name="logiBUS_QXA" Type="logiBUS::io::DQ::logiBUS_QXA" x="-1800" y="-1000">
 			<Parameter Name="PARAMS" Value="">
 				<Attribute Name="Visible" Value="false"/>
 			</Parameter>
 		</FB>
-		<FB Name="logiBUS_IXA" Type="logiBUS::io::DI::logiBUS_IXA" x="-4600" y="-1000">
+		<FB Name="logiBUS_IXA" Type="logiBUS::io::DI::logiBUS_IXA" x="-4500" y="-1000">
 			<Parameter Name="PARAMS" Value="">
 				<Attribute Name="Visible" Value="false"/>
 			</Parameter>
 		</FB>
-		<FB Name="AND_QO" Type="iec61131::booleanOperators::AND_BOOL_2">
+		<FB Name="AND_QO" Type="iec61131::booleanOperators::AND_BOOL_2" x="400" y="-900">
 		</FB>
 		<EventConnections>
 			<Connection Source="logiBUS_IXA.INITO" Destination="logiBUS_IXA.REQ" dx1="80" dx2="80" dy="53.33"/>
-			<Connection Source="INIT" Destination="logiBUS_QXA.INIT"/>
-			<Connection Source="logiBUS_QXA.INITO" Destination="logiBUS_IXA.INIT"/>
-			<Connection Source="logiBUS_IXA.INITO" Destination="INITO"/>
-			<Connection Source="logiBUS_IXA.INITO" Destination="AND_QO.REQ"/>
+			<Connection Source="INIT" Destination="logiBUS_IXA.INIT" dx1="1573.33"/>
+			<Connection Source="logiBUS_IXA.INITO" Destination="logiBUS_QXA.INIT"/>
+			<Connection Source="logiBUS_QXA.INITO" Destination="AND_QO.REQ" dx1="846.67"/>
+			<Connection Source="AND_QO.CNF" Destination="INITO" dx1="440"/>
 		</EventConnections>
 		<DataConnections>
 			<Connection Source="Input" Destination="logiBUS_IXA.Input" dx1="2926.67">
@@ -57,11 +57,17 @@
 			<Connection Source="Output" Destination="logiBUS_QXA.Output" dx1="906.67">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
-			<Connection Source="QI" Destination="logiBUS_QXA.QI"/>
-			<Connection Source="QI" Destination="logiBUS_IXA.QI"/>
-			<Connection Source="logiBUS_QXA.QO" Destination="AND_QO.IN1"/>
-			<Connection Source="logiBUS_IXA.QO" Destination="AND_QO.IN2"/>
-			<Connection Source="AND_QO.OUT" Destination="QO"/>
+			<Connection Source="QI" Destination="logiBUS_QXA.QI" dx1="2926.67">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="QI" Destination="logiBUS_IXA.QI" dx1="1573.33">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="logiBUS_QXA.QO" Destination="AND_QO.IN1" dx1="546.67"/>
+			<Connection Source="logiBUS_IXA.QO" Destination="AND_QO.IN2" dx1="1900">
+				<Attribute Name="Visible" Value="false"/>
+			</Connection>
+			<Connection Source="AND_QO.OUT" Destination="QO" dx1="806.67"/>
 		</DataConnections>
 		<AdapterConnections>
 			<Connection Source="logiBUS_IXA.IN" Destination="logiBUS_QXA.OUT"/>
