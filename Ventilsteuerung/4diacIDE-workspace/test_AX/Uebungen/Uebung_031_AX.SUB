@@ -18,7 +18,7 @@
 			<Parameter Name="Input" Value="Input_I1"/>
 			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
 		</FB>
-		<FB Name="DigitalInput_CLK_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-5600" y="600">
+		<FB Name="DigitalInput_CLK_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-5600" y="500">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
@@ -26,13 +26,13 @@
 		<FB Name="strip_set_pixel" Type="logiBUS::esp32::rgb::strip_set_pixel" x="-1000" y="500">
 			<Parameter Name="index" Value="LED_strip::Output_strip"/>
 		</FB>
-		<FB Name="hsv2rgb" Type="logiBUS::esp32::rgb::hsv2rgb" x="-3200" y="800">
+		<FB Name="hsv2rgb" Type="logiBUS::esp32::rgb::hsv2rgb" x="-3200" y="900">
 			<Parameter Name="hue" Value="100"/>
 			<Parameter Name="saturation" Value="100"/>
 			<Parameter Name="value" Value="100"/>
 		</FB>
 		<EventConnections>
-			<Connection Source="DigitalInput_CLK_I2.IND" Destination="strip_set_pixel.clear" dx1="2806.67"/>
+			<Connection Source="DigitalInput_CLK_I2.IND" Destination="strip_set_pixel.clear"/>
 			<Connection Source="hsv2rgb.CNF" Destination="strip_set_pixel.set_pixel" dx1="80"/>
 			<Connection Source="DigitalInput_CLK_I1.IND" Destination="hsv2rgb.REQ" dx1="760"/>
 		</EventConnections>
