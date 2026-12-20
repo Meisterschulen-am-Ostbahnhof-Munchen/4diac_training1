@@ -1,6 +1,6 @@
 # Übungen für Schalter (rastend) – Konzept
 
-Stand: 2026-12-20. Abschnitte 4 bis 7 sind umgesetzt: 52 Übungen (26 in `test_B`, 26 in `test_AX`), geprüft mit `validate.py` und `check_versioninfo.py`. Abschnitt 3 (weitere Gruppen) ist noch offen. Branch `feature/uebungen-schalter`.
+Stand: 2026-12-20. Umgesetzt: 62 Übungen (31 in `test_B`, 31 in `test_AX`), geprüft mit `validate.py` und `check_versioninfo.py`. Branch `feature/uebungen-schalter`.
 
 ## 1. Ausgangslage
 
@@ -41,23 +41,23 @@ Folge: Ein Schalter erzeugt kein `BUTTON_SINGLE_CLICK`, wenn er länger als die 
 - Funktioniert mit Taster und Schalter, solange der Schalter länger als die Zeit für den langen Druck eingeschaltet bleibt.
 - Grenzfall: Schaltet man den Schalter schnell ein und wieder aus, kommt ein Klick und der Ausgang schaltet um. Danach passt er nicht mehr zum Schalter. Gut für eine Übung „Warum ist universal nicht immer richtig?“.
 
-**Vorschlag:** A als Grundform in allen Schalter-Übungen. B und C jeweils in einer eigenen Vergleichsübung zu den Grundlagen.
+**Festgelegt:** A ist die Grundform (`Uebung_004a_S7`). B steckt in `Uebung_006_S10`, C in der bestehenden `Uebung_006a5`.
 
 ## 3. Welche Übungen eine Schalter-Variante bekommen
 
 Nur dort, wo es um Ein und Aus geht. Übungen, die gerade den Klick, den Doppelklick oder den langen Druck üben, bleiben Taster-Übungen.
 
-| Gruppe | Taster-Übungen | Schalter-Variante |
-|---|---|---|
-| Ein/Aus | `004a`, `004a2…a5`, `004a10a/b` | Schalter direkt auf den Ausgang (A), Vergleich mit B und C |
-| Zwei Ausgänge, verriegelt | `004b`, `004b2`, `004b3`, `004b3b/c` | zwei Schalter, die Verriegelung im Programm (beide ein → was dann?) |
-| SR-Flip-Flop | `006`, `006a`, `006a2…a4`, `006b` | Schalter ersetzt das SR. Übung: „Wann braucht man das SR noch?“ (Not-Aus-Taster plus Betriebsschalter) |
-| Blinker | `007a1…a4`, `007b`, `007c` | Blinker läuft, solange der Schalter ein ist (`E_PERMIT` oder `QI` von `E_CYCLE`) |
-| Zähler | `080`, `080b…f`, `081`, `082`, `083` | zählt beim Einschalten (Flanke aus `IND` mit `IN = TRUE`, z. B. `E_SWITCH`) |
-| Schrittketten, Lauflicht | `035…063` | Start/Stopp per Schalter: Kette läuft, solange „Ein“; „Aus“ stoppt oder setzt zurück |
-| Speichern | `004a11a/b` | entfällt; der Schalter speichert selbst (Hinweis in der Doku) |
+| Gruppe | Taster-Übungen | Schalter-Variante | Umgesetzt (B und `_AX`) |
+|---|---|---|---|
+| Ein/Aus | `004a`, `004a2…a5`, `004a10a/b` | Schalter direkt auf den Ausgang (A), Vergleich mit B und C | `Uebung_004a_S7`: Grundform A, `INITO` → `REQ` liest den Schalter beim Start. Vergleich B = `Uebung_006_S10`, C = bestehende `Uebung_006a5` |
+| Zwei Ausgänge, verriegelt | `004b`, `004b2`, `004b3`, `004b3b/c` | zwei Schalter, die Verriegelung im Programm (beide ein → was dann?) | `Uebung_004b3_S1`: je Schalter `IX` + `E_RF_TRIG`. Einschalten setzt den eigenen und setzt den anderen Ausgang zurück, Ausschalten setzt den eigenen zurück. Beide ein → der zuletzt eingeschaltete gewinnt |
+| SR-Flip-Flop | `006`, `006a`, `006a2…a4`, `006b` | Schalter ersetzt das SR. Übung: „Wann braucht man das SR noch?“ (Not-Aus-Taster plus Betriebsschalter) | abgedeckt durch `Uebung_004a_S7` (Schalter ersetzt das SR), `Uebung_006_S7`/`S8` (Betriebsschalter plus Aus-Taster) und `S9`/`S10` (ohne) |
+| Blinker | `007a1…a4`, `007b`, `007c` | Blinker läuft, solange der Schalter ein ist (`E_PERMIT` oder `QI` von `E_CYCLE`) | `Uebung_007a1_S1`: `IX` + `E_RF_TRIG`, `ER` → `E_CYCLE.START`, `EF` → `E_CYCLE.STOP` und `R` des Flip-Flops (`E_T_FF_SR` statt `E_T_FF`), damit der Ausgang beim Ausschalten aus ist |
+| Zähler | `080`, `080b…f`, `081`, `082`, `083` | zählt beim Einschalten (Flanke aus `IND` mit `IN = TRUE`, z. B. `E_SWITCH`) | `Uebung_080_S1`: `IX` + `E_R_TRIG` → `CU` (`E_CTU` bzw. `AUI_CTU`), Taster an I2 setzt weiter zurück |
+| Schrittketten, Lauflicht | `035…063` | Start/Stopp per Schalter: Kette läuft, solange „Ein“; „Aus“ stoppt oder setzt zurück | `Uebung_061_S1`: `IX` + `E_RF_TRIG` an I1, `ER` → `START_S1`, `EF` → `RESET`. I4 entfällt |
+| Speichern | `004a11a/b` | entfällt; der Schalter speichert selbst (Hinweis in der Doku) | entfällt |
 
-Erste Lieferung: die Übungsreihen **Toggle bei Flanken** (Abschnitt 4), **SR-Flip-Flop bei Flanken** (Abschnitt 5), **SR- und T-Flip-Flop** (Abschnitt 6) und **Wechselschaltung** (Abschnitt 7). Danach die Gruppen **Ein/Aus** und **Blinker**, die übrigen, wenn die Grundform passt.
+Umgesetzt: die Reihen **Toggle bei Flanken** (Abschnitt 4), **SR-Flip-Flop bei Flanken** (Abschnitt 5), **SR- und T-Flip-Flop** (Abschnitt 6), **Wechselschaltung** (Abschnitt 7) und je Gruppe eine Schalter-Übung (Tabelle oben). Weitere Schalter-Fassungen innerhalb der Gruppen (z. B. `007b`, `081`, `040`) nach demselben Muster, wenn sie gebraucht werden.
 
 ## 4. Toggle bei Flanken (Basis `Uebung_004a`)
 
@@ -183,6 +183,5 @@ Aufbau wie `Uebung_004a` / `Uebung_004a_AX`, aber mit zwei Schaltern: `Input_I1`
 
 ## 9. Offene Fragen
 
-1. Grundform A (`logiBUS_IX` mit `REQ` beim Start) für alle Schalter-Übungen, oder B als Grundform?
-2. Nach der Flanken-Reihe: nur Ein/Aus, SR und Blinker, oder gleich alle Gruppen aus Abschnitt 3?
-3. Hardware im Kurs: Gibt es am Übungskoffer echte Schalter, oder wird ein Schalter mit einem Taster nachgestellt (Taster festhalten)? Davon hängt ab, ob Variante C im Kurs vorgeführt werden kann.
+1. Hardware im Kurs: Gibt es am Übungskoffer echte Schalter, oder wird ein Schalter mit einem Taster nachgestellt (Taster festhalten)? Davon hängt ab, ob Variante C im Kurs vorgeführt werden kann.
+2. Am Hardware-Koffer zu prüfen: ob `logiBUS_IX.IND` nur bei einer Pegeländerung kommt (siehe Abschnitt 4).
