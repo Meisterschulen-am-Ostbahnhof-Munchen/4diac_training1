@@ -53,7 +53,7 @@
 		</FB>
 		<FB Name="E_MUX_4" Type="iec61499::events::E_MUX_4" x="3100" y="-700">
 		</FB>
-		<FB Name="AX_X_TO_BOOL_1" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="2300" y="-100">
+		<FB Name="AX_X_TO_BOOL_1" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="2200" y="-100">
 		</FB>
 		<FB Name="AX_X_TO_BOOL_2" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="2300" y="800">
 		</FB>
@@ -71,7 +71,7 @@
 		</FB>
 		<EventConnections>
 			<Connection Source="E_MUX_4.EO" Destination="E_DEMUX_4.EI"/>
-			<Connection Source="AX_X_TO_BOOL_1.CNF" Destination="E_MUX_4.EI1" dx1="653.33"/>
+			<Connection Source="AX_X_TO_BOOL_1.CNF" Destination="E_MUX_4.EI1" dx1="70.59" dx2="70.59" dy="-300"/>
 			<Connection Source="AX_X_TO_BOOL_2.CNF" Destination="E_MUX_4.EI2" dx1="893.33"/>
 			<Connection Source="AX_X_TO_BOOL_3.CNF" Destination="E_MUX_4.EI3" dx1="1040"/>
 			<Connection Source="AX_X_TO_BOOL_4.CNF" Destination="E_MUX_4.EI4" dx1="1173.33"/>
@@ -82,20 +82,20 @@
 		</EventConnections>
 		<DataConnections>
 			<Connection Source="E_MUX_4.K" Destination="E_DEMUX_4.K"/>
-			<Connection Source="AX_X_TO_BOOL_1.IN" Destination="AX_BOOL_TO_X_1.OUT"/>
-			<Connection Source="AX_X_TO_BOOL_2.IN" Destination="AX_BOOL_TO_X_2.OUT"/>
-			<Connection Source="AX_X_TO_BOOL_3.IN" Destination="AX_BOOL_TO_X_3.OUT"/>
-			<Connection Source="AX_X_TO_BOOL_4.IN" Destination="AX_BOOL_TO_X_4.OUT"/>
+			<Connection Source="AX_X_TO_BOOL_1.IN" Destination="AX_BOOL_TO_X_1.OUT" dx1="1741.18"/>
+			<Connection Source="AX_X_TO_BOOL_2.IN" Destination="AX_BOOL_TO_X_2.OUT" dx1="1741.18"/>
+			<Connection Source="AX_X_TO_BOOL_3.IN" Destination="AX_BOOL_TO_X_3.OUT" dx1="1741.18"/>
+			<Connection Source="AX_X_TO_BOOL_4.IN" Destination="AX_BOOL_TO_X_4.OUT" dx1="1741.18"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="DigitalInput_I1.IN" Destination="AX_X_TO_BOOL_1.AX_IN"/>
-			<Connection Source="DigitalInput_I2.IN" Destination="AX_X_TO_BOOL_2.AX_IN"/>
-			<Connection Source="DigitalInput_I3.IN" Destination="AX_X_TO_BOOL_3.AX_IN"/>
-			<Connection Source="DigitalInput_I4.IN" Destination="AX_X_TO_BOOL_4.AX_IN"/>
-			<Connection Source="AX_BOOL_TO_X_1.AX_OUT" Destination="DigitalOutput_Q1.OUT"/>
-			<Connection Source="AX_BOOL_TO_X_2.AX_OUT" Destination="DigitalOutput_Q2.OUT"/>
-			<Connection Source="AX_BOOL_TO_X_3.AX_OUT" Destination="DigitalOutput_Q3.OUT"/>
-			<Connection Source="AX_BOOL_TO_X_4.AX_OUT" Destination="DigitalOutput_Q4.OUT"/>
+			<Connection Source="DigitalInput_I1.IN" Destination="AX_X_TO_BOOL_1.AX_IN" dx1="217.65"/>
+			<Connection Source="DigitalInput_I2.IN" Destination="AX_X_TO_BOOL_2.AX_IN" dx1="217.65"/>
+			<Connection Source="DigitalInput_I3.IN" Destination="AX_X_TO_BOOL_3.AX_IN" dx1="217.65"/>
+			<Connection Source="DigitalInput_I4.IN" Destination="AX_X_TO_BOOL_4.AX_IN" dx1="217.65"/>
+			<Connection Source="AX_BOOL_TO_X_1.AX_OUT" Destination="DigitalOutput_Q1.OUT" dx1="241.18"/>
+			<Connection Source="AX_BOOL_TO_X_2.AX_OUT" Destination="DigitalOutput_Q2.OUT" dx1="241.18"/>
+			<Connection Source="AX_BOOL_TO_X_3.AX_OUT" Destination="DigitalOutput_Q3.OUT" dx1="241.18"/>
+			<Connection Source="AX_BOOL_TO_X_4.AX_OUT" Destination="DigitalOutput_Q4.OUT" dx1="241.18"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
