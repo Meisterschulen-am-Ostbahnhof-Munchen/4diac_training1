@@ -16,7 +16,6 @@
 <xs:include schemaLocation="block-common.xsd"/>
 <xs:include schemaLocation="fbnetwork.xsd"/>
 
-<xs:include schemaLocation="common.xsd"/>
 <xs:complexType name="SubAppInterfaceList">
   <xs:sequence>
     <xs:element name="SubAppEventInputs"  type="SubAppEventInputs"  minOccurs="0" maxOccurs="1"/>
@@ -66,8 +65,8 @@
     </xs:documentation>
   </xs:annotation>
   <xs:sequence>
-    <xs:element name="SubAppInterfaceList" type="SubAppInterfaceList" minOccurs="0"/>
-    <xs:element name="SubAppNetwork"       type="SubAppNetwork"       minOccurs="0"/>
+    <xs:element name="SubAppInterfaceList" type="SubAppInterfaceList"  minOccurs="0"/>
+    <xs:element name="SubAppNetwork"       type="SubAppNetwork"        minOccurs="0"/>
     <xs:group ref="ParameterAttributeGroup"/>
   </xs:sequence>
   <xs:attributeGroup ref="NameCommentAttributes"/>

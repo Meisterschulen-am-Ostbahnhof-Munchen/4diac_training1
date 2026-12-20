@@ -15,7 +15,6 @@
 
 <xs:include schemaLocation="datatype.xsd"/>
 
-<xs:include schemaLocation="common.xsd"/>
 <xs:element name="AttributeDeclaration">
   <xs:complexType>
     <xs:complexContent>
@@ -28,6 +27,7 @@
             <xs:element ref="ArrayType"/>
             <xs:element ref="StructuredType"/>
           </xs:choice>
+          <xs:group ref="AttributeGroup"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
