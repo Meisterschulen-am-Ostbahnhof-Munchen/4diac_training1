@@ -31,6 +31,8 @@
 		</FB>
 		<FB Name="Handle_da" Type="adapter::events::unidirectional::AX_SR" x="2000" y="-200">
 		</FB>
+		<FB Name="SPLIT_Handle" Type="adapter::events::unidirectional::AX_SPLIT_2" x="2800" y="600">
+		</FB>
 		<FB Name="Nachholen" Type="adapter::events::unidirectional::AX_E_SWITCH" Comment="Drahtbruch schon vor dem Handle da: jetzt melden" x="4000" y="0">
 		</FB>
 		<FB Name="AI6" Type="logiBUS::io::AI::logiBUS_AI_MVA" Comment="mV am Pin, 4-20 mA über 491,2 Ohm" x="-9000" y="3000">
@@ -60,6 +62,8 @@
 			<Parameter Name="u8NumberOfDM1Messages" Value="0"/>
 		</FB>
 		<FB Name="Handle_da_X" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="1000" y="0"/>
+		<FB Name="SPLIT_Drahtbruch" Type="adapter::events::unidirectional::AX_SPLIT_2" x="0" y="3800">
+		</FB>
 		<FB Name="Drahtbruch_X" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="500" y="3000"/>
 		<FB Name="Unter_3_6mA_X" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-1500" y="3000"/>
 		<FB Name="Ab_4mA_X" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-1500" y="4200"/>
@@ -106,10 +110,12 @@
 			<Connection Source="Ab_4mA.OUT" Destination="Ab_4mA_X.OUT"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="Handle_da.Q" Destination="Nur_mit_Handle.PERMIT"/>
-			<Connection Source="Handle_da.Q" Destination="Handle_da_X.AX_IN"/>
-			<Connection Source="Drahtbruch.Q" Destination="Nachholen.G"/>
-			<Connection Source="Drahtbruch.Q" Destination="Drahtbruch_X.AX_IN"/>
+			<Connection Source="Handle_da.Q" Destination="SPLIT_Handle.IN"/>
+			<Connection Source="SPLIT_Handle.OUT1" Destination="Nur_mit_Handle.PERMIT"/>
+			<Connection Source="SPLIT_Handle.OUT2" Destination="Handle_da_X.AX_IN"/>
+			<Connection Source="Drahtbruch.Q" Destination="SPLIT_Drahtbruch.IN"/>
+			<Connection Source="SPLIT_Drahtbruch.OUT1" Destination="Nachholen.G"/>
+			<Connection Source="SPLIT_Drahtbruch.OUT2" Destination="Drahtbruch_X.AX_IN"/>
 			<Connection Source="Unter_3_6mA_X.AX_OUT" Destination="Pruef_Bruch.G"/>
 			<Connection Source="Ab_4mA_X.AX_OUT" Destination="Pruef_OK.G"/>
 			<Connection Source="AI6.IN" Destination="AI6_X.AD_IN"/>
