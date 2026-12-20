@@ -309,10 +309,27 @@ def update_jop_objectnames(jop_path, rename_map):
     else:
         print(f"No ObjectName changes needed in {jop_path}")
 
+# Kopf jeder erzeugten .gcf: Identification und VersionInfo verlangt das XSD
+# (iec61499-creator/schemas/globalconstants.xsd). Fester Stand statt Tagesdatum,
+# damit ein erneuter Lauf ohne Pool-Aenderung keine Diffs erzeugt. Bei einer
+# Formataenderung des Generators GCF_HEADER_VERSION/GCF_HEADER_DATE hochsetzen.
+GCF_HEADER_VERSION = "1.0"
+GCF_HEADER_DATE = "2026-12-20"
+GCF_HEADER_DESCRIPTION = "Generiert von GcfScript.py aus dem ISO-Designer-Pool. Nicht von Hand aendern, sondern Pool oder Generator aendern und neu erzeugen."
+
+
+def _add_library_header(root):
+    """Haengt Identification und VersionInfo als erste Kinder an root (vor CompilerInfo)."""
+    ET.SubElement(root, "Identification", Standard="61499-2", Description=GCF_HEADER_DESCRIPTION)
+    ET.SubElement(root, "VersionInfo", Organization="Meisterschulen am Ostbahnhof, M\u00fcnchen",
+                  Version=GCF_HEADER_VERSION, Author="GcfScript.py", Date=GCF_HEADER_DATE)
+
+
 def writeGCFfile(data, filepaths):
     newfilepath = safe_output_path(filepaths[1], filepaths[2]+'.gcf')
 
     root = ET.Element("GlobalConstants", Name=filepaths[2], Comment="Global constants")
+    _add_library_header(root)
 
     compiler_info = ET.SubElement(root, "CompilerInfo")
     compiler_info.set("packageName", filepaths[3])
@@ -334,7 +351,7 @@ def writeGCFfile(data, filepaths):
     xml_str = xml_str[:19] + ' ' + 'encoding="UTF-8"' + xml_str[20:]
 
     # Write the formatted XML to a file
-    with open(newfilepath, "w") as file:
+    with open(newfilepath, "w", encoding="utf-8") as file:
         file.write(xml_str)
 
 def _format_real(value):
@@ -365,6 +382,7 @@ def writeNumericGCFfile(data, filepaths, conflicts=None):
     conflicts   = conflicts or {}
 
     root = ET.Element("GlobalConstants", Name=gcf_name, Comment="Numeric object pool constants (ID, Scale, Offset, Decimals)")
+    _add_library_header(root)
 
     compiler_info = ET.SubElement(root, "CompilerInfo")
     compiler_info.set("packageName", package)
@@ -405,7 +423,7 @@ def writeNumericGCFfile(data, filepaths, conflicts=None):
     xml_str = minidom.parseString(xml_str).toprettyxml(indent="\t")
     xml_str = xml_str[:19] + ' ' + 'encoding="UTF-8"' + xml_str[20:]
 
-    with open(newfilepath, "w") as file:
+    with open(newfilepath, "w", encoding="utf-8") as file:
         file.write(xml_str)
 
     print(f"Written: {newfilepath}")
@@ -1019,6 +1037,7 @@ def writeScrollGCFfile(data, filepaths):
     struct_type = "isobus::utils::scroll::ScrollFull_S"
 
     root = ET.Element("GlobalConstants", Name=gcf_name, Comment="Scroll list configuration constants (geometry + controls)")
+    _add_library_header(root)
 
     compiler_info = ET.SubElement(root, "CompilerInfo")
     compiler_info.set("packageName", package)
@@ -1075,7 +1094,7 @@ def writeScrollGCFfile(data, filepaths):
     xml_str = minidom.parseString(xml_str).toprettyxml(indent="\t")
     xml_str = xml_str[:19] + ' ' + 'encoding="UTF-8"' + xml_str[20:]
 
-    with open(newfilepath, "w") as file:
+    with open(newfilepath, "w", encoding="utf-8") as file:
         file.write(xml_str)
 
     print(f"Written: {newfilepath}")
@@ -1200,6 +1219,7 @@ def writePositionMarkerGCFfile(data, filepaths):
     struct_type = "isobus::utils::childposition::PositionMarker_S"
 
     root = ET.Element("GlobalConstants", Name=gcf_name, Comment="Position marker constants (child/parent object IDs, travel bounds, center offset)")
+    _add_library_header(root)
     compiler_info = ET.SubElement(root, "CompilerInfo")
     compiler_info.set("packageName", package)
     global_constants = ET.SubElement(root, "GlobalConstants")
@@ -1225,7 +1245,7 @@ def writePositionMarkerGCFfile(data, filepaths):
     xml_str = minidom.parseString(xml_str).toprettyxml(indent="\t")
     xml_str = xml_str[:19] + ' ' + 'encoding="UTF-8"' + xml_str[20:]
 
-    with open(newfilepath, "w") as file:
+    with open(newfilepath, "w", encoding="utf-8") as file:
         file.write(xml_str)
 
     print(f"Written: {newfilepath}")
@@ -1324,6 +1344,7 @@ def writeBargraphSplitGCFfile(data, filepaths):
     struct_type = "isobus::utils::bargraph::BargraphSplit_S"
 
     root = ET.Element("GlobalConstants", Name=gcf_name, Comment="Split-bargraph constants (left/right object IDs, shared magnitude bounds)")
+    _add_library_header(root)
     compiler_info = ET.SubElement(root, "CompilerInfo")
     compiler_info.set("packageName", package)
     global_constants = ET.SubElement(root, "GlobalConstants")
@@ -1353,7 +1374,7 @@ def writeBargraphSplitGCFfile(data, filepaths):
     xml_str = minidom.parseString(xml_str).toprettyxml(indent="\t")
     xml_str = xml_str[:19] + ' ' + 'encoding="UTF-8"' + xml_str[20:]
 
-    with open(newfilepath, "w") as file:
+    with open(newfilepath, "w", encoding="utf-8") as file:
         file.write(xml_str)
 
     print(f"Written: {newfilepath}")
@@ -1490,6 +1511,7 @@ def writeBargraphGCFfile(data, filepaths):
     package     = filepaths[3]
 
     root = ET.Element("GlobalConstants", Name=gcf_name, Comment="Bargraph geometry and scale constants (Length, ScalePx, Min, Max, Type)")
+    _add_library_header(root)
 
     compiler_info = ET.SubElement(root, "CompilerInfo")
     compiler_info.set("packageName", package)
@@ -1537,7 +1559,7 @@ def writeBargraphGCFfile(data, filepaths):
     xml_str = minidom.parseString(xml_str).toprettyxml(indent="\t")
     xml_str = xml_str[:19] + ' ' + 'encoding="UTF-8"' + xml_str[20:]
 
-    with open(newfilepath, "w") as file:
+    with open(newfilepath, "w", encoding="utf-8") as file:
         file.write(xml_str)
 
     print(f"Written: {newfilepath}")
