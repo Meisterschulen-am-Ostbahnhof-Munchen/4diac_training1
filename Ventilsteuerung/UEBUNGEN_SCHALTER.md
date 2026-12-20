@@ -93,7 +93,7 @@ Die neue Reihe ersetzt den Klick durch eine **Flanke** am Eingang `Input_I1`. Da
 - Ausgang immer wie in `Uebung_004a_AX`: `AX_T_FF.Q` → `DigitalOutput_Q1.OUT` (`logiBUS_QXA`).
 - Typen: `adapter::events::unidirectional::AX_RF_TRIG`, `AX_R_TRIG`, `AX_F_TRIG`, `AX_T_FF` aus `.lib/adapter_events-3.0.0`. `INIT` von `logiBUS_IXA`/`QXA` bleibt unverbunden, nur `QI` als Parameter.
 
-### Was die Reihe zeigen soll
+### Lernziele Toggle bei Flanken
 
 - Ein Schalter liefert zwei Flanken pro Schaltspiel, ein Taster auch; der Unterschied liegt in der Zeit dazwischen. Mit Flanken statt Klick funktioniert dieselbe Übung mit beiden.
 - S1 und S6 toggeln bei **jeder** Flanke: Bei einem Schalter wechselt der Ausgang beim Ein- **und** beim Ausschalten. Mit einem Taster wechselt er beim Drücken und beim Loslassen, steht also nach einem Tastendruck wieder wie vorher. Das ist der Aha-Effekt der Reihe.
@@ -133,14 +133,14 @@ Festgelegt am 2026-12-20. Vorbild sind `test_B/Uebungen/Uebung_006.SUB` und `tes
 | `Uebung_006_S9` / `Uebung_006_S9_AX` | wie S7 | `ER` | nur `EF` |
 | `Uebung_006_S10` / `Uebung_006_S10_AX` | wie S8 | `PRESS_DOWN.IND` | nur `PRESS_UP.IND` |
 
-### Verdrahtung
+### Verdrahtung SR-Flip-Flop
 
 - Wie in Abschnitt 4, nur endet die Flanke von `START` auf `S` und die von `STOP` auf `R` statt auf `CLK`. Bei S1 und S6 gehen zwei Event-Verbindungen auf `S` bzw. `R`.
 - B: `E_SR.EO` → `DigitalOutput_Q1.REQ`, `E_SR.Q` → `DigitalOutput_Q1.OUT`. AX: `AX_SR.Q` → `DigitalOutput_Q1.OUT`.
 - FB-Namen wie im Vorbild: `START`, `STOP`; bei zwei Bausteinen pro Eingang `START_DOWN`/`START_UP`, `STOP_DOWN`/`STOP_UP`; Trigger `START_TRIG`, `STOP_TRIG`.
 - Typen zusätzlich zu Abschnitt 4: `iec61499::events::E_SR`, `adapter::events::unidirectional::AX_SR`.
 
-### Was die Reihe zeigen soll
+### Lernziele SR-Flip-Flop bei Flanken
 
 - S1–S6: Mit einem Schalter als `START` setzt schon das Einschalten (S2/S4), das Ausschalten (S3/S5) oder beides (S1/S6). Ein- und Ausschalten des `START`-Schalters setzt bei S1/S6 zweimal, ändert also nichts mehr, nachdem einmal gesetzt ist.
 - S7–S10: Erst die Kombination „steigend setzt, fallend setzt zurück“ macht aus dem SR-Flip-Flop eine Schalter-Auswertung. Der Vergleich mit `logiBUS_IX` direkt auf den Ausgang (`Uebung_001`) zeigt: Für einen reinen Schalter braucht man das Flip-Flop nicht. Man braucht es erst, wenn ein zweiter Befehl (`STOP`) dazukommt; genau das ist der Vergleich S9/S10 gegen S7/S8.
