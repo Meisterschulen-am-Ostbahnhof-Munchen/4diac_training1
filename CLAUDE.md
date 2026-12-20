@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Training material for Eclipse 4diac (IEC 61499 / IEC 61131-3) on logiBUS® controllers (ESP32, FORTE runtime) with ISOBUS VT HMIs. Most content is **4diac XML type files** (`.SUB`, `.fbt`, `.adp`, `.dtp`, `.sys`) edited in the 4diac IDE, plus ISO-Designer VT pools, Python helper scripts and small Vue web clients. The docs, commit messages, comments and file names are in German. Write in German when adding to them.
 
-`AGENTS.md` lists the skills. Use `.agents/skills/iec61499-creator` when you create or edit IEC 61499 elements. The `.claude/skills/` cover `.gcf`, `.jop`/`.jvi`, VT icons and the web mirror. Read the matching skill before you hand-edit those formats.
+`AGENTS.md` lists the skills. Use `.claude/skills/iec61499-creator` when you create or edit IEC 61499 elements. The other skills in `.claude/skills/` cover `.gcf`, `.jop`/`.jvi`, VT icons and the web mirror. Read the matching skill before you hand-edit those formats.
 
 ## Layout and how the pieces connect
 
@@ -28,7 +28,7 @@ Training material for Eclipse 4diac (IEC 61499 / IEC 61131-3) on logiBUS® contr
 
 ```bash
 # Validate an IEC 61499 file against the schemas (the CI runs this on changed type files; needs lxml)
-python .agents/skills/iec61499-creator/scripts/validate.py <file.SUB|.fbt|.adp|...>
+python .claude/skills/iec61499-creator/scripts/validate.py <file.SUB|.fbt|.adp|...>
 
 # VersionInfo check (the CI runs it on PRs): entries must be sorted newest date first
 python .github/scripts/check_versioninfo.py [--strict] [files...]   # no args = all tracked type files

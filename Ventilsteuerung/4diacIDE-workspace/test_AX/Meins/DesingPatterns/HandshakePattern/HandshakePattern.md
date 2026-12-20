@@ -199,7 +199,7 @@ Jede `.adp`/`.fbt`/`.sub`-Datei wird gegen die zugehörige XSD-Schema
 geprüft:
 
 ```bash
-python .agents/skills/iec61499-creator/scripts/validate.py <Pfad_zur_Datei>
+python .claude/skills/iec61499-creator/scripts/validate.py <Pfad_zur_Datei>
 ```
 
 XSD-grün heißt dabei **nicht** semantisch korrekt (siehe Stolperstein
