@@ -11,31 +11,31 @@
 	<SubAppInterfaceList>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" x="-300" y="-700">
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" x="-100" y="-1000">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
 		<FB Name="E_CYCLE" Type="iec61499::events::E_CYCLE" x="-2900" y="-600">
 			<Parameter Name="DT" Value="T#1s"/>
 		</FB>
-		<FB Name="AX_T_FF_SR" Type="adapter::events::unidirectional::AX_T_FF_SR" x="-1700" y="-600">
+		<FB Name="AX_T_FF_SR" Type="adapter::events::unidirectional::AX_T_FF_SR" x="-1700" y="-800">
 		</FB>
-		<FB Name="Schalter_I1" Type="logiBUS::io::DI::logiBUS_IXA" x="-4700" y="-900">
+		<FB Name="Schalter_I1" Type="logiBUS::io::DI::logiBUS_IXA" x="-6700" y="-200">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="Input_I1"/>
 		</FB>
-		<FB Name="Schalter_TRIG" Type="adapter::events::unidirectional::AX_RF_TRIG" x="-4700" y="200">
+		<FB Name="Schalter_TRIG" Type="adapter::events::unidirectional::AX_RF_TRIG" x="-5000" y="100">
 		</FB>
 		<Comment Comment="Nachteil: &#10;dieser Blinker bleibt zufällig auf &#10;AN oder AUS stehen." x="-3100" y="500" width="1800" height="700"/>
 		<EventConnections>
-			<Connection Source="E_CYCLE.EO" Destination="AX_T_FF_SR.CLK"/>
-			<Connection Source="Schalter_TRIG.ER" Destination="E_CYCLE.START"/>
-			<Connection Source="Schalter_TRIG.EF" Destination="E_CYCLE.STOP"/>
-			<Connection Source="Schalter_TRIG.EF" Destination="AX_T_FF_SR.R"/>
+			<Connection Source="E_CYCLE.EO" Destination="AX_T_FF_SR.CLK" dx1="293.33"/>
+			<Connection Source="Schalter_TRIG.ER" Destination="E_CYCLE.START" dx1="120"/>
+			<Connection Source="Schalter_TRIG.EF" Destination="E_CYCLE.STOP" dx1="520"/>
+			<Connection Source="Schalter_TRIG.EF" Destination="AX_T_FF_SR.R" dx1="2386.67"/>
 		</EventConnections>
 		<AdapterConnections>
 			<Connection Source="AX_T_FF_SR.Q" Destination="DigitalOutput_Q1.OUT" dx1="333.33"/>
-			<Connection Source="Schalter_I1.IN" Destination="Schalter_TRIG.QI"/>
+			<Connection Source="Schalter_I1.IN" Destination="Schalter_TRIG.QI" dx1="600"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
