@@ -44,11 +44,25 @@
 			<Parameter Name="Input" Value="Input_I2"/>
 			<Parameter Name="InputEvent" Value="BUTTON_SINGLE_CLICK"/>
 		</FB>
-		<FB Name="Umschalten" Type="iec61499::events::E_T_FF" x="-7700" y="2900">
+		<FB Name="Umschalten" Type="adapter::events::unidirectional::AX_T_FF" x="-7700" y="2900">
 		</FB>
-		<FB Name="Rate" Type="iec61131::selection::F_SEL" Comment="Q=FALSE: 1000 ms, Q=TRUE: 100 ms" x="-6400" y="3000">
-			<Parameter Name="IN0" Value="UINT#1000"/>
-			<Parameter Name="IN1" Value="UINT#100"/>
+		<FB Name="INIT" Type="events::init::INIT" x="-10100" y="5000">
+		</FB>
+		<FB Name="Rate_IN0" Type="adapter::types::unidirectional::AUDI::initval::initval_AUDI" x="-8200" y="3500">
+			<Parameter Name="INIT_VAL" Value="UDINT#1000"/>
+		</FB>
+		<FB Name="Rate_IN1" Type="adapter::types::unidirectional::AUDI::initval::initval_AUDI" x="-8200" y="4200">
+			<Parameter Name="INIT_VAL" Value="UDINT#100"/>
+		</FB>
+		<FB Name="Rate" Type="adapter::iec61131::selection::AUDI_AX_SEL_AUDI" Comment="Q=FALSE: 1000 ms, Q=TRUE: 100 ms" x="-6400" y="3000">
+		</FB>
+		<FB Name="Rate_AUI" Type="adapter::conversion::unidirectional::AUDI_TO_AUI" x="-4300" y="3000">
+		</FB>
+		<FB Name="Rate_UINT" Type="adapter::conversion::unidirectional::AUI_UI_TO_UINT" x="-3300" y="3000">
+		</FB>
+		<FB Name="Gedrueckt" Type="adapter::events::unidirectional::AX_SR" x="-7700" y="2300">
+		</FB>
+		<FB Name="Nur_nach_Taste" Type="adapter::events::unidirectional::AX_E_PERMIT" x="-2200" y="3000">
 		</FB>
 		<SubApp Name="DataSupply" Type="MyLib::sys::CTU_TO_PCAN_Callback" x="-6300" y="4700">
 		</SubApp>
@@ -56,6 +70,12 @@
 		</SubApp>
 		<Comment Comment="RATE: Wiederholrate zur Laufzeit ändern (AlPgnTxNew8Bcycl_REQ)&#10;Grenzen beim install: u16RepRateMin 50, u16RepRateMax 2000 ms (beide ungleich 0, sonst RATE = pgnERR E_CONFIG).&#10;Start 1000 ms. I2 Klick: 100 ms, nochmal: 1000 ms. Außerhalb 50..2000: pgnERR E_VALUE_WRONG." x="-10100" y="-1400" width="9500" height="2000"/>
 		<EventConnections>
+			<Connection Source="INIT.INITO" Destination="Rate_IN0.INIT"/>
+			<Connection Source="INIT.INITO" Destination="Rate_IN1.INIT"/>
+			<Connection Source="Taste_I2.IND" Destination="Gedrueckt.S"/>
+			<Connection Source="Taste_I2.IND" Destination="Umschalten.CLK"/>
+			<Connection Source="Rate_UINT.CNF" Destination="Nur_nach_Taste.EI"/>
+			<Connection Source="Nur_nach_Taste.EO" Destination="AlPgnTxNew8Bcycl_REQ.RATE"/>
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_3.REQ" dx1="593.33"/>
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_4.REQ" dx1="593.33"/>
 			<Connection Source="NmGetCfInfo_1.IND" Destination="STRUCT_DEMUX_5.REQ" dx1="593.33"/>
@@ -71,9 +91,6 @@
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="AlPgnTxNew8Bcycl_REQ.installO" Destination="NetEv_Install.SET" dx1="80" dx2="80" dy="2646.67"/>
-			<Connection Source="Taste_I2.IND" Destination="Umschalten.CLK" dx1="1106.67"/>
-			<Connection Source="Umschalten.EO" Destination="Rate.REQ" dx1="366.67"/>
-			<Connection Source="Rate.CNF" Destination="AlPgnTxNew8Bcycl_REQ.RATE" dx1="1573.33"/>
 		</EventConnections>
 		<DataConnections>
 			<Connection Source="NmGetCfInfo_1.sNameField" Destination="STRUCT_DEMUX_3.IN" dx1="560"/>
@@ -81,11 +98,16 @@
 			<Connection Source="NmGetCfInfo_1.sCfInfo" Destination="STRUCT_DEMUX_4.IN" dx1="626.67"/>
 			<Connection Source="NmGetCfInfo_1.sNetEv" Destination="AlPgnTxNew8Bcycl_REQ.NmDestin" dx1="2273.33"/>
 			<Connection Source="STRUCT_DEMUX_5.eNetEvent" Destination="NetEv_Install.eNetEvent" dx1="346.67"/>
-			<Connection Source="Umschalten.Q" Destination="Rate.G" dx1="366.67"/>
-			<Connection Source="Rate.OUT" Destination="AlPgnTxNew8Bcycl_REQ.u16RepRateMs" dx1="1386.67"/>
+			<Connection Source="Rate_UINT.IN" Destination="AlPgnTxNew8Bcycl_REQ.u16RepRateMs"/>
 		</DataConnections>
 		<AdapterConnections>
 			<Connection Source="DataSupply.PLUG1" Destination="AlPgnTxNew8Bcycl_REQ.CB" dx1="386.67"/>
+			<Connection Source="Gedrueckt.Q" Destination="Nur_nach_Taste.PERMIT"/>
+			<Connection Source="Umschalten.Q" Destination="Rate.G"/>
+			<Connection Source="Rate_IN0.OUT" Destination="Rate.IN0"/>
+			<Connection Source="Rate_IN1.OUT" Destination="Rate.IN1"/>
+			<Connection Source="Rate.OUT" Destination="Rate_AUI.AUDI_IN"/>
+			<Connection Source="Rate_AUI.AUI_OUT" Destination="Rate_UINT.AUI_IN"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>

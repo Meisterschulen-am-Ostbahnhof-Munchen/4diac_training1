@@ -27,13 +27,15 @@
 		<FB Name="NetEv_DEMUX" Type="eclipse4diac::convert::STRUCT_DEMUX" x="-6000" y="0">
 			<Attribute Name="StructuredType" Type="STRING" Value="isobus::pgn::ISONETEVENT_T"/>
 		</FB>
-		<FB Name="Handle_merken" Type="iec61131::selection::F_MOVE" Comment="eigener CF-Handle (s16Handle)" x="-500" y="0">
+		<FB Name="Handle_merken" Type="iec61131::selection::F_MOVE" Comment="eigener CF-Handle (s16Handle)" x="-700" y="600">
 		</FB>
-		<FB Name="Handle_da" Type="iec61499::events::E_SR" x="2000" y="-200">
+		<FB Name="Handle_da" Type="adapter::events::unidirectional::AX_SR" x="2000" y="-500">
 		</FB>
-		<FB Name="Nachholen" Type="iec61499::events::E_SWITCH" Comment="Drahtbruch schon vor dem Handle da: jetzt melden" x="4000" y="0">
+		<FB Name="SPLIT_Handle" Type="adapter::events::unidirectional::AX_SPLIT_2" x="2700" y="800">
 		</FB>
-		<FB Name="AI6" Type="logiBUS::io::AI::logiBUS_AI_MV" Comment="mV am Pin, 4-20 mA über 491,2 Ohm" x="-9000" y="3000">
+		<FB Name="Nachholen" Type="adapter::events::unidirectional::AX_E_SWITCH" Comment="Drahtbruch schon vor dem Handle da: jetzt melden" x="4000" y="0">
+		</FB>
+		<FB Name="AI6" Type="logiBUS::io::AI::logiBUS_AI_MVA" Comment="mV am Pin, 4-20 mA über 491,2 Ohm" x="-9400" y="3000">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="Input" Value="AnalogInput_I6"/>
 			<Parameter Name="AnalogInput_hysteresis" Value="DWORD#10"/>
@@ -46,59 +48,82 @@
 		<FB Name="Ab_4mA" Type="iec61131::comparison::F_GE" x="-4500" y="4200">
 			<Parameter Name="IN2" Value="MV_OK"/>
 		</FB>
-		<FB Name="Pruef_Bruch" Type="iec61499::events::E_SWITCH" x="-2500" y="3000">
+		<FB Name="Pruef_Bruch" Type="adapter::events::unidirectional::AX_E_SWITCH" x="-2500" y="3000">
 		</FB>
-		<FB Name="Pruef_OK" Type="iec61499::events::E_SWITCH" x="-2500" y="4200">
+		<FB Name="Pruef_OK" Type="adapter::events::unidirectional::AX_E_SWITCH" x="-1800" y="3900">
 		</FB>
-		<FB Name="Drahtbruch" Type="iec61499::events::E_SR" Comment="EO nur bei Zustandswechsel" x="-500" y="3000">
+		<FB Name="Drahtbruch" Type="adapter::events::unidirectional::AX_SR" Comment="EO nur bei Zustandswechsel" x="-500" y="3100">
 		</FB>
-		<FB Name="Nur_mit_Handle" Type="iec61499::events::E_PERMIT" x="1500" y="3000">
+		<FB Name="Nur_mit_Handle" Type="adapter::events::unidirectional::AX_E_PERMIT" x="2500" y="2500">
 		</FB>
 		<FB Name="DTC" Type="isobus::pgn::diag::DiagSetDTC" Comment="DM1: SPN 520192, FMI 5" x="4000" y="3000">
 			<Parameter Name="u32SPN" Value="SPN_DRAHTBRUCH_AI6"/>
 			<Parameter Name="u8FMI" Value="CURRENT_LOW_OPEN_CIRCUIT"/>
 			<Parameter Name="u8NumberOfDM1Messages" Value="0"/>
 		</FB>
+		<FB Name="Handle_da_X" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="1000" y="0">
+		</FB>
+		<FB Name="SPLIT_Drahtbruch" Type="adapter::events::unidirectional::AX_SPLIT_2" x="-100" y="4000">
+		</FB>
+		<FB Name="Drahtbruch_X" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="500" y="3000">
+		</FB>
+		<FB Name="Unter_3_6mA_X" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-1500" y="2300">
+		</FB>
+		<FB Name="Ab_4mA_X" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-1000" y="5000">
+		</FB>
+		<FB Name="AI6_X" Type="adapter::conversion::unidirectional::AD_D_TO_DWORD" x="-7500" y="3000">
+		</FB>
 		<SubApp Name="NetEv_Install" Type="MyLib::sys::NetEv_Install_Filter" x="-3500" y="0">
 		</SubApp>
 		<Comment Comment="Drahtbruch 4-20 mA an AI6 als DTC über DM1 (DiagSetDTC)&#10;Pin-mV unter 564 (3,6 mA) = Drahtbruch, wieder OK ab 626 (4 mA).&#10;Eigener CF-Handle aus NmGetCfInfo (thisMember, Active/NewAddress), RSP immer.&#10;DTC nur bei Zustandswechsel: SPN 520192, FMI 5, aktiv bis gelöscht.&#10;Test: Kabel ab = DM1 mit SPN 520192/FMI 5, jede Sekunde. Kabel dran = DTC inaktiv, in DM2, mit DM3 löschbar.&#10;Braucht Firmware ab LOGIBUS 96f591f2 (DM1) und isobus_pgn-ELF mit DiagSetDTC." x="-9000" y="-2600" width="9000" height="2000"/>
 		<EventConnections>
-			<Connection Source="NmGetCfInfo.IND" Destination="NetEv_DEMUX.REQ"/>
+			<Connection Source="NmGetCfInfo.IND" Destination="NetEv_DEMUX.REQ" dx1="923.53"/>
 			<Connection Source="NetEv_DEMUX.CNF" Destination="NetEv_Install.REQ"/>
-			<Connection Source="NetEv_Install.INSTALL" Destination="Handle_merken.REQ"/>
-			<Connection Source="NetEv_Install.RSP" Destination="NmGetCfInfo.RSP">
+			<Connection Source="NetEv_Install.INSTALL" Destination="Handle_merken.REQ" dx1="823.53"/>
+			<Connection Source="NetEv_Install.RSP" Destination="NmGetCfInfo.RSP" dx1="70.59" dx2="70.59" dy="-47.06">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
-			<Connection Source="Handle_merken.CNF" Destination="NetEv_Install.SET"/>
-			<Connection Source="Handle_merken.CNF" Destination="Handle_da.S"/>
-			<Connection Source="Handle_merken.CNF" Destination="NmGetCfInfo.RSP">
+			<Connection Source="Handle_merken.CNF" Destination="NetEv_Install.SET" dx1="70.59" dx2="70.59" dy="47.06"/>
+			<Connection Source="Handle_merken.CNF" Destination="Handle_da.S" dx1="964.71"/>
+			<Connection Source="Handle_merken.CNF" Destination="NmGetCfInfo.RSP" dx1="70.59" dx2="70.59" dy="47.06">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
-			<Connection Source="Handle_da.EO" Destination="Nachholen.EI"/>
-			<Connection Source="Nachholen.EO1" Destination="DTC.REQ"/>
-			<Connection Source="AI6.IND" Destination="mV.REQ"/>
+			<Connection Source="Handle_da_X.CNF" Destination="Nachholen.EI"/>
+			<Connection Source="Nachholen.EO1" Destination="DTC.REQ" dx1="70.59" dx2="70.59" dy="1500"/>
+			<Connection Source="AI6_X.CNF" Destination="mV.REQ"/>
 			<Connection Source="mV.CNF" Destination="Unter_3_6mA.REQ"/>
-			<Connection Source="Unter_3_6mA.CNF" Destination="Ab_4mA.REQ"/>
-			<Connection Source="Ab_4mA.CNF" Destination="Pruef_Bruch.EI"/>
+			<Connection Source="Unter_3_6mA.CNF" Destination="Ab_4mA.REQ" dx1="70.59" dx2="70.59" dy="600"/>
+			<Connection Source="Unter_3_6mA.CNF" Destination="Unter_3_6mA_X.REQ" dx1="1111.76"/>
+			<Connection Source="Ab_4mA.CNF" Destination="Ab_4mA_X.REQ" dx1="1529.41"/>
+			<Connection Source="Ab_4mA.CNF" Destination="Pruef_Bruch.EI" dx1="1364.71"/>
 			<Connection Source="Pruef_Bruch.EO1" Destination="Drahtbruch.S"/>
-			<Connection Source="Pruef_Bruch.EO0" Destination="Pruef_OK.EI"/>
-			<Connection Source="Pruef_OK.EO1" Destination="Drahtbruch.R"/>
-			<Connection Source="Drahtbruch.EO" Destination="Nur_mit_Handle.EI"/>
-			<Connection Source="Nur_mit_Handle.EO" Destination="DTC.REQ"/>
+			<Connection Source="Pruef_Bruch.EO0" Destination="Pruef_OK.EI" dx1="70.59" dx2="70.59" dy="600"/>
+			<Connection Source="Pruef_OK.EO1" Destination="Drahtbruch.R" dx1="464.71"/>
+			<Connection Source="Drahtbruch_X.CNF" Destination="Nur_mit_Handle.EI" dx1="594.12"/>
+			<Connection Source="Nur_mit_Handle.EO" Destination="DTC.REQ" dx1="664.71"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="NmGetCfInfo.sNetEv" Destination="NetEv_DEMUX.IN"/>
-			<Connection Source="NetEv_DEMUX.eNetEvent" Destination="NetEv_Install.eNetEvent"/>
-			<Connection Source="NetEv_DEMUX.s16Handle" Destination="Handle_merken.IN"/>
-			<Connection Source="Handle_merken.OUT" Destination="DTC.s16CfHandle"/>
-			<Connection Source="Handle_da.Q" Destination="Nur_mit_Handle.PERMIT"/>
-			<Connection Source="Drahtbruch.Q" Destination="Nachholen.G"/>
-			<Connection Source="Drahtbruch.Q" Destination="DTC.bActive"/>
-			<Connection Source="AI6.IN" Destination="mV.IN"/>
+			<Connection Source="NmGetCfInfo.sNetEv" Destination="NetEv_DEMUX.IN" dx1="923.53"/>
+			<Connection Source="NetEv_DEMUX.eNetEvent" Destination="NetEv_Install.eNetEvent" dx1="817.65"/>
+			<Connection Source="NetEv_DEMUX.s16Handle" Destination="Handle_merken.IN" dx1="2335.29"/>
+			<Connection Source="Handle_merken.OUT" Destination="DTC.s16CfHandle" dx1="1964.71"/>
+			<Connection Source="Drahtbruch_X.IN" Destination="DTC.bActive" dx1="1341.18"/>
+			<Connection Source="AI6_X.IN" Destination="mV.IN"/>
 			<Connection Source="mV.OUT" Destination="Unter_3_6mA.IN1"/>
-			<Connection Source="mV.OUT" Destination="Ab_4mA.IN1"/>
-			<Connection Source="Unter_3_6mA.OUT" Destination="Pruef_Bruch.G"/>
-			<Connection Source="Ab_4mA.OUT" Destination="Pruef_OK.G"/>
+			<Connection Source="mV.OUT" Destination="Ab_4mA.IN1" dx1="335.29"/>
+			<Connection Source="Unter_3_6mA.OUT" Destination="Unter_3_6mA_X.OUT" dx1="1258.82"/>
+			<Connection Source="Ab_4mA.OUT" Destination="Ab_4mA_X.OUT" dx1="1211.76"/>
 		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="Handle_da.Q" Destination="SPLIT_Handle.IN" dx1="147.06"/>
+			<Connection Source="SPLIT_Handle.OUT1" Destination="Nur_mit_Handle.PERMIT" dx1="70.59" dx2="70.59" dy="1247.06"/>
+			<Connection Source="SPLIT_Handle.OUT2" Destination="Handle_da_X.AX_IN" dx1="70.59" dx2="70.59" dy="-411.76"/>
+			<Connection Source="Drahtbruch.Q" Destination="SPLIT_Drahtbruch.IN" dx1="70.59" dx2="70.59" dy="300"/>
+			<Connection Source="SPLIT_Drahtbruch.OUT1" Destination="Nachholen.G" dx1="1629.41"/>
+			<Connection Source="SPLIT_Drahtbruch.OUT2" Destination="Drahtbruch_X.AX_IN" dx1="70.59" dx2="70.59" dy="-347.06"/>
+			<Connection Source="Unter_3_6mA_X.AX_OUT" Destination="Pruef_Bruch.G" dx1="70.59" dx2="70.59" dy="141.18"/>
+			<Connection Source="Ab_4mA_X.AX_OUT" Destination="Pruef_OK.G" dx1="70.59" dx2="70.59" dy="158.82"/>
+			<Connection Source="AI6.IN" Destination="AI6_X.AD_IN" dx1="235.29"/>
+		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
