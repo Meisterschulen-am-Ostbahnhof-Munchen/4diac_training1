@@ -1,6 +1,6 @@
 # Übungen für Schalter (rastend) – Konzept
 
-Stand: 2026-12-20, Entwurf. Branch `feature/uebungen-schalter`.
+Stand: 2026-12-20, Entwurf; Abschnitte 4 und 5 festgelegt. Branch `feature/uebungen-schalter`.
 
 ## 1. Ausgangslage
 
@@ -57,20 +57,101 @@ Nur dort, wo es um Ein und Aus geht. Übungen, die gerade den Klick, den Doppelk
 | Schrittketten, Lauflicht | `035…063` | Start/Stopp per Schalter: Kette läuft, solange „Ein“; „Aus“ stoppt oder setzt zurück |
 | Speichern | `004a11a/b` | entfällt; der Schalter speichert selbst (Hinweis in der Doku) |
 
-Erste Lieferung: die Gruppen **Ein/Aus**, **SR-Flip-Flop** und **Blinker**. Die übrigen Gruppen folgen, wenn die Grundform passt.
+Erste Lieferung: die Übungsreihen **Toggle bei Flanken** (Abschnitt 4) und **SR-Flip-Flop bei Flanken** (Abschnitt 5). Danach die Gruppen **Ein/Aus** und **Blinker**, die übrigen, wenn die Grundform passt.
 
-## 4. Benennung und Ablage
+## 4. Erste Übungsreihe: Toggle bei Flanken (Basis `Uebung_004a`)
 
-- Neue Übungen in `test_B/Uebungen` mit dem Suffix `_S`, z. B. `Uebung_004a_S.SUB` neben `Uebung_004a.SUB`. Es gibt bisher keine Datei mit `_S`.
+Festgelegt am 2026-12-20. Vorbild sind `test_B/Uebungen/Uebung_004a.SUB` und `test_AX/Uebungen/Uebung_004a_AX.SUB`: `logiBUS_IE` mit `BUTTON_SINGLE_CLICK` auf `CLK` eines T-Flip-Flops, `Q` auf `DigitalOutput_Q1`.
+
+Die neue Reihe ersetzt den Klick durch eine **Flanke** am Eingang `Input_I1`. Damit toggelt der Ausgang auch mit einem Schalter. Jede Variante gibt es in **B** und in **AX**, also 12 Dateien.
+
+| Datei (B / AX) | Eingang | Flanke | toggelt bei |
+|---|---|---|---|
+| `Uebung_004a_S1` / `Uebung_004a_S1_AX` | `logiBUS_IX` + `E_RF_TRIG` | steigend **und** fallend | jedem Ein- und Ausschalten |
+| `Uebung_004a_S2` / `Uebung_004a_S2_AX` | `logiBUS_IX` + `E_R_TRIG` | steigend | jedem Einschalten |
+| `Uebung_004a_S3` / `Uebung_004a_S3_AX` | `logiBUS_IX` + `E_F_TRIG` | fallend | jedem Ausschalten |
+| `Uebung_004a_S4` / `Uebung_004a_S4_AX` | `logiBUS_IE` `BUTTON_PRESS_DOWN` | steigend | jedem Einschalten |
+| `Uebung_004a_S5` / `Uebung_004a_S5_AX` | `logiBUS_IE` `BUTTON_PRESS_UP` | fallend | jedem Ausschalten |
+| `Uebung_004a_S6` / `Uebung_004a_S6_AX` | 2× `logiBUS_IE` `BUTTON_PRESS_DOWN` und `BUTTON_PRESS_UP` | beide | jedem Ein- und Ausschalten |
+
+### Verdrahtung B (`test_B`)
+
+- **S1–S3:** `DigitalInput_I1` (`logiBUS_IX`, `QI = TRUE`, `Input = Input_I1`).
+  - `IND` → `EI` des Triggers, `IN` → `QI` des Triggers.
+  - S1: `E_RF_TRIG.ER` **und** `E_RF_TRIG.EF` → `E_T_FF.CLK` (zwei Event-Verbindungen auf einen Eingang, wie in `Uebung_004a3`, ohne `E_MERGE`).
+  - S2: `E_R_TRIG.EO` → `E_T_FF.CLK`. S3: `E_F_TRIG.EO` → `E_T_FF.CLK`.
+- **S4–S6:** `logiBUS_IE` mit `QI = TRUE`, `Input = Input_I1` und dem jeweiligen `InputEvent`; `IND` → `E_T_FF.CLK`. S6 hat zwei `logiBUS_IE` am selben Eingang (`DigitalInput_DOWN_I1`, `DigitalInput_UP_I1`), beide `IND` auf `E_T_FF.CLK`.
+- Ausgang immer wie in `Uebung_004a`: `E_T_FF.EO` → `DigitalOutput_Q1.REQ`, `E_T_FF.Q` → `DigitalOutput_Q1.OUT`.
+- Typen: `iec61499::events::E_RF_TRIG`, `E_R_TRIG`, `E_F_TRIG`, `E_T_FF` (IDE-Bibliothek `events`).
+
+### Verdrahtung AX (`test_AX`)
+
+- **S1–S3:** `DigitalInput_I1` (`logiBUS_IXA`, `QI = TRUE`, `Input = Input_I1`), Plug `IN` → Socket `QI` von `AX_RF_TRIG` / `AX_R_TRIG` / `AX_F_TRIG` (`<AdapterConnections>`).
+  - S1: `AX_RF_TRIG.ER` und `AX_RF_TRIG.EF` → `AX_T_FF.CLK`.
+  - S2: `AX_R_TRIG.EO` → `AX_T_FF.CLK`. S3: `AX_F_TRIG.EO` → `AX_T_FF.CLK`.
+- **S4–S6:** wie B, aber `IND` → `AX_T_FF.CLK`. `logiBUS_IE` bleibt, es gibt dafür keine AX-Fassung, so wie in `Uebung_004a_AX`.
+- Ausgang immer wie in `Uebung_004a_AX`: `AX_T_FF.Q` → `DigitalOutput_Q1.OUT` (`logiBUS_QXA`).
+- Typen: `adapter::events::unidirectional::AX_RF_TRIG`, `AX_R_TRIG`, `AX_F_TRIG`, `AX_T_FF` aus `.lib/adapter_events-3.0.0`. `INIT` von `logiBUS_IXA`/`QXA` bleibt unverbunden, nur `QI` als Parameter.
+
+### Was die Reihe zeigen soll
+
+- Ein Schalter liefert zwei Flanken pro Schaltspiel, ein Taster auch; der Unterschied liegt in der Zeit dazwischen. Mit Flanken statt Klick funktioniert dieselbe Übung mit beiden.
+- S1 und S6 toggeln bei **jeder** Flanke: Bei einem Schalter wechselt der Ausgang beim Ein- **und** beim Ausschalten. Mit einem Taster wechselt er beim Drücken und beim Loslassen, steht also nach einem Tastendruck wieder wie vorher. Das ist der Aha-Effekt der Reihe.
+- S1–S3 gegen S4–S6: Flanke im Programm bilden (`IX` + Trigger) gegen Flanke vom Treiber melden lassen (`IE`).
+- Am Hardware-Koffer zu prüfen: ob `logiBUS_IX.IND` nur bei einer Pegeländerung kommt. Falls ja, toggelt S1 genauso, als hinge `IND` direkt an `CLK`; dann ist das eine eigene Frage in der Übung („Wozu der Trigger?“).
+
+### Umsetzung
+
+- Kommentar der Übung beginnt mit „Schalter:“, z. B. `Comment="Schalter: Toggle Flip-Flop mit IX und E_RF_TRIG, toggelt bei jeder Flanke"`.
+- `VersionInfo` neu (`Version="1.0"`, Datum des Anlegens), Copyright-Kopf wie in `Uebung_004a`.
+- Prüfen mit `validate.py` und `check_versioninfo.py`; `CompareUebungen_B_AX.pl` darf die AX-Fassungen nicht als „gleich B“ melden.
+- Keine neuen FB-Typen, also keine neuen ELFs.
+
+## 5. Zweite Übungsreihe: SR-Flip-Flop bei Flanken (Basis `Uebung_006`)
+
+Festgelegt am 2026-12-20. Vorbild sind `test_B/Uebungen/Uebung_006.SUB` und `test_AX/Uebungen/Uebung_006_AX.SUB`: zwei `logiBUS_IE` mit `BUTTON_SINGLE_CLICK`, `START` an `Input_I1` → `S`, `STOP` an `Input_I2` → `R` eines SR-Flip-Flops (`E_SR` bzw. `AX_SR`), `Q` auf `DigitalOutput_Q1`.
+
+**S1–S6** sind genau die Varianten aus Abschnitt 4, jeweils für **beide** Eingänge gleich: `START` (`Input_I1`) erzeugt mit seiner Flanke `S`, `STOP` (`Input_I2`) mit seiner Flanke `R`.
+
+| Datei (B / AX) | Eingänge `START` und `STOP` | Flanke | `S` bzw. `R` bei |
+|---|---|---|---|
+| `Uebung_006_S1` / `Uebung_006_S1_AX` | je `logiBUS_IX` + `E_RF_TRIG` | steigend und fallend | jedem Ein- und Ausschalten des Schalters |
+| `Uebung_006_S2` / `Uebung_006_S2_AX` | je `logiBUS_IX` + `E_R_TRIG` | steigend | jedem Einschalten |
+| `Uebung_006_S3` / `Uebung_006_S3_AX` | je `logiBUS_IX` + `E_F_TRIG` | fallend | jedem Ausschalten |
+| `Uebung_006_S4` / `Uebung_006_S4_AX` | je `logiBUS_IE` `BUTTON_PRESS_DOWN` | steigend | jedem Einschalten |
+| `Uebung_006_S5` / `Uebung_006_S5_AX` | je `logiBUS_IE` `BUTTON_PRESS_UP` | fallend | jedem Ausschalten |
+| `Uebung_006_S6` / `Uebung_006_S6_AX` | je 2× `logiBUS_IE` `BUTTON_PRESS_DOWN` und `BUTTON_PRESS_UP` | beide | jedem Ein- und Ausschalten |
+
+**Neu dazu: S7 und S8, fallende Flanke schaltet immer aus.** Ein Schalter an `Input_I1`: Die steigende Flanke setzt, die fallende Flanke setzt **immer** zurück. Der Ausgang folgt damit dem Schalter, egal was vorher war. `STOP` an `Input_I2` bleibt als zusätzlicher Aus-Befehl (steigende Flanke → `R`).
+
+| Datei (B / AX) | `Input_I1` | `S` | `R` |
+|---|---|---|---|
+| `Uebung_006_S7` / `Uebung_006_S7_AX` | `logiBUS_IX` + `E_RF_TRIG` (AX: `logiBUS_IXA` + `AX_RF_TRIG`) | `ER` | `EF`, dazu `STOP` |
+| `Uebung_006_S8` / `Uebung_006_S8_AX` | 2× `logiBUS_IE` `BUTTON_PRESS_DOWN` / `BUTTON_PRESS_UP` | `PRESS_DOWN.IND` | `PRESS_UP.IND`, dazu `STOP` |
+
+### Verdrahtung
+
+- Wie in Abschnitt 4, nur endet die Flanke von `START` auf `S` und die von `STOP` auf `R` statt auf `CLK`. Bei S1 und S6 gehen zwei Event-Verbindungen auf `S` bzw. `R`.
+- B: `E_SR.EO` → `DigitalOutput_Q1.REQ`, `E_SR.Q` → `DigitalOutput_Q1.OUT`. AX: `AX_SR.Q` → `DigitalOutput_Q1.OUT`.
+- FB-Namen wie im Vorbild: `START`, `STOP`; bei zwei Bausteinen pro Eingang `START_DOWN`/`START_UP`, `STOP_DOWN`/`STOP_UP`; Trigger `START_TRIG`, `STOP_TRIG`.
+- Typen zusätzlich zu Abschnitt 4: `iec61499::events::E_SR`, `adapter::events::unidirectional::AX_SR`.
+
+### Was die Reihe zeigen soll
+
+- S1–S6: Mit einem Schalter als `START` setzt schon das Einschalten (S2/S4), das Ausschalten (S3/S5) oder beides (S1/S6). Ein- und Ausschalten des `START`-Schalters setzt bei S1/S6 zweimal, ändert also nichts mehr, nachdem einmal gesetzt ist.
+- S7/S8: Erst die Kombination „steigend setzt, fallend setzt zurück“ macht aus dem SR-Flip-Flop eine Schalter-Auswertung. Der Vergleich mit `logiBUS_IX` direkt auf den Ausgang (`Uebung_001`) zeigt: Für einen reinen Schalter braucht man das Flip-Flop nicht. Man braucht es erst, wenn ein zweiter Befehl (`STOP`) dazukommt.
+
+## 6. Benennung und Ablage
+
+- Neue Übungen mit dem Suffix `_S` und einer laufenden Nummer, z. B. `Uebung_004a_S1.SUB` neben `Uebung_004a.SUB`. Es gibt bisher keine Datei mit `_S`.
 - Kommentar der Übung beginnt mit „Schalter:“, damit man sie in der Liste von `uebung_waehlen.py` sofort erkennt.
-- AX-Fassungen (`Uebung_004a_S_AX.SUB` mit `logiBUS_IXA`) erst, wenn die test_B-Fassungen abgenommen sind; Vorgehen nach dem Skill `4diac-ax-uebungen-umstellung`.
+- B und AX werden gleich zusammen angelegt (`Uebung_004a_S1_AX.SUB` mit `logiBUS_IXA`); Vorgehen nach dem Skill `4diac-ax-uebungen-umstellung`.
 - Keine neuen FB-Typen nötig, deshalb auch keine neuen ELFs.
 - Doku der Übungen im Wiki 4.2 (`4diac-exercises-docs`) als eigener Abschnitt „Schalter“.
 
-## 5. Offene Fragen
+## 7. Offene Fragen
 
 1. Grundform A (`logiBUS_IX` mit `REQ` beim Start) für alle Schalter-Übungen, oder B als Grundform?
-2. Suffix `_S` oder ein eigener Nummernblock (nach `Uebung_232`)?
-3. Umfang der ersten Lieferung: nur Ein/Aus, SR und Blinker, oder gleich alle Gruppen aus Abschnitt 3?
-4. AX-Fassungen gleich mit anlegen oder später?
-5. Hardware im Kurs: Gibt es am Übungskoffer echte Schalter, oder wird ein Schalter mit einem Taster nachgestellt (Taster festhalten)? Davon hängt ab, ob Variante C im Kurs vorgeführt werden kann.
+2. Nach der Flanken-Reihe: nur Ein/Aus, SR und Blinker, oder gleich alle Gruppen aus Abschnitt 3?
+3. S7/S8 in Abschnitt 5: Soll `STOP` an `Input_I2` dort bleiben, oder ist es eine reine Ein-Schalter-Übung ohne `STOP`?
+4. Hardware im Kurs: Gibt es am Übungskoffer echte Schalter, oder wird ein Schalter mit einem Taster nachgestellt (Taster festhalten)? Davon hängt ab, ob Variante C im Kurs vorgeführt werden kann.
