@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_006_S6_AX" Comment="Schalter: SR-Flip-Flop mit 2x IE mit BUTTON_PRESS_DOWN und BUTTON_PRESS_UP, START setzt und STOP setzt zurück bei jeder Flanke">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-20" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I1"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I2"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_PRESS_DOWN"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_PRESS_UP"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" x="-2500" y="500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="START_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="-200">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
+		</FB>
+		<FB Name="START_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="500">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
+		</FB>
+		<FB Name="STOP_DOWN" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1200">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
+		</FB>
+		<FB Name="STOP_UP" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1900">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
+		</FB>
+		<FB Name="AX_SR" Type="adapter::events::unidirectional::AX_SR" x="-4200" y="500">
+		</FB>
+		<EventConnections>
+			<Connection Source="START_DOWN.IND" Destination="AX_SR.S"/>
+			<Connection Source="START_UP.IND" Destination="AX_SR.S"/>
+			<Connection Source="STOP_DOWN.IND" Destination="AX_SR.R"/>
+			<Connection Source="STOP_UP.IND" Destination="AX_SR.R"/>
+		</EventConnections>
+		<AdapterConnections>
+			<Connection Source="AX_SR.Q" Destination="DigitalOutput_Q1.OUT"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>

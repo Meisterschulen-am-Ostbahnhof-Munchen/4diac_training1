@@ -1,6 +1,6 @@
 # Übungen für Schalter (rastend) – Konzept
 
-Stand: 2026-12-20, Entwurf; Abschnitte 4 bis 7 festgelegt. Branch `feature/uebungen-schalter`.
+Stand: 2026-12-20. Abschnitte 4 bis 7 sind umgesetzt: 52 Übungen (26 in `test_B`, 26 in `test_AX`), geprüft mit `validate.py` und `check_versioninfo.py`. Abschnitt 3 (weitere Gruppen) ist noch offen. Branch `feature/uebungen-schalter`.
 
 ## 1. Ausgangslage
 
@@ -101,6 +101,8 @@ Die neue Reihe ersetzt den Klick durch eine **Flanke** am Eingang `Input_I1`. Da
 - Am Hardware-Koffer zu prüfen: ob `logiBUS_IX.IND` nur bei einer Pegeländerung kommt. Falls ja, toggelt S1 genauso, als hinge `IND` direkt an `CLK`; dann ist das eine eigene Frage in der Übung („Wozu der Trigger?“).
 
 ### Umsetzung
+
+- `Uebung_004a_S2` entspricht in B der bestehenden `Uebung_005` (IX + `E_R_TRIG` auf `E_T_FF`). Sie steht trotzdem in der Reihe, damit S1–S6 vollständig vergleichbar sind.
 
 - Kommentar der Übung beginnt mit „Schalter:“, z. B. `Comment="Schalter: Toggle Flip-Flop mit IX und E_RF_TRIG, toggelt bei jeder Flanke"`.
 - `VersionInfo` neu (`Version="1.0"`, Datum des Anlegens), Copyright-Kopf wie in `Uebung_004a`.
