@@ -21,8 +21,9 @@ eigene IP funktioniert genauso. Getestet am 2026-10-18 auf FORTE_PC (L03).
 `localhost` ist dabei die robustere Wahl: Die IP einer Platine ist nicht stabil
 (Link-Local), offener Punkt siehe `test_VV/VV/const/OPC_UA/OPC_UA_Adressen.md`.
 
-Die IDs stehen in `const/OpcUaLokal.gcf`, gebaut mit `MyLib_OPC::F_OPC_LOCAL` /
-`F_OPC_REMOTE` und je einem `*_NODE`.
+Die IDs stehen in `const/OpcUaLokal.gcf`, gebaut mit den Functions der Standard-Lib
+`opcua` (`eclipse4diac::opcua::F_OpcUaCreate*Id`) aus je einem `*_BROWSE` und `*_ID`.
+Der Aufbau ist in `test_VV/VV/const/OPC_UA/OPC_UA_Adressen.md` beschrieben.
 
 ## Übungen
 
