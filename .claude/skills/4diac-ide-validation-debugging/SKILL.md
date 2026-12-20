@@ -50,6 +50,7 @@ javap -c -p -constants -cp . org.eclipse.fordiac.ide.model.libraryElement.impl.F
 javap -c -p -constants -cp . org.eclipse.fordiac.ide.model.helpers.FBShapeHelper                        # Bausteingroesse
 javap -c -p -cp . 'org.eclipse.fordiac.ide.model.dataimport.ConnectionHelper$ConnectionBuilder'        # Endpunkt-Aufloesung
 ```
+
 Meldungstexte stehen in `plugin.properties` (`ConnectionAnnotations_DestinationEndpointMissing=...`).
 "destination endpoint missing" = Ziel-FB gefunden, Pin fehlt im Interface; "element missing" = FB nicht gefunden.
 
