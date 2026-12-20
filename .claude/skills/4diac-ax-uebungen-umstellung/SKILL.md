@@ -99,3 +99,8 @@ prüfen (höchstes Risiko)". Die Liste ist ungetrackt; bei Änderungen
   `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`
 - Nicht pushen, keine Secrets/Zugangsdaten in Dateien oder Messages.
 - Eine Gruppe (z. B. CAN-Wrapper + zugehörige Übungen) pro Commit.
+
+## 8. Typische Nacharbeit nach dem Umstellen
+
+- Wird ein Adapter-Ausgang (`AX_SR.Q`, `AX_BOOL_TO_X.AX_OUT` ...) von mehreren Bausteinen gelesen, muss ein `AX_SPLIT_2` dazwischen (Beispiel Uebung 141: `Drahtbruch.Q`, `Handle_da.Q`). Siehe Skill `4diac-ide-validation-debugging` (Meldung `Multiple output connections on adapter`).
+- Nach dem Umstellen immer: Layout-Kollisionen und unused Imports pruefen (gleicher Skill, `collision_check.py`).

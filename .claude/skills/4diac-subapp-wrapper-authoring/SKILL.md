@@ -28,7 +28,7 @@ Richtig: Plug über einen Konverter-FB befüllen und mit `<AdapterConnections>` 
 <DataConnections>   GEN_SIN.Out -> AR_REAL_TO_R.OUT </DataConnections>
 <AdapterConnections> AR_REAL_TO_R.AR_OUT -> OUT </AdapterConnections>
 ```
-Plugs/Sockets des SubApp selbst stehen nur in `AdapterConnections` (Beispiel: `INI_AR.AR_OUT -> AR_SPLIT_2.IN`, `AR_SPLIT_2.OUT1 -> VALUEO`). Adapter-Fanout ist strikt 1:1, für mehrere Verbraucher `AR_SPLIT_2` o. ä. nutzen.
+Plugs/Sockets des SubApp selbst stehen nur in `AdapterConnections` (Beispiel: `INI_AR.AR_OUT -> AR_SPLIT_2.IN`, `AR_SPLIT_2.OUT1 -> VALUEO`). Adapter-Fanout ist strikt 1:1, für mehrere Verbraucher `AR_SPLIT_2`/`AX_SPLIT_2` o. ä. nutzen (sonst IDE-Fehler `Multiple output connections on adapter`).
 
 ## 3. SubApp-Typen mit `<SubApp>` instanziieren, nicht `<FB>`
 
