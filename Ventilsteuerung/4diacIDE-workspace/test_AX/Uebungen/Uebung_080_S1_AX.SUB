@@ -36,6 +36,9 @@
 		</FB>
 		<FB Name="Schalter_TRIG" Type="adapter::events::unidirectional::AX_R_TRIG" x="-7000" y="-1400">
 		</FB>
+		<FB Name="initval_PV" Type="adapter::types::unidirectional::AUI::initval::initval_AUI" x="-7000" y="-600">
+			<Parameter Name="INIT_VAL" Value="5"/>
+		</FB>
 		<EventConnections>
 			<Connection Source="DigitalInput_CLK_I2.IND" Destination="AUI_CTU.R" dx1="753.33"/>
 			<Connection Source="Schalter_TRIG.EO" Destination="AUI_CTU.CU"/>
@@ -45,6 +48,7 @@
 			<Connection Source="AUI_CTU.CV" Destination="AUI_TO_AUDI.AUI_IN" dx1="80"/>
 			<Connection Source="AUI_TO_AUDI.AUDI_OUT" Destination="Q_NumericValue_AUDI.u32NewValue" dx1="520"/>
 			<Connection Source="Schalter_I1.IN" Destination="Schalter_TRIG.QI"/>
+			<Connection Source="initval_PV.OUT" Destination="AUI_CTU.PV"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
