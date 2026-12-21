@@ -51,10 +51,17 @@ Aux_Val1_IWA ─AW─► AW_SPLIT_2b ─OUT1─► AW_LE.IN1 ◄─IN2─ initva
                          OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
 ```
 
+Die Prüfung (Split, `AW_LE` mit Grenze 0xFAFF, `AW_AX_SEL_AW` mit Mitte) steckt als
+wiederverwendbare SubApp **`MyLib::sys::AuxAnalog_MitteBeiFehler_AX`** in MyLib_AX
+(Socket `IN`, Plug `OUT`, Eingang `MITTE`, Standard 0x7D80). In der Übung:
+`Aux_Val1_IWA` → `AuxAnalog_MitteBeiFehler_AX` → `AW_SPLIT_2` → Servo und Anzeige.
+
 ## Netzwerk `Uebung_273` (test_B, einfache FBs)
 
-`Aux_Val1_IW` → `F_LE` (≤ 0xFAFF) → `F_SEL` (sonst 0x7D80) → `logiBUS_QW_SERVO` und
-`F_WORD_TO_UDINT` → `Q_NumericValue`.
+`Aux_Val1_IW` → **`MyLib::sys::AuxAnalog_MitteBeiFehler`** (MyLib_B: `F_LE` ≤ 0xFAFF,
+`F_SEL` sonst `MITTE` = 0x7D80) → `logiBUS_QW_SERVO` und `F_WORD_TO_UDINT` → `Q_NumericValue`.
+
+Für eine Funktion vom Typ 4 („Analog, Rückkehr auf 0 %“) `MITTE` auf 0 setzen.
 
 Der Joystick liefert 0..0xFAFF (0..100 %). `logiBUS_QWA_SERVO` erwartet genau diesen
 Bereich. Es braucht also keine Umrechnung: Joystick in Mitte = Servo in Mitte.

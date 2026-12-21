@@ -2,6 +2,8 @@
 <SubAppType Name="Uebung_273_AX" Comment="Servo an Output_Q1 per Joystick (AUX-N, analog, Rueckkehr auf 50 %)">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-21" Remarks="Pruefung als AuxAnalog_MitteBeiFehler_AX in MyLib_AX ausgelagert">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-21" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="Uebungen">
@@ -19,16 +21,8 @@
 			</Parameter>
 			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
 		</FB>
-		<FB Name="Grenze" Type="adapter::types::unidirectional::AW::initval::initval_AW" x="-4700" y="800">
-			<Parameter Name="INIT_VAL" Value="WORD#16#FAFF"/>
-		</FB>
-		<FB Name="Gueltig" Type="adapter::iec61131::comparison::AW_LE" x="-3000" y="800">
-		</FB>
-		<FB Name="Mitte" Type="adapter::types::unidirectional::AW::initval::initval_AW" x="-4600" y="-300">
-			<Parameter Name="INIT_VAL" Value="WORD#16#7D80"/>
-		</FB>
-		<FB Name="MitteBeiFehler" Type="adapter::iec61131::selection::AW_AX_SEL_AW" x="-300" y="-100">
-		</FB>
+		<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="-3500" y="-100">
+		</SubApp>
 		<FB Name="AW_SPLIT_2a" Type="adapter::events::unidirectional::AW_SPLIT_2" x="2000" y="0">
 		</FB>
 		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="4700" y="-1000">
@@ -45,19 +39,12 @@
 			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
 		</FB>
 		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF).&#10;Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..):&#10;dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-4600" y="1400" width="3600" height="600"/>
-		<FB Name="AW_SPLIT_2b" Type="adapter::events::unidirectional::AW_SPLIT_2" x="-4700" y="300">
-		</FB>
 		<AdapterConnections>
 			<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoQ1.OUT" dx1="420"/>
 			<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN" dx1="420"/>
 			<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue" dx1="206.67"/>
-			<Connection Source="Joystick.IN" Destination="AW_SPLIT_2b.IN" dx1="226.67"/>
-			<Connection Source="AW_SPLIT_2b.OUT1" Destination="Gueltig.IN1" dx1="520"/>
-			<Connection Source="Grenze.OUT" Destination="Gueltig.IN2" dx1="620"/>
-			<Connection Source="AW_SPLIT_2b.OUT2" Destination="MitteBeiFehler.IN1" dx1="1820"/>
-			<Connection Source="Mitte.OUT" Destination="MitteBeiFehler.IN0" dx1="920"/>
-			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G" dx1="1040"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN" dx1="726.67"/>
+			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Servo per Joystick (AUX-N, analog)</h1>
@@ -68,7 +55,7 @@
 
 <ul>
 	<li>Joystick (Aux_Val1_IWA) liefert Value1 der AUX-Statusmeldung: 0..0xFAFF = 0..100 %.</li>
-	<li>Gueltig (AW_LE, Grenze 0xFAFF) und MitteBeiFehler (AW_AX_SEL_AW): Werte &uuml;ber 0xFAFF (Fehler/nicht verf&uuml;gbar) werden durch die Mitte 0x7D80 ersetzt. Die Konstanten kommen aus initval_AW.</li>
+	<li>MitteBeiFehler (MyLib AuxAnalog_MitteBeiFehler_AX): Werte &uuml;ber 0xFAFF (Fehler/nicht verf&uuml;gbar) werden durch die Mitte 0x7D80 ersetzt.</li>
 	<li>AW_SPLIT_2 verteilt den Wert auf den Servo und auf die Anzeige (NumberVariable_Servo: Prozentzahl und Balken).</li>
 </ul>
 

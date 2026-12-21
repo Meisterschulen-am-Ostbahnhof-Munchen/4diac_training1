@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="AuxAnalog_MitteBeiFehler_AX" Comment="AUX-N Analogwert pruefen: gueltig (0..0xFAFF) durchreichen, sonst MITTE ausgeben">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-21" Remarks="aus Uebung_273 extrahiert">
+	</VersionInfo>
+	<CompilerInfo packageName="MyLib::sys">
+	</CompilerInfo>
+	<SubAppInterfaceList>
+		<InputVars>
+			<VarDeclaration Name="MITTE" Type="WORD" Comment="Ersatzwert bei ungueltigem Eingang (0x7D80 = 50 %)" InitialValue="WORD#16#7D80"/>
+		</InputVars>
+		<Sockets>
+			<AdapterDeclaration Name="IN" Type="adapter::types::unidirectional::AW" Comment="AUX-N Value1 (z. B. von Aux_Val1_IWA)"/>
+		</Sockets>
+		<Plugs>
+			<AdapterDeclaration Name="OUT" Type="adapter::types::unidirectional::AW" Comment="Gepruefter Wert 0..0xFAFF"/>
+		</Plugs>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="AW_SPLIT_2" Type="adapter::events::unidirectional::AW_SPLIT_2" x="400" y="400">
+		</FB>
+		<FB Name="Grenze" Type="adapter::types::unidirectional::AW::initval::initval_AW" x="400" y="1300">
+			<Parameter Name="INIT_VAL" Value="WORD#16#FAFF"/>
+		</FB>
+		<FB Name="Gueltig" Type="adapter::iec61131::comparison::AW_LE" x="2000" y="900">
+		</FB>
+		<FB Name="Ersatzwert" Type="adapter::types::unidirectional::AW::initval::initval_AW" x="2000" y="-400">
+		</FB>
+		<FB Name="MitteBeiFehler" Type="adapter::iec61131::selection::AW_AX_SEL_AW" x="4000" y="200">
+		</FB>
+		<DataConnections>
+			<Connection Source="MITTE" Destination="Ersatzwert.INIT_VAL"/>
+		</DataConnections>
+		<AdapterConnections>
+			<Connection Source="IN" Destination="AW_SPLIT_2.IN"/>
+			<Connection Source="AW_SPLIT_2.OUT1" Destination="Gueltig.IN1"/>
+			<Connection Source="Grenze.OUT" Destination="Gueltig.IN2"/>
+			<Connection Source="AW_SPLIT_2.OUT2" Destination="MitteBeiFehler.IN1"/>
+			<Connection Source="Ersatzwert.OUT" Destination="MitteBeiFehler.IN0"/>
+			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="OUT"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>AuxAnalog_MitteBeiFehler_AX</h1>
+
+<p>Prüft einen analogen AUX-N-Wert (Value1 der Auxiliary-Input-Type-2-Statusmeldung, ISO 11783-6 J.7.9).</p>
+<ul>
+	<li>0x0000..0xFAFF (0..100 %): gültig, wird unverändert ausgegeben.</li>
+	<li>Über 0xFAFF (0xFE00..0xFEFF Fehler, 0xFF00..0xFFFF nicht verfügbar): es wird <code>MITTE</code> ausgegeben
+	(Standard 0x7D80 = 50 %, passend zu Funktionstyp 3 „Analog, Rückkehr auf 50 %“).</li>
+</ul>
+<p>Für Typ 4 „Analog, Rückkehr auf 0 %“ <code>MITTE</code> auf 0 setzen. Verwendet in Übung 273 (Servo per Joystick).</p>
+]]></Attribute>
+</SubAppType>
