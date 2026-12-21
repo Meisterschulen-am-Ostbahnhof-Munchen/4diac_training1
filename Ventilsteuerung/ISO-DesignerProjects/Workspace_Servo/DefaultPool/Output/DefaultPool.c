@@ -35,7 +35,7 @@ const unsigned char ISO_OP_MEMORY_CLASS isoOP_DefaultPool[] = {
 		ID(ID_NULL), 0, WORD(5), 'S', 'e', 'r', 'v', 'o', 0,
 	ID(OutputString_SoftKey_F1), TYPEID_OUTSTR, WORD(80), WORD(20), COLOR_WHITE, ID(FontAttributes_6x8), 2,
 		ID(ID_NULL), 0, WORD(10), 'S', 'o', 'f', 't', 'K', 'e', 'y', '_', 'F', '1', 0,
-	ID(Label_Servo), TYPEID_OUTSTR, WORD(70), WORD(32), COLOR_WHITE, ID(FontAttributes_16x16), 2,
+	ID(Label_Servo), TYPEID_OUTSTR, WORD(80), WORD(32), COLOR_WHITE, ID(FontAttributes_16x16), 2,
 		ID(ID_NULL), 5, WORD(5), 'S', 'e', 'r', 'v', 'o', 0,
 	ID(Label_Servo_Percent), TYPEID_OUTSTR, WORD(30), WORD(32), COLOR_WHITE, ID(FontAttributes_16x16), 2,
 		ID(ID_NULL), 5, WORD(1), '%', 0,

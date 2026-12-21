@@ -8,10 +8,8 @@ run_gcf() {
 
 echo "Starting GcfScript processing for Workspace_Servo..."
 
+# GcfScript ueberschreibt die Konstanten; bei einem Fehler bleiben die alten stehen.
 # DefaultPool_Servo for test_B
-rm -f ../Uebungen/const/UT/Servo/DefaultPool_Servo.gcf
-rm -f ../Uebungen/const/UT/Servo/DefaultPool_Servo_Numeric.gcf
-rm -f ../Uebungen/const/UT/Servo/DefaultPool_Servo_Bargraph.gcf
-run_gcf --oldfile ISO-DesignerProjects/Workspace_Servo/DefaultPool/Output/DefaultPool.iop.h --newfolder 4diacIDE-workspace/test_B/Uebungen/const/UT/Servo/ --newfile DefaultPool_Servo --package Uebungen::const::UT::Servo --jopfile ISO-DesignerProjects/Workspace_Servo/DefaultPool/DefaultPool.jop
+run_gcf --oldfile ISO-DesignerProjects/Workspace_Servo/DefaultPool/Output/DefaultPool.iop.h --newfolder 4diacIDE-workspace/test_B/Uebungen/const/UT/Servo/ --newfile DefaultPool_Servo --package Uebungen::const::UT::Servo --jopfile ISO-DesignerProjects/Workspace_Servo/DefaultPool/DefaultPool.jop || exit $?
 
 echo "Processing finished."

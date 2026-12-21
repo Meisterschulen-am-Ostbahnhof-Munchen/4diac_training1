@@ -420,7 +420,7 @@ Vorschlag: **Aufteilung nach Aufgabe**
 | SDM | Logik-LEDs, Analogausgang mit RC | zusätzliche 8 Kanäle |
 
 - **Servo auf MCPWM (entschieden, Franz 2026-11-05):** `logiBUS_QW_SERVO`/`QWA_SERVO` bekommen `FREQ` (Default 50 Hz) sowie `PULSE_MIN` und
-  `PULSE_MAX` (TIME oder µs, Default 1000/2000 µs). Der Wert bleibt 0..0xFAFF (oder Winkel, offen). Servos an einer
+  `PULSE_MAX` (TIME oder µs, Default damals 1000/2000 µs, seit 2026-12-21 500/2500 µs, siehe unten). Der Wert bleibt 0..0xFAFF (oder Winkel, offen). Servos an einer
   Gruppe mit gleicher Frequenz teilen einen Timer. Damit belegt der Servo keinen LEDC-Timer mehr. Mit dem
   dynamischen Timer-Pool (Abschnitt 1) stehen alle 4 LEDC-Timer für PWM und LED zur Verfügung, je nachdem was das
   Programm nutzt: ohne LED-Blinken bis zu 4 verschiedene PWM-Frequenzen, mit LED-Blinken 3. Heute ist es genau 1
@@ -584,7 +584,8 @@ Stand 2026-11-06.
 21. ~~Frequenzausgang, Namen und Bereich~~ – entschieden: Eingang und Socket heißen `FREQ`; `FREQ` außerhalb
     `FMIN`..`FMAX` wird begrenzt und in `STATUS` gemeldet, `FREQ = 0` ist aus.
 22. ~~Servo, Typ der Pulsbreite~~ – entschieden: `PULSE_MIN`/`PULSE_MAX` als TIME.
-23. ~~Servo, Defaults~~ – entschieden: 50 Hz, 1000..2000 µs (Standard-Servos); das Conrad-Servo braucht 250 Hz,
+23. ~~Servo, Defaults~~ – entschieden: 50 Hz, 1000..2000 µs (Standard-Servos); seit 2026-12-21 500..2500 µs
+    (270°-Servos, Standard-180°-Servos brauchen oft 1000..2000 µs); das Conrad-Servo braucht 250 Hz,
     1100..1900 µs.
 24. ~~SDM, Rampe~~ – entschieden: erst ohne Rampe (nur Sprung), `RAMP`/`RAMPO` später nachrüstbar.
 25. ~~Analogausgang, Einheit~~ – entschieden: mV. Als WORD, weil der Baustein `QW_AO` heißt und am Adapter AW hängt.

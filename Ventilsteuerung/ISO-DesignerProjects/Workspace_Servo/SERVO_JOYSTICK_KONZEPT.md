@@ -47,7 +47,7 @@ Aux_Val1_IWA ─AW─► AW_SPLIT_2b ─OUT1─► AW_LE.IN1 ◄─IN2─ initva
                               └─OUT2─► AW_AX_SEL_AW.IN1   (G ? IN1 : IN0) ◄─IN0─ initval_AW (0x7D80)
                                                │ AW
                                          AW_SPLIT_2a
-                         OUT1 ──► logiBUS_QWA_SERVO (Output_Q1, 50 Hz, 1..2 ms)
+                         OUT1 ──► logiBUS_QWA_SERVO (Output_Q1, 50 Hz, 0,5..2,5 ms)
                          OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
 ```
 
@@ -139,9 +139,14 @@ Das muss am Gerät geprüft werden.
 ## Ablauf der Übung
 
 1. Pool bauen (`RunSkript_BuildServo_AX`) und `Control` auf `Uebungen::Uebung_273_AX` stellen.
-2. Deploy. Servo an Q1, Joystick an den ISOBUS.
-3. Am VT im AUX-Zuweisungsdialog die Joystick-Achse auf „Servo“ legen.
-4. Joystick bewegen: Servo, Prozentanzeige und Balken folgen. Loslassen ergibt 50 %.
+2. Bootfile aus der IDE exportieren und deployen (`RunSkript_DeployAX`).
+3. Pool hochladen: `Workspace_Servo/DefaultPool/Output/DefaultPool.iop` nach `/data/` des Knotens,
+   z. B. über den Web-File-Server auf `http://<ip>/`. Das normale Deploy lädt keinen Pool hoch
+   (nur das DIDO-Deploy tut das, mit dem DIDO-Pool). Ohne den Servo-Pool kennt das Terminal
+   weder `AuxFunction2_Servo` noch `NumberVariable_Servo`.
+4. Knoten neu starten. Servo an Q1, Joystick an den ISOBUS.
+5. Am VT im AUX-Zuweisungsdialog die Joystick-Achse auf „Servo“ legen.
+6. Joystick bewegen: Servo, Prozentanzeige und Balken folgen. Loslassen ergibt 50 %.
 
 ## Erweiterungen (Folgeübungen)
 
@@ -168,7 +173,7 @@ Das muss am Gerät geprüft werden.
 - `logiBUS_QW(A)_SERVO` rechnet linear: Puls = PULSE_MIN + (PULSE_MAX − PULSE_MIN) · OUT / 0xFAFF,
   bei 50 Hz mit 1 µs Auflösung. Es gibt keine Begrenzung auf 1000..2000 µs (Auskunft ELFMASTER, Firmware-Code).
 - Die Übung ist auf einen **270°-Servo** eingestellt: `PULSE_MIN = T#500us`, `PULSE_MAX = T#2500us`.
-  Mit den Standardwerten 1000..2000 µs fährt ein solcher Servo nur etwa die Hälfte. Andere Servos:
+  Mit 1000..2000 µs (bis 2026-12-21 der Standardwert der Bausteine, seitdem 500..2500 µs) fährt ein solcher Servo nur etwa die Hälfte. Andere Servos:
   Pulsbereich laut Datenblatt eintragen (oft 1000..2000 µs oder 600..2400 µs).
 - **Der Servo braucht ein 3,3-V-Logiksignal.** Auf Boards mit Endstufe muss das Signal *vor* der
   Endstufe abgegriffen werden. Hinter einem High-Side-Treiber (Klemme Qn) liegen Bordnetzpegel und
