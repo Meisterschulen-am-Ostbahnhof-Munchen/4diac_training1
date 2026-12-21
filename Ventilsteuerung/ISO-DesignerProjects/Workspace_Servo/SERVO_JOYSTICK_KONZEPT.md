@@ -20,7 +20,9 @@ Lerninhalte:
 |---|---|
 | `ISO-DesignerProjects/Workspace_Servo/` | VT-Pool (Basis: `Workspace_Empty`) |
 | `test_AX/Uebungen/const/UT/Servo/*.gcf` | aus dem Pool erzeugt (`RunSkript_BuildServo_AX.bat`), nicht von Hand ändern |
-| `test_AX/Uebungen/Uebung_273_AX.SUB` | die Übung |
+| `test_AX/Uebungen/Uebung_273_AX.SUB` | die Übung (AX-Stil, Adapter) |
+| `test_B/Uebungen/Uebung_273.SUB` | dieselbe Übung mit einfachen FBs (`logiBUS_QW_SERVO`, `Q_NumericValue`) |
+| `test_B/Uebungen/const/UT/Servo/*.gcf` | Konstanten für test_B (`RunSkript_Workspace_Servo_B.bat`) |
 | `test_AX/scripts/RunSkript_BuildServo_AX.bat` (+ `.launch`, `.sh`) | Pool bauen → GCF |
 
 ## Pool `Workspace_Servo`
@@ -107,8 +109,10 @@ kommt Typ 13 in Frage (siehe Erweiterungen).
 
 ## Sicherer Zustand
 
-Umgesetzt: Werte über 0xFAFF → Servo auf Mitte (0x7D80). Ohne diese Prüfung fährt
-0xFFFF („nicht verfügbar“) den Servo auf 100 %.
+Umgesetzt: Werte über 0xFAFF → Servo auf Mitte (0x7D80). Ohne diese Prüfung bliebe
+der Servo bei 0xFFFF („nicht verfügbar“) auf der letzten Stellung stehen, denn
+`logiBUS_QW_SERVO` behält bei Werten über 0xFAFF den letzten Puls. Ein Servo, der bei
+einem Fehler unbemerkt ausgelenkt bleibt, ist kein sicherer Zustand.
 
 Nicht umgesetzt (Erweiterung bzw. Arbeitsauftrag, siehe unten):
 

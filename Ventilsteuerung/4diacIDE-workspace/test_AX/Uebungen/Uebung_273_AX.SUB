@@ -12,7 +12,7 @@
 	<SubAppInterfaceList>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="-4600" y="0">
+		<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="-4800" y="-100">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="PARAMS" Value="">
 				<Attribute Name="Visible" Value="false"/>
@@ -29,20 +29,20 @@
 		</FB>
 		<FB Name="AW_SPLIT_2" Type="adapter::events::unidirectional::AW_SPLIT_2" x="2000" y="0">
 		</FB>
-		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="3600" y="-200">
+		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="4700" y="-1000">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="PARAMS" Value="">
 				<Attribute Name="Visible" Value="false"/>
 			</Parameter>
 			<Parameter Name="Output" Value="Output_Q1"/>
 		</FB>
-		<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="3600" y="1000">
+		<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="3500" y="900">
 		</FB>
-		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="5200" y="1000">
+		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="4700" y="200">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
 		</FB>
-		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF).&#10;Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..):&#10;dann faehrt der Servo auf Mitte (0x7D80), sonst wuerde 0xFFFF als 100 % gefahren." x="-4600" y="1400" width="3600" height="600"/>
+		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF).&#10;Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..):&#10;dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-4600" y="1400" width="3600" height="600"/>
 		<EventConnections>
 			<Connection Source="Joystick.IND" Destination="Gueltig.REQ" dx1="600"/>
 			<Connection Source="Gueltig.CNF" Destination="MitteBeiFehler.REQ"/>
@@ -58,7 +58,7 @@
 			<Connection Source="ToAW.AW_OUT" Destination="AW_SPLIT_2.IN" dx1="273.33"/>
 			<Connection Source="AW_SPLIT_2.OUT1" Destination="ServoQ1.OUT" dx1="420"/>
 			<Connection Source="AW_SPLIT_2.OUT2" Destination="ToAUDI.AW_IN" dx1="420"/>
-			<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue" dx1="393.33"/>
+			<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue" dx1="206.67"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Servo per Joystick (AUX-N, analog)</h1>
