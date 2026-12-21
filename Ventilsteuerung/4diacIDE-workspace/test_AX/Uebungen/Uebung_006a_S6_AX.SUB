@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_006a_S6_AX" Comment="Schalter: SR und T-Flip-Flop mit 3x IE mit BUTTON_PRESS_DOWN und BUTTON_PRESS_UP, S, R und CLK bei jeder Flanke">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-20" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I1"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I2"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI::Input_I3"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_PRESS_DOWN"/>
+		<Import declaration="logiBUS::io::DI::logiBUS_DI_Events::BUTTON_PRESS_UP"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QXA" x="-2400" y="1000">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalInput_S_DOWN_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7700" y="-700">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
+		</FB>
+		<FB Name="DigitalInput_S_UP_I1" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="300">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I1"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
+		</FB>
+		<FB Name="DigitalInput_R_DOWN_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="1300">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
+		</FB>
+		<FB Name="DigitalInput_R_UP_I2" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="2300">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I2"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_DOWN_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-7600" y="3300">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I3"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_DOWN"/>
+		</FB>
+		<FB Name="DigitalInput_CLK_UP_I3" Type="logiBUS::io::DI::logiBUS_IE" x="-7500" y="4300">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_I3"/>
+			<Parameter Name="InputEvent" Value="BUTTON_PRESS_UP"/>
+		</FB>
+		<FB Name="AX_T_FF_SR" Type="adapter::events::unidirectional::AX_T_FF_SR" x="-4200" y="1200">
+		</FB>
+		<EventConnections>
+			<Connection Source="DigitalInput_S_DOWN_I1.IND" Destination="AX_T_FF_SR.S" dx1="1360"/>
+			<Connection Source="DigitalInput_S_UP_I1.IND" Destination="AX_T_FF_SR.S" dx1="1240"/>
+			<Connection Source="DigitalInput_R_DOWN_I2.IND" Destination="AX_T_FF_SR.R" dx1="1220"/>
+			<Connection Source="DigitalInput_R_UP_I2.IND" Destination="AX_T_FF_SR.R" dx1="1360"/>
+			<Connection Source="DigitalInput_CLK_DOWN_I3.IND" Destination="AX_T_FF_SR.CLK" dx1="1760"/>
+			<Connection Source="DigitalInput_CLK_UP_I3.IND" Destination="AX_T_FF_SR.CLK" dx1="1706.67"/>
+		</EventConnections>
+		<AdapterConnections>
+			<Connection Source="AX_T_FF_SR.Q" Destination="DigitalOutput_Q1.OUT" dx1="473.33"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>
