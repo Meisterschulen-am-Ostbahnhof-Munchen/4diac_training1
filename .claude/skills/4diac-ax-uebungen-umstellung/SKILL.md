@@ -104,3 +104,9 @@ prüfen (höchstes Risiko)". Die Liste ist ungetrackt; bei Änderungen
 
 - Wird ein Adapter-Ausgang (`AX_SR.Q`, `AX_BOOL_TO_X.AX_OUT` ...) von mehreren Bausteinen gelesen, muss ein `AX_SPLIT_2` dazwischen (Beispiel Uebung 141: `Drahtbruch.Q`, `Handle_da.Q`). Siehe Skill `4diac-ide-validation-debugging` (Meldung `Multiple output connections on adapter`).
 - Nach dem Umstellen immer: Layout-Kollisionen und unused Imports pruefen (gleicher Skill, `collision_check.py`).
+
+## 9. Review-Feedback Uebung 141 / 149d (Video des Users)
+
+- **Nicht mischen:** Eine umgestellte Übung soll *einheitlich* Adapter nutzen. Kein `AD_D_TO_DWORD` + `F_DWORD_TO_UDINT` + `F_LT` + `AX_BOOL_TO_X` (Event-/Datenbausteine mit Adapter-Konvertern dazwischen). Stattdessen die durchgehende Adapterkette: `logiBUS_AI_MVA.IN (AD)` → `AD_TO_AUDI` → `AUDI_SPLIT_2` → `AUDI_LT`/`AUDI_GE` (Schwelle über `initval_AUDI`, INIT unverdrahtet) → `AX_PERMIT` (EO nur bei TRUE) → `AX_SR.S/R`. Vergleichsbausteine `adapter::iec61131::comparison::<TYP>_<LT|GE|...>` liefern direkt `AX` – kein `AX_BOOL_TO_X`.
+- **Fanout über Split:** Jeder Adapter-Ausgang hat genau einen Verbraucher; mehrere Verbraucher über `AX_SPLIT_2`, `AUDI_SPLIT_2` usw.
+- **Variable Arrays (`INOUT ARRAY[*]`) und Adapter:** Der User bezweifelt, dass Übungen mit variablem Byte-Array (`PROVIDE_ARR_4000_BYTE`, `F_STRING_TO_BYTES_TERM`, `AlPgnTxNew_TP`, z. B. 149d/144) vollständig auf Adapter umstellbar sind; das Array bleibt ein InOut an Standard-FBs. Dort nur den Teil umstellen, der Adapter sinnvoll nutzen kann, oder die Übung unverändert lassen – im Zweifel nachfragen.

@@ -40,17 +40,23 @@
 			<Parameter Name="Input" Value="AnalogInput_I6"/>
 			<Parameter Name="AnalogInput_hysteresis" Value="DWORD#10"/>
 		</FB>
-		<FB Name="mV" Type="iec61131::conversion::F_DWORD_TO_UDINT" x="-6500" y="3000">
+		<FB Name="mV" Type="adapter::conversion::unidirectional::AD_TO_AUDI" x="-7500" y="3000">
 		</FB>
-		<FB Name="Unter_3_6mA" Type="iec61131::comparison::F_LT" x="-4500" y="3000">
-			<Parameter Name="IN2" Value="MV_DRAHTBRUCH"/>
+		<FB Name="SPLIT_mV" Type="adapter::events::unidirectional::AUDI_SPLIT_2" x="-6200" y="3000">
 		</FB>
-		<FB Name="Ab_4mA" Type="iec61131::comparison::F_GE" x="-4500" y="4200">
-			<Parameter Name="IN2" Value="MV_OK"/>
+		<FB Name="Unter_3_6mA" Type="adapter::iec61131::comparison::AUDI_LT" x="-4500" y="3000">
 		</FB>
-		<FB Name="Pruef_Bruch" Type="adapter::events::unidirectional::AX_E_SWITCH" x="-2500" y="3000">
+		<FB Name="Grenze_Bruch" Type="adapter::types::unidirectional::AUDI::initval::initval_AUDI" x="-6200" y="3800">
+			<Parameter Name="INIT_VAL" Value="MV_DRAHTBRUCH"/>
 		</FB>
-		<FB Name="Pruef_OK" Type="adapter::events::unidirectional::AX_E_SWITCH" x="-1800" y="3900">
+		<FB Name="Ab_4mA" Type="adapter::iec61131::comparison::AUDI_GE" x="-4500" y="4600">
+		</FB>
+		<FB Name="Grenze_OK" Type="adapter::types::unidirectional::AUDI::initval::initval_AUDI" x="-6200" y="5100">
+			<Parameter Name="INIT_VAL" Value="MV_OK"/>
+		</FB>
+		<FB Name="Pruef_Bruch" Type="adapter::events::unidirectional::AX_PERMIT" x="-2500" y="3000">
+		</FB>
+		<FB Name="Pruef_OK" Type="adapter::events::unidirectional::AX_PERMIT" x="-2500" y="4600">
 		</FB>
 		<FB Name="Drahtbruch" Type="adapter::events::unidirectional::AX_SR" Comment="EO nur bei Zustandswechsel" x="-500" y="3100">
 		</FB>
@@ -66,12 +72,6 @@
 		<FB Name="SPLIT_Drahtbruch" Type="adapter::events::unidirectional::AX_SPLIT_2" x="-100" y="4000">
 		</FB>
 		<FB Name="Drahtbruch_X" Type="adapter::conversion::unidirectional::AX_X_TO_BOOL" x="500" y="3000">
-		</FB>
-		<FB Name="Unter_3_6mA_X" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-1500" y="2300">
-		</FB>
-		<FB Name="Ab_4mA_X" Type="adapter::conversion::unidirectional::AX_BOOL_TO_X" x="-1000" y="5000">
-		</FB>
-		<FB Name="AI6_X" Type="adapter::conversion::unidirectional::AD_D_TO_DWORD" x="-7500" y="3000">
 		</FB>
 		<SubApp Name="NetEv_Install" Type="MyLib::sys::NetEv_Install_Filter" x="-3500" y="0">
 		</SubApp>
@@ -90,17 +90,10 @@
 			</Connection>
 			<Connection Source="Handle_da_X.CNF" Destination="Nachholen.EI"/>
 			<Connection Source="Nachholen.EO1" Destination="DTC.REQ" dx1="70.59" dx2="70.59" dy="1500"/>
-			<Connection Source="AI6_X.CNF" Destination="mV.REQ"/>
-			<Connection Source="mV.CNF" Destination="Unter_3_6mA.REQ"/>
-			<Connection Source="Unter_3_6mA.CNF" Destination="Ab_4mA.REQ" dx1="70.59" dx2="70.59" dy="600"/>
-			<Connection Source="Unter_3_6mA.CNF" Destination="Unter_3_6mA_X.REQ" dx1="1111.76"/>
-			<Connection Source="Ab_4mA.CNF" Destination="Ab_4mA_X.REQ" dx1="1529.41"/>
-			<Connection Source="Ab_4mA.CNF" Destination="Pruef_Bruch.EI" dx1="1364.71"/>
-			<Connection Source="Pruef_Bruch.EO1" Destination="Drahtbruch.S"/>
-			<Connection Source="Pruef_Bruch.EO0" Destination="Pruef_OK.EI" dx1="70.59" dx2="70.59" dy="600"/>
-			<Connection Source="Pruef_OK.EO1" Destination="Drahtbruch.R" dx1="464.71"/>
 			<Connection Source="Drahtbruch_X.CNF" Destination="Nur_mit_Handle.EI" dx1="594.12"/>
 			<Connection Source="Nur_mit_Handle.EO" Destination="DTC.REQ" dx1="664.71"/>
+			<Connection Source="Pruef_Bruch.EO" Destination="Drahtbruch.S"/>
+			<Connection Source="Pruef_OK.EO" Destination="Drahtbruch.R"/>
 		</EventConnections>
 		<DataConnections>
 			<Connection Source="NmGetCfInfo.sNetEv" Destination="NetEv_DEMUX.IN" dx1="923.53"/>
@@ -108,11 +101,6 @@
 			<Connection Source="NetEv_DEMUX.s16Handle" Destination="Handle_merken.IN" dx1="2335.29"/>
 			<Connection Source="Handle_merken.OUT" Destination="DTC.s16CfHandle" dx1="1964.71"/>
 			<Connection Source="Drahtbruch_X.IN" Destination="DTC.bActive" dx1="1341.18"/>
-			<Connection Source="AI6_X.IN" Destination="mV.IN"/>
-			<Connection Source="mV.OUT" Destination="Unter_3_6mA.IN1"/>
-			<Connection Source="mV.OUT" Destination="Ab_4mA.IN1" dx1="335.29"/>
-			<Connection Source="Unter_3_6mA.OUT" Destination="Unter_3_6mA_X.OUT" dx1="1258.82"/>
-			<Connection Source="Ab_4mA.OUT" Destination="Ab_4mA_X.OUT" dx1="1211.76"/>
 		</DataConnections>
 		<AdapterConnections>
 			<Connection Source="Handle_da.Q" Destination="SPLIT_Handle.IN" dx1="147.06"/>
@@ -121,9 +109,14 @@
 			<Connection Source="Drahtbruch.Q" Destination="SPLIT_Drahtbruch.IN" dx1="70.59" dx2="70.59" dy="300"/>
 			<Connection Source="SPLIT_Drahtbruch.OUT1" Destination="Nachholen.G" dx1="1629.41"/>
 			<Connection Source="SPLIT_Drahtbruch.OUT2" Destination="Drahtbruch_X.AX_IN" dx1="70.59" dx2="70.59" dy="-347.06"/>
-			<Connection Source="Unter_3_6mA_X.AX_OUT" Destination="Pruef_Bruch.G" dx1="70.59" dx2="70.59" dy="141.18"/>
-			<Connection Source="Ab_4mA_X.AX_OUT" Destination="Pruef_OK.G" dx1="70.59" dx2="70.59" dy="158.82"/>
-			<Connection Source="AI6.IN" Destination="AI6_X.AD_IN" dx1="235.29"/>
+			<Connection Source="AI6.IN" Destination="mV.AD_IN"/>
+			<Connection Source="mV.AUDI_OUT" Destination="SPLIT_mV.IN"/>
+			<Connection Source="SPLIT_mV.OUT1" Destination="Unter_3_6mA.IN1"/>
+			<Connection Source="SPLIT_mV.OUT2" Destination="Ab_4mA.IN1"/>
+			<Connection Source="Grenze_Bruch.OUT" Destination="Unter_3_6mA.IN2"/>
+			<Connection Source="Grenze_OK.OUT" Destination="Ab_4mA.IN2"/>
+			<Connection Source="Unter_3_6mA.OUT" Destination="Pruef_Bruch.PERMIT"/>
+			<Connection Source="Ab_4mA.OUT" Destination="Pruef_OK.PERMIT"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
