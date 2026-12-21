@@ -163,6 +163,19 @@ Das muss am Gerät geprüft werden.
   die das neue `Aux_IEA` aus `isobus_UT_io_adapter` braucht. Folge: Laden der ELFs
   scheiterte, FORTE startete nicht. Behoben durch neu gebaute ELFs `isobus_UT_io` 3.0.1.
 
+## Servo anschließen und parametrieren
+
+- `logiBUS_QW(A)_SERVO` rechnet linear: Puls = PULSE_MIN + (PULSE_MAX − PULSE_MIN) · OUT / 0xFAFF,
+  bei 50 Hz mit 1 µs Auflösung. Es gibt keine Begrenzung auf 1000..2000 µs (Auskunft ELFMASTER, Firmware-Code).
+- Die Übung ist auf einen **270°-Servo** eingestellt: `PULSE_MIN = T#500us`, `PULSE_MAX = T#2500us`.
+  Mit den Standardwerten 1000..2000 µs fährt ein solcher Servo nur etwa die Hälfte. Andere Servos:
+  Pulsbereich laut Datenblatt eintragen (oft 1000..2000 µs oder 600..2400 µs).
+- **Der Servo braucht ein 3,3-V-Logiksignal.** Auf Boards mit Endstufe muss das Signal *vor* der
+  Endstufe abgegriffen werden. Hinter einem High-Side-Treiber (Klemme Qn) liegen Bordnetzpegel und
+  langsame Flanken an. Das verfälscht die Pulsbreite und verkleinert den Weg. Servo getrennt mit
+  5–6 V versorgen, Masse gemeinsam.
+- Prüfen mit dem Oszi: Periode 20 ms, Puls 0,5 ms (Joystick an einem Anschlag), 1,5 ms (Mitte), 2,5 ms (anderer Anschlag).
+
 ## Offene Punkte
 
 - [x] Bedeutung der Funktionstypen 0–14 (CCI-Schulung Folien 68–71, Table J.5)
