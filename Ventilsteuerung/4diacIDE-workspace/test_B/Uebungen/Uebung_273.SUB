@@ -5,8 +5,8 @@
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-21" Remarks="initial API and implementation and/or initial documentation">
 	</VersionInfo>
 	<CompilerInfo packageName="Uebungen">
-		<Import declaration="Uebungen::const::UT::Servo::AuxFunction2_Servo"/>
-		<Import declaration="Uebungen::const::UT::Servo::NumberVariable_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo"/>
 		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
 	</CompilerInfo>
 	<SubAppInterfaceList>
@@ -40,19 +40,19 @@
 		</FB>
 		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF).&#10;Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..):&#10;dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-4600" y="1400" width="3600" height="600"/>
 		<EventConnections>
-			<Connection Source="Joystick.IND" Destination="Gueltig.REQ"/>
+			<Connection Source="Joystick.IND" Destination="Gueltig.REQ" dx1="600"/>
 			<Connection Source="Gueltig.CNF" Destination="MitteBeiFehler.REQ"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ"/>
-			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="706.67"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ" dx1="706.67"/>
+			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ" dx1="306.67"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Joystick.IN" Destination="Gueltig.IN1"/>
-			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN1"/>
+			<Connection Source="Joystick.IN" Destination="Gueltig.IN1" dx1="600"/>
+			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN1" dx1="1433.33"/>
 			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN"/>
-			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="706.67"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN" dx1="706.67"/>
+			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue" dx1="306.67"/>
 		</DataConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Servo per Joystick (AUX-N, analog)</h1>
