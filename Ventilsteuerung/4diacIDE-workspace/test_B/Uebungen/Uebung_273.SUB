@@ -40,19 +40,19 @@
 		</FB>
 		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF).&#10;Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..):&#10;dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-4600" y="1400" width="3600" height="600"/>
 		<EventConnections>
-			<Connection Source="Joystick.IND" Destination="Gueltig.REQ" dx1="600"/>
+			<Connection Source="Joystick.IND" Destination="Gueltig.REQ" dx1="586.67"/>
 			<Connection Source="Gueltig.CNF" Destination="MitteBeiFehler.REQ"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="706.67"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ" dx1="706.67"/>
-			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ" dx1="306.67"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="653.33"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ" dx1="673.33"/>
+			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ" dx1="286.67"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Joystick.IN" Destination="Gueltig.IN1" dx1="600"/>
-			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN1" dx1="1433.33"/>
-			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="706.67"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN" dx1="706.67"/>
-			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue" dx1="306.67"/>
+			<Connection Source="Joystick.IN" Destination="Gueltig.IN1" dx1="586.67"/>
+			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN1" dx1="2220"/>
+			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G" dx1="546.67"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="640"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN" dx1="640"/>
+			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue" dx1="286.67"/>
 		</DataConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Servo per Joystick (AUX-N, analog)</h1>

@@ -39,15 +39,22 @@ Lerninhalte:
 Zahl und Balken binden dieselbe `NumberVariable_Servo`. Das Steuergerät schreibt den Wert
 deshalb nur einmal.
 
-## Netzwerk `Uebung_273_AX`
+## Netzwerk `Uebung_273_AX` (AX-Stil, nur Adapter)
 
 ```
-Aux_Val1_IW ──IND/IN──► F_LE(IN ≤ 0xFAFF) ──► F_SEL(G ? IN : 0x7D80) ──► AW_WORD_TO_W
-   (AuxFunction2_Servo)                                                      │
-                                                                       AW_SPLIT_2
-                                                         OUT1 ──► logiBUS_QWA_SERVO (Output_Q1, 50 Hz, 1..2 ms)
-                                                         OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
+Aux_Val1_IWA ─AW─► AW_SPLIT_2b ─OUT1─► AW_LE.IN1 ◄─IN2─ initval_AW (0xFAFF)
+(AuxFunction2_Servo)          │              │ AX (gültig)
+                              └─OUT2─► AW_AX_SEL_AW.IN1   (G ? IN1 : IN0) ◄─IN0─ initval_AW (0x7D80)
+                                               │ AW
+                                         AW_SPLIT_2a
+                         OUT1 ──► logiBUS_QWA_SERVO (Output_Q1, 50 Hz, 1..2 ms)
+                         OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
 ```
+
+## Netzwerk `Uebung_273` (test_B, einfache FBs)
+
+`Aux_Val1_IW` → `F_LE` (≤ 0xFAFF) → `F_SEL` (sonst 0x7D80) → `logiBUS_QW_SERVO` und
+`F_WORD_TO_UDINT` → `Q_NumericValue`.
 
 Der Joystick liefert 0..0xFAFF (0..100 %). `logiBUS_QWA_SERVO` erwartet genau diesen
 Bereich. Es braucht also keine Umrechnung: Joystick in Mitte = Servo in Mitte.
@@ -143,7 +150,8 @@ Das muss am Gerät geprüft werden.
 - [ ] Am Gerät prüfen, als welchen Typ der eingesetzte Joystick seine Achse anbietet
       (3, 9 oder 13?). Das zeigt der Zuweisungsdialog am VT.
 - [ ] Eigenes Symbol für `AuxFunction2_Servo` statt `Logos_icon` (siehe Skill `vt-icon-pipeline`)
-- [ ] `Aux_Val1_IW` wird zum ersten Mal in einer Übung eingesetzt. Auf Hardware testen,
+- [ ] ELF für `isobus_UT_io_adapter` neu bauen (ELFMASTER), da `Aux_Val1_IWA` neu ist
+- [ ] `Aux_Val1_IW`/`Aux_Val1_IWA` werden zum ersten Mal in einer Übung eingesetzt. Auf Hardware testen,
       ob `IND` bei jeder Änderung kommt.
 - [ ] Pool im ISO-Designer-GUI öffnen und kontrollieren (wurde von Hand/Skript erzeugt,
       Build: 0 Warnings, 0 Errors)

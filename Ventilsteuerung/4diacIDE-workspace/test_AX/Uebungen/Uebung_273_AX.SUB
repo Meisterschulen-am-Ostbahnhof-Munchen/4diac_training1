@@ -12,22 +12,24 @@
 	<SubAppInterfaceList>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="-4800" y="-100">
+		<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="-6300" y="-100">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="PARAMS" Value="">
 				<Attribute Name="Visible" Value="false"/>
 			</Parameter>
 			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
 		</FB>
-		<FB Name="Gueltig" Type="iec61131::comparison::F_LE" x="-2600" y="0">
-			<Parameter Name="IN2" Value="WORD#16#FAFF"/>
+		<FB Name="Grenze" Type="adapter::types::unidirectional::AW::initval::initval_AW" x="-4700" y="800">
+			<Parameter Name="INIT_VAL" Value="WORD#16#FAFF"/>
 		</FB>
-		<FB Name="MitteBeiFehler" Type="iec61131::selection::F_SEL" x="-1000" y="0">
-			<Parameter Name="IN0" Value="WORD#16#7D80"/>
+		<FB Name="Gueltig" Type="adapter::iec61131::comparison::AW_LE" x="-3000" y="800">
 		</FB>
-		<FB Name="ToAW" Type="adapter::conversion::unidirectional::AW_WORD_TO_W" x="600" y="0">
+		<FB Name="Mitte" Type="adapter::types::unidirectional::AW::initval::initval_AW" x="-4600" y="-300">
+			<Parameter Name="INIT_VAL" Value="WORD#16#7D80"/>
 		</FB>
-		<FB Name="AW_SPLIT_2" Type="adapter::events::unidirectional::AW_SPLIT_2" x="2000" y="0">
+		<FB Name="MitteBeiFehler" Type="adapter::iec61131::selection::AW_AX_SEL_AW" x="-300" y="-100">
+		</FB>
+		<FB Name="AW_SPLIT_2a" Type="adapter::events::unidirectional::AW_SPLIT_2" x="2000" y="0">
 		</FB>
 		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="4700" y="-1000">
 			<Parameter Name="QI" Value="TRUE"/>
@@ -43,39 +45,35 @@
 			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
 		</FB>
 		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF).&#10;Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..):&#10;dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-4600" y="1400" width="3600" height="600"/>
-		<EventConnections>
-			<Connection Source="Joystick.IND" Destination="Gueltig.REQ" dx1="600"/>
-			<Connection Source="Gueltig.CNF" Destination="MitteBeiFehler.REQ"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ToAW.REQ"/>
-		</EventConnections>
-		<DataConnections>
-			<Connection Source="Joystick.IN" Destination="Gueltig.IN1" dx1="600"/>
-			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN1" dx1="1433.33"/>
-			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ToAW.OUT"/>
-		</DataConnections>
+		<FB Name="AW_SPLIT_2b" Type="adapter::events::unidirectional::AW_SPLIT_2" x="-4700" y="300">
+		</FB>
 		<AdapterConnections>
-			<Connection Source="ToAW.AW_OUT" Destination="AW_SPLIT_2.IN" dx1="273.33"/>
-			<Connection Source="AW_SPLIT_2.OUT1" Destination="ServoQ1.OUT" dx1="420"/>
-			<Connection Source="AW_SPLIT_2.OUT2" Destination="ToAUDI.AW_IN" dx1="420"/>
+			<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoQ1.OUT" dx1="420"/>
+			<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN" dx1="420"/>
 			<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue" dx1="206.67"/>
+			<Connection Source="Joystick.IN" Destination="AW_SPLIT_2b.IN" dx1="226.67"/>
+			<Connection Source="AW_SPLIT_2b.OUT1" Destination="Gueltig.IN1" dx1="520"/>
+			<Connection Source="Grenze.OUT" Destination="Gueltig.IN2" dx1="620"/>
+			<Connection Source="AW_SPLIT_2b.OUT2" Destination="MitteBeiFehler.IN1" dx1="1820"/>
+			<Connection Source="Mitte.OUT" Destination="MitteBeiFehler.IN0" dx1="920"/>
+			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G" dx1="1040"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN" dx1="726.67"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Servo per Joystick (AUX-N, analog)</h1>
 
-<p>Ein AUX-N-Joystick (Auxiliary Input Type 2) wird am VT der Funktion <code>AuxFunction2_Servo</code>
-(Typ 3, „Analog, Rückkehr auf 50 %“) zugewiesen. Die Achse steuert den Servo an <code>Output_Q1</code>.
-Pool: <code>Workspace_Servo</code>. Konzept: <code>ISO-DesignerProjects/Workspace_Servo/SERVO_JOYSTICK_KONZEPT.md</code>.</p>
+<p>Ein AUX-N-Joystick (Auxiliary Input Type 2) wird am VT der Funktion AuxFunction2_Servo (Typ 3, &bdquo;Analog, R&uuml;ckkehr auf 50 %&ldquo;) zugewiesen. Die Achse steuert den Servo an Output_Q1. Pool: Workspace_Servo. Konzept: ISO-DesignerProjects/Workspace_Servo/SERVO_JOYSTICK_KONZEPT.md.</p>
 
 <h2>Funktionsbeschreibung</h2>
+
 <ul>
-	<li><code>Joystick</code> (<code>Aux_Val1_IW</code>) liefert Value1 der AUX-Statusmeldung: 0..0xFAFF = 0..100 %.</li>
-	<li><code>Gueltig</code>/<code>MitteBeiFehler</code>: Werte über 0xFAFF (Fehler/nicht verfügbar) werden durch Mitte 0x7D80 ersetzt.</li>
-	<li><code>AW_SPLIT_2</code> verteilt den Wert auf den Servo und auf die Anzeige (<code>NumberVariable_Servo</code>: Prozentzahl und Balken).</li>
+	<li>Joystick (Aux_Val1_IWA) liefert Value1 der AUX-Statusmeldung: 0..0xFAFF = 0..100 %.</li>
+	<li>Gueltig (AW_LE, Grenze 0xFAFF) und MitteBeiFehler (AW_AX_SEL_AW): Werte &uuml;ber 0xFAFF (Fehler/nicht verf&uuml;gbar) werden durch die Mitte 0x7D80 ersetzt. Die Konstanten kommen aus initval_AW.</li>
+	<li>AW_SPLIT_2 verteilt den Wert auf den Servo und auf die Anzeige (NumberVariable_Servo: Prozentzahl und Balken).</li>
 </ul>
 
 <h2>Arbeitsauftrag</h2>
-<p>Joystick am VT zuweisen. Joystick in Mitte → Servo in Mitte, Anzeige 50 %. Voll ausschlagen → Servo am Anschlag, Anzeige 0 % bzw. 100 %.
-Joystick abstecken: Was passiert? (siehe Konzept, Erweiterungen)</p>
+
+<p>Joystick am VT zuweisen. Joystick in Mitte &rarr; Servo in Mitte, Anzeige 50 %. Voll ausschlagen &rarr; Servo am Anschlag, Anzeige 0 % bzw. 100 %. Joystick abstecken: Was passiert? (siehe Konzept, Erweiterungen)</p>
 ]]></Attribute>
 </SubAppType>
