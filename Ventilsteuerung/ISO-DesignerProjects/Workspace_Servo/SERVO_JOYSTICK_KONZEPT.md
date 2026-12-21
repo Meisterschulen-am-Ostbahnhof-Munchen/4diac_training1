@@ -144,15 +144,25 @@ Das muss am Gerät geprüft werden.
   (Value1/Value2, `Aux_Val2_IW`), je nachdem, was der Joystick anbietet
 - Stellungsrückmeldung am Joystick-Display mit `Q_NumericValueAux`
 
+## Test am Gerät (2026-12-21)
+
+- Die Übung läuft auf zwei Terminals: **CCI 1200** und **Fendt One**.
+- Der eingesetzte Joystick (Hersteller-Code 496, Model-ID 1588) bietet seine Achse als
+  AuxInput2 32012 vom **Typ 3 „Analog, Rückkehr auf 50 %“** an. Die bevorzugte Zuweisung
+  auf `AuxFunction2_Servo` (31000) klappt.
+- In Mittelstellung meldet der Joystick Value1 = 32127 (0x7D7F), Value2 = 65535 (0xFFFF).
+  `Aux_Val1_IWA` liefert den Wert laufend (in der IDE beobachtet).
+- Beim ersten Test fehlte im ELF `isobus_UT_io` die vtable von `CIEC_AuxiliaryState_S`,
+  die das neue `Aux_IEA` aus `isobus_UT_io_adapter` braucht. Folge: Laden der ELFs
+  scheiterte, FORTE startete nicht. Behoben durch neu gebaute ELFs `isobus_UT_io` 3.0.1.
+
 ## Offene Punkte
 
 - [x] Bedeutung der Funktionstypen 0–14 (CCI-Schulung Folien 68–71, Table J.5)
-- [ ] Am Gerät prüfen, als welchen Typ der eingesetzte Joystick seine Achse anbietet
-      (3, 9 oder 13?). Das zeigt der Zuweisungsdialog am VT.
+- [x] Typ des Joysticks am Gerät geprüft: Typ 3 (siehe Test am Gerät)
 - [ ] Eigenes Symbol für `AuxFunction2_Servo` statt `Logos_icon` (siehe Skill `vt-icon-pipeline`)
-- [ ] ELF für `isobus_UT_io_adapter` neu bauen (ELFMASTER), da `Aux_Val1_IWA` neu ist
-- [ ] `Aux_Val1_IW`/`Aux_Val1_IWA` werden zum ersten Mal in einer Übung eingesetzt. Auf Hardware testen,
-      ob `IND` bei jeder Änderung kommt.
+- [x] ELFs `isobus_UT_io_adapter` und `isobus_UT_io` neu gebaut
+- [x] Auf Hardware getestet (CCI 1200, Fendt One)
 - [ ] Pool im ISO-Designer-GUI öffnen und kontrollieren (wurde von Hand/Skript erzeugt,
       Build: 0 Warnings, 0 Errors)
 - [ ] Wiki 4.2 (`4diac-exercises-docs`): Seite für Übung 273
