@@ -30,16 +30,16 @@
 		<FB Name="MitteBeiFehler" Type="adapter::iec61131::selection::AW_AX_SEL_AW" x="4000" y="200">
 		</FB>
 		<DataConnections>
-			<Connection Source="MITTE" Destination="Ersatzwert.INIT_VAL"/>
+			<Connection Source="MITTE" Destination="Ersatzwert.INIT_VAL" dx1="846.67"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="IN" Destination="AW_SPLIT_2.IN"/>
-			<Connection Source="AW_SPLIT_2.OUT1" Destination="Gueltig.IN1"/>
-			<Connection Source="Grenze.OUT" Destination="Gueltig.IN2"/>
-			<Connection Source="AW_SPLIT_2.OUT2" Destination="MitteBeiFehler.IN1"/>
-			<Connection Source="Ersatzwert.OUT" Destination="MitteBeiFehler.IN0"/>
-			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="OUT"/>
+			<Connection Source="IN" Destination="AW_SPLIT_2.IN" dx1="80" dx2="80" dy="80"/>
+			<Connection Source="AW_SPLIT_2.OUT2" Destination="Gueltig.IN1" dx1="420"/>
+			<Connection Source="Grenze.OUT" Destination="Gueltig.IN2" dx1="420"/>
+			<Connection Source="Ersatzwert.OUT" Destination="MitteBeiFehler.IN0" dx1="620"/>
+			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G" dx1="740"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="OUT" dx1="2773.33"/>
+			<Connection Source="AW_SPLIT_2.OUT1" Destination="MitteBeiFehler.IN1" dx1="1420"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>AuxAnalog_MitteBeiFehler_AX</h1>

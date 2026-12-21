@@ -21,9 +21,9 @@
 			</Parameter>
 			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
 		</FB>
-		<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="-2000" y="0">
+		<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="-4300" y="1500">
 		</SubApp>
-		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="1000" y="-200">
+		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="-2000" y="1200">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="PARAMS" Value="">
 				<Attribute Name="Visible" Value="false"/>
@@ -32,24 +32,24 @@
 			<Parameter Name="PULSE_MIN" Value="T#500us"/>
 			<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 		</FB>
-		<FB Name="ToUDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="1000" y="1200">
+		<FB Name="ToUDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="-4100" y="3000">
 		</FB>
-		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue" x="2600" y="1200">
+		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue" x="-2000" y="2700">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
 		</FB>
-		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF).&#10;Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..):&#10;dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-4600" y="1400" width="3600" height="600"/>
+		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF). Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..): dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-3600" y="100" width="2700" height="1000"/>
 		<EventConnections>
-			<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="653.33"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ" dx1="673.33"/>
-			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ" dx1="286.67"/>
+			<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ" dx1="100" dx2="66.67" dy="886.67"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="100"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ" dx1="100" dx2="66.67" dy="886.67"/>
+			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ" dx1="540"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="640"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN" dx1="640"/>
-			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue" dx1="286.67"/>
+			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN" dx1="66.67" dx2="100" dy="426.67"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="66.67"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN" dx1="66.67" dx2="100" dy="640"/>
+			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue" dx1="540"/>
 		</DataConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Servo per Joystick (AUX-N, analog)</h1>

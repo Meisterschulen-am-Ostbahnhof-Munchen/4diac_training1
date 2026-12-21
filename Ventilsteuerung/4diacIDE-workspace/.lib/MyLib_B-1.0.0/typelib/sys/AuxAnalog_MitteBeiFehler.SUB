@@ -16,8 +16,8 @@
 			</SubAppEvent>
 		</SubAppEventOutputs>
 		<InputVars>
-			<VarDeclaration Name="IN" Type="WORD" Comment="AUX-N Value1 (z. B. von Aux_Val1_IW)"/>
 			<VarDeclaration Name="MITTE" Type="WORD" Comment="Ersatzwert bei ungueltigem Eingang (0x7D80 = 50 %)" InitialValue="WORD#16#7D80"/>
+			<VarDeclaration Name="IN" Type="WORD" Comment="AUX-N Value1 (z. B. von Aux_Val1_IW)"/>
 		</InputVars>
 		<OutputVars>
 			<VarDeclaration Name="OUT" Type="WORD" Comment="Gepruefter Wert 0..0xFAFF"/>
@@ -30,16 +30,16 @@
 		<FB Name="MitteBeiFehler" Type="iec61131::selection::F_SEL" x="2400" y="0">
 		</FB>
 		<EventConnections>
-			<Connection Source="REQ" Destination="Gueltig.REQ"/>
+			<Connection Source="REQ" Destination="Gueltig.REQ" dx1="2766.67"/>
 			<Connection Source="Gueltig.CNF" Destination="MitteBeiFehler.REQ"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="CNF"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="CNF" dx1="993.33"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="IN" Destination="Gueltig.IN1"/>
-			<Connection Source="IN" Destination="MitteBeiFehler.IN1"/>
-			<Connection Source="MITTE" Destination="MitteBeiFehler.IN0"/>
-			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="OUT"/>
+			<Connection Source="IN" Destination="Gueltig.IN1" dx1="2733.33"/>
+			<Connection Source="IN" Destination="MitteBeiFehler.IN1" dx1="4173.33"/>
+			<Connection Source="MITTE" Destination="MitteBeiFehler.IN0" dx1="4206.67"/>
+			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G" dx1="580"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="OUT" dx1="1026.67"/>
 		</DataConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>AuxAnalog_MitteBeiFehler</h1>
