@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_001c5" Comment="CAN-DI1 negiert auf DigitalOutput_Q1 --&gt; Eingang abfragen bei Boot (Hardwaretest Startwert CAN-DI).">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="logiBUS::io::DI_CAN::logiBUS_2_CAN_DI::Input_CI1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="DigitalOutput_Q1" Type="logiBUS::io::DQ::logiBUS_QX" x="500" y="-800">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Output" Value="Output_Q1"/>
+		</FB>
+		<FB Name="DigitalInput_CI1" Type="logiBUS::io::DI_CAN::logiBUS_2_CAN_IX" x="-4500" y="-900">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="Input" Value="Input_CI1"/>
+		</FB>
+		<FB Name="F_NOT_BOOL" Type="iec61131::booleanOperators::F_NOT_BOOL" x="-1600" y="-700">
+		</FB>
+		<Comment Comment="CAN-DI1 beim Einschalten bestromt: Q1 muss FALSE sein.&#10;CAN-DI1 nicht bestromt: Q1 muss TRUE sein.&#10;Braucht Firmware ab v0.27-alpha-b-339.&#10;" x="-4800" y="100" width="2200" height="500"/>
+		<EventConnections>
+			<Connection Source="DigitalInput_CI1.IND" Destination="F_NOT_BOOL.REQ" dx1="953.33"/>
+			<Connection Source="DigitalInput_CI1.INITO" Destination="DigitalInput_CI1.REQ" dx1="80" dx2="80" dy="46.67"/>
+			<Connection Source="DigitalInput_CI1.CNF" Destination="F_NOT_BOOL.REQ" dx1="1166.67"/>
+			<Connection Source="F_NOT_BOOL.CNF" Destination="DigitalOutput_Q1.REQ" dx1="673.33"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="DigitalInput_CI1.IN" Destination="F_NOT_BOOL.IN" dx1="953.33"/>
+			<Connection Source="F_NOT_BOOL.OUT" Destination="DigitalOutput_Q1.OUT" dx1="673.33"/>
+		</DataConnections>
+	</SubAppNetwork>
+</SubAppType>
