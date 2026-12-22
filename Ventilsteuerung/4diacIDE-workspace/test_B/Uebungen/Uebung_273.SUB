@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_273" Comment="Servo an Output_Q1 per Joystick (AUX-N, analog, Rueckkehr auf 50 %)">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-21" Remarks="Pruefung als AuxAnalog_MitteBeiFehler in MyLib_B ausgelagert; Servo 270 Grad: PULSE_MIN 500 us, PULSE_MAX 2500 us">
+	</VersionInfo>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-21" Remarks="initial API and implementation and/or initial documentation">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="-4600" y="0">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="PARAMS" Value="">
+				<Attribute Name="Visible" Value="false"/>
+			</Parameter>
+			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
+		</FB>
+		<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="-4300" y="1500">
+		</SubApp>
+		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="-2000" y="1200">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="PARAMS" Value="">
+				<Attribute Name="Visible" Value="false"/>
+			</Parameter>
+			<Parameter Name="Output" Value="Output_Q1"/>
+			<Parameter Name="PULSE_MIN" Value="T#500us"/>
+			<Parameter Name="PULSE_MAX" Value="T#2500us"/>
+		</FB>
+		<FB Name="ToUDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="-4100" y="3000">
+		</FB>
+		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue" x="-2000" y="2700">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
+		</FB>
+		<Comment Comment="Joystick-Wert 0..0xFAFF = 0..100 % passt direkt zum Servo (0..0xFAFF). Werte ueber 0xFAFF sind Fehler (0xFE..) oder nicht verfuegbar (0xFF..): dann faehrt der Servo auf Mitte (0x7D80), statt die letzte Stellung zu halten." x="-3600" y="100" width="2700" height="1000"/>
+		<EventConnections>
+			<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ" dx1="100" dx2="66.67" dy="886.67"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="100"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ" dx1="100" dx2="66.67" dy="886.67"/>
+			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ" dx1="540"/>
+		</EventConnections>
+		<DataConnections>
+			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN" dx1="66.67" dx2="100" dy="426.67"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="66.67"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN" dx1="66.67" dx2="100" dy="640"/>
+			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue" dx1="540"/>
+		</DataConnections>
+	</SubAppNetwork>
+	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Servo per Joystick (AUX-N, analog)</h1>
+
+<p>Ein AUX-N-Joystick (Auxiliary Input Type 2) wird am VT der Funktion <code>AuxFunction2_Servo</code>
+(Typ 3, „Analog, Rückkehr auf 50 %“) zugewiesen. Die Achse steuert den Servo an <code>Output_Q1</code>.
+Pool: <code>Workspace_Servo</code>. Konzept: <code>ISO-DesignerProjects/Workspace_Servo/SERVO_JOYSTICK_KONZEPT.md</code>.
+AX-Variante: <code>test_AX/Uebungen/Uebung_273_AX</code>.</p>
+
+<h2>Funktionsbeschreibung</h2>
+<ul>
+	<li><code>Joystick</code> (<code>Aux_Val1_IW</code>) liefert Value1 der AUX-Statusmeldung: 0..0xFAFF = 0..100 %.</li>
+	<li><code>MitteBeiFehler</code> (MyLib <code>AuxAnalog_MitteBeiFehler</code>): Werte über 0xFAFF (Fehler/nicht verfügbar) werden durch Mitte 0x7D80 ersetzt.</li>
+	<li>Der Wert geht an den Servo (<code>logiBUS_QW_SERVO</code>) und über <code>F_WORD_TO_UDINT</code> an die Anzeige
+	(<code>NumberVariable_Servo</code>: Prozentzahl und Balken).</li>
+</ul>
+
+<h2>Arbeitsauftrag</h2>
+<p>Joystick am VT zuweisen. Joystick in Mitte → Servo in Mitte, Anzeige 50 %. Voll ausschlagen → Servo am Anschlag, Anzeige 0 % bzw. 100 %.
+Joystick abstecken: Was passiert? (siehe Konzept, Erweiterungen)</p>
+]]></Attribute>
+</SubAppType>
