@@ -2,7 +2,7 @@
 <GlobalConstants Name="myOpcUaAddresses" Comment="Global constants">
 	<Identification Standard="61499-1" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
-	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="T19: Servo per Joystick (AUX-N) ueber OPC UA">
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="T19/T20: Servo per Joystick (AUX-N) ueber OPC UA, eine und zwei Achsen">
 	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-09-02">
 	</VersionInfo>
@@ -146,6 +146,14 @@
 		<VarDeclaration Name="T19_SERVO_ID" Type="WSTRING" InitialValue="&quot;1:s=T19_Servo&quot;"/>
 		<VarDeclaration Name="T19_SERVO_WRITE" Type="WSTRING" Comment="T19: PC_A legt Servo lokal an (PUBLISH)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T19_SERVO_BROWSE, T19_SERVO_ID)"/>
 		<VarDeclaration Name="T19_SERVO_REMOTE_SUBSCRIBE" Type="WSTRING" Comment="T19: PC_B abonniert Servo auf PC_A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T19_SERVO_BROWSE, T19_SERVO_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T20_SERVO1_BROWSE" Type="WSTRING" Comment="T20: Knoten Servo 1" InitialValue="&quot;/Objects/T20/Servo1&quot;"/>
+		<VarDeclaration Name="T20_SERVO1_ID" Type="WSTRING" InitialValue="&quot;1:s=T20_Servo1&quot;"/>
+		<VarDeclaration Name="T20_SERVO1_WRITE" Type="WSTRING" Comment="T20: PC_A legt Servo 1 lokal an (PUBLISH)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T20_SERVO1_BROWSE, T20_SERVO1_ID)"/>
+		<VarDeclaration Name="T20_SERVO1_REMOTE_SUBSCRIBE" Type="WSTRING" Comment="T20: PC_B abonniert Servo 1 auf PC_A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T20_SERVO1_BROWSE, T20_SERVO1_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T20_SERVO2_BROWSE" Type="WSTRING" Comment="T20: Knoten Servo 2" InitialValue="&quot;/Objects/T20/Servo2&quot;"/>
+		<VarDeclaration Name="T20_SERVO2_ID" Type="WSTRING" InitialValue="&quot;1:s=T20_Servo2&quot;"/>
+		<VarDeclaration Name="T20_SERVO2_WRITE" Type="WSTRING" Comment="T20: PC_A legt Servo 2 lokal an (PUBLISH)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T20_SERVO2_BROWSE, T20_SERVO2_ID)"/>
+		<VarDeclaration Name="T20_SERVO2_REMOTE_SUBSCRIBE" Type="WSTRING" Comment="T20: PC_B abonniert Servo 2 auf PC_A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T20_SERVO2_BROWSE, T20_SERVO2_ID, PC_A_HOST, OPC_PORT)"/>
 	</GlobalConstants>
 	<OriginalSource><![CDATA[PACKAGE VV::const::OPC_UA;
 
@@ -316,6 +324,18 @@ GLOBALCONSTANTS myOpcUaAddresses
 		T19_SERVO_ID : WSTRING := "1:s=T19_Servo";
 		T19_SERVO_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T19_SERVO_BROWSE, T19_SERVO_ID); // T19: PC_A legt Servo lokal an (PUBLISH)
 		T19_SERVO_REMOTE_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T19_SERVO_BROWSE, T19_SERVO_ID, PC_A_HOST, OPC_PORT); // T19: PC_B abonniert Servo auf PC_A
+
+		(*
+		 * T20 - Training_20/20b/20c - zwei Achsen: wie T19, je Servo ein Knoten (Servo1 an Q1, Servo2 an Q2).
+		 *)
+		T20_SERVO1_BROWSE : WSTRING := "/Objects/T20/Servo1"; // T20: Knoten Servo 1
+		T20_SERVO1_ID : WSTRING := "1:s=T20_Servo1";
+		T20_SERVO1_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T20_SERVO1_BROWSE, T20_SERVO1_ID); // T20: PC_A legt Servo 1 lokal an (PUBLISH)
+		T20_SERVO1_REMOTE_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T20_SERVO1_BROWSE, T20_SERVO1_ID, PC_A_HOST, OPC_PORT); // T20: PC_B abonniert Servo 1 auf PC_A
+		T20_SERVO2_BROWSE : WSTRING := "/Objects/T20/Servo2"; // T20: Knoten Servo 2
+		T20_SERVO2_ID : WSTRING := "1:s=T20_Servo2";
+		T20_SERVO2_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T20_SERVO2_BROWSE, T20_SERVO2_ID); // T20: PC_A legt Servo 2 lokal an (PUBLISH)
+		T20_SERVO2_REMOTE_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T20_SERVO2_BROWSE, T20_SERVO2_ID, PC_A_HOST, OPC_PORT); // T20: PC_B abonniert Servo 2 auf PC_A
 	END_VAR
 END_GLOBALCONSTANTS
 ]]></OriginalSource>

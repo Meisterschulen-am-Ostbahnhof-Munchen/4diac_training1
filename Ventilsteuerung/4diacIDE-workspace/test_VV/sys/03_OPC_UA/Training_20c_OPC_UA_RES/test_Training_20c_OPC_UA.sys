@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<System Name="test_Training_20c_OPC_UA">
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Zwei Joystick-Achsen, zwei Servos verteilt, Stil Training_02, diskrete Daten und Events">
+	</VersionInfo>
+	<CompilerInfo packageName="Training_OPC_UA_RES20c">
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::PC_A"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::PC_B"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T20_SERVO1_WRITE"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T20_SERVO2_WRITE"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T20_SERVO1_REMOTE_SUBSCRIBE"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T20_SERVO2_REMOTE_SUBSCRIBE"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo2"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo2"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+	</CompilerInfo>
+	<Application Name="App_OPC_UA_RES20c">
+		<SubAppNetwork>
+			<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="1000" y="1200">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
+			</FB>
+			<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="3000" y="1200">
+			</SubApp>
+			<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="7000" y="1200">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="Output" Value="Output_Q1"/>
+				<Parameter Name="PULSE_MIN" Value="T#500us"/>
+				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
+			</FB>
+			<FB Name="ToUDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="5000" y="2600">
+			</FB>
+			<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue" x="7000" y="2600">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
+			</FB>
+			<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="1000" y="5700">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo2"/>
+			</FB>
+			<SubApp Name="MitteBeiFehler_2" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="3000" y="5700">
+			</SubApp>
+			<FB Name="ServoQ2" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="7000" y="5700">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="Output" Value="Output_Q2"/>
+				<Parameter Name="PULSE_MIN" Value="T#500us"/>
+				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
+			</FB>
+			<FB Name="ToUDINT_2" Type="iec61131::conversion::F_WORD_TO_UDINT" x="5000" y="7100">
+			</FB>
+			<FB Name="AnzeigeServo_2" Type="isobus::UT::Q::Q_NumericValue" x="7000" y="7100">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="u16ObjId" Value="NumberVariable_Servo2"/>
+			</FB>
+			<Comment Comment="Zwei Achsen: AuxFunction2_Servo -&gt; ServoQ1, AuxFunction2_Servo2 -&gt; ServoQ2 (beide auf PC_B gemappt).&#10;In den Ressourcen ersetzen je Achse ein PUBLISH (PC_A) und ein SUBSCRIBE (PC_B) die Verbindung ueber die Geraetegrenze." x="1000" y="-200" width="4000" height="900"/>
+			<EventConnections>
+				<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ"/>
+				<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ"/>
+				<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ"/>
+				<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ"/>
+				<Connection Source="Joystick_2.IND" Destination="MitteBeiFehler_2.REQ"/>
+				<Connection Source="MitteBeiFehler_2.CNF" Destination="ServoQ2.REQ"/>
+				<Connection Source="MitteBeiFehler_2.CNF" Destination="ToUDINT_2.REQ"/>
+				<Connection Source="ToUDINT_2.CNF" Destination="AnzeigeServo_2.REQ"/>
+			</EventConnections>
+			<DataConnections>
+				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
+				<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT"/>
+				<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN"/>
+				<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue"/>
+				<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN"/>
+				<Connection Source="MitteBeiFehler_2.OUT" Destination="ServoQ2.OUT"/>
+				<Connection Source="MitteBeiFehler_2.OUT" Destination="ToUDINT_2.IN"/>
+				<Connection Source="ToUDINT_2.OUT" Destination="AnzeigeServo_2.u32NewValue"/>
+			</DataConnections>
+		</SubAppNetwork>
+	</Application>
+	<Device Name="FORTE_PC_A" Type="iec61499::system::FORTE_PC" x="1760" y="1840">
+		<Parameter Name="MGR_ID" Value="PC_A" Comment="Device manager socket ID"/>
+		<Attribute Name="Profile" Type="STRING" Value="HOLOBLOC"/>
+		<Attribute Name="Color" Type="STRING" Value="255,190,111"/>
+		<Resource Name="EMB_RES_A" Type="iec61499::system::EMB_RES" x="0" y="0">
+			<FBNetwork>
+				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="1900" y="100">
+					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
+				</FB>
+				<FB Name="PUBLISH_SERVO" Type="iec61499::net::PUBLISH_1" x="5200" y="1500">
+					<Parameter Name="QI" Value="TRUE"/>
+					<Parameter Name="ID" Value="T20_SERVO1_WRITE"/>
+				</FB>
+				<FB Name="PUBLISH_SERVO_2" Type="iec61499::net::PUBLISH_1" x="5200" y="6000">
+					<Parameter Name="QI" Value="TRUE"/>
+					<Parameter Name="ID" Value="T20_SERVO2_WRITE"/>
+				</FB>
+				<EventConnections>
+					<Connection Source="START.COLD" Destination="E_TRIG.REQ"/>
+					<Connection Source="App_OPC_UA_RES20c.MitteBeiFehler.CNF" Destination="PUBLISH_SERVO.REQ"/>
+					<Connection Source="App_OPC_UA_RES20c.MitteBeiFehler_2.CNF" Destination="PUBLISH_SERVO_2.REQ"/>
+				</EventConnections>
+				<DataConnections>
+					<Connection Source="App_OPC_UA_RES20c.MitteBeiFehler.OUT" Destination="PUBLISH_SERVO.SD_1"/>
+					<Connection Source="App_OPC_UA_RES20c.MitteBeiFehler_2.OUT" Destination="PUBLISH_SERVO_2.SD_1"/>
+				</DataConnections>
+			</FBNetwork>
+		</Resource>
+	</Device>
+	<Device Name="FORTE_PC_B" Type="iec61499::system::FORTE_PC" x="2400" y="2560">
+		<Parameter Name="MGR_ID" Value="PC_B" Comment="Device manager socket ID"/>
+		<Attribute Name="Profile" Type="STRING" Value="HOLOBLOC"/>
+		<Attribute Name="Color" Type="STRING" Value="59,215,47"/>
+		<Resource Name="EMB_RES_B" Type="iec61499::system::EMB_RES" x="0" y="0">
+			<FBNetwork>
+				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="2300" y="200">
+					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
+				</FB>
+				<FB Name="SUBSCRIBE_SERVO" Type="iec61499::net::SUBSCRIBE_1" x="2800" y="700">
+					<Parameter Name="QI" Value="TRUE"/>
+					<Parameter Name="ID" Value="T20_SERVO1_REMOTE_SUBSCRIBE"/>
+				</FB>
+				<FB Name="SUBSCRIBE_SERVO_2" Type="iec61499::net::SUBSCRIBE_1" x="2800" y="5200">
+					<Parameter Name="QI" Value="TRUE"/>
+					<Parameter Name="ID" Value="T20_SERVO2_REMOTE_SUBSCRIBE"/>
+				</FB>
+				<EventConnections>
+					<Connection Source="START.COLD" Destination="E_TRIG.REQ"/>
+					<Connection Source="SUBSCRIBE_SERVO.IND" Destination="App_OPC_UA_RES20c.ServoQ1.REQ"/>
+					<Connection Source="SUBSCRIBE_SERVO_2.IND" Destination="App_OPC_UA_RES20c.ServoQ2.REQ"/>
+				</EventConnections>
+				<DataConnections>
+					<Connection Source="SUBSCRIBE_SERVO.RD_1" Destination="App_OPC_UA_RES20c.ServoQ1.OUT"/>
+					<Connection Source="SUBSCRIBE_SERVO_2.RD_1" Destination="App_OPC_UA_RES20c.ServoQ2.OUT"/>
+				</DataConnections>
+			</FBNetwork>
+		</Resource>
+	</Device>
+	<Segment Name="Ethernet" Type="iec61499::system::Ethernet" x="2640" y="1440" dx1="2000">
+		<Attribute Name="Color" Type="STRING" Value="56,90,235"/>
+	</Segment>
+	<Mapping From="App_OPC_UA_RES20c.Joystick" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.MitteBeiFehler" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.ToUDINT" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.AnzeigeServo" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.ServoQ1" To="FORTE_PC_B.EMB_RES_B"/>
+	<Mapping From="App_OPC_UA_RES20c.Joystick_2" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.MitteBeiFehler_2" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.ToUDINT_2" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.AnzeigeServo_2" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES20c.ServoQ2" To="FORTE_PC_B.EMB_RES_B"/>
+	<Link SegmentName="Ethernet" CommResource="FORTE_PC_A" Comment="">
+	</Link>
+	<Link SegmentName="Ethernet" CommResource="FORTE_PC_B" Comment="">
+	</Link>
+</System>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="SubApp_PC_A" Comment="Geraet A: 2 AUX-N-Achsen, Pruefung, Anzeige am VT, PUBLISH beider Stellungen">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Training_20: zwei Achsen, zwei Servos (Q1, Q2), je ein OPC-UA-Knoten">
+	</VersionInfo>
+	<CompilerInfo packageName="subapp::Training_20_OPC_UA_RES">
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo2"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo2"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T20_SERVO1_WRITE"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T20_SERVO2_WRITE"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="-6300" y="-100">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
+		</FB>
+		<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="-6200" y="1100">
+		</SubApp>
+		<FB Name="AW_SPLIT_2a" Type="adapter::events::unidirectional::AW_SPLIT_2" x="-5700" y="1900">
+		</FB>
+		<FB Name="ServoPublish" Type="adapter::net::AW_PUBLISH_1" x="-3800" y="900">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="ID" Value="T20_SERVO1_WRITE"/>
+		</FB>
+		<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="-5800" y="2600">
+		</FB>
+		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="-3800" y="2200">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
+		</FB>
+		<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="-6300" y="4400">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo2"/>
+		</FB>
+		<SubApp Name="MitteBeiFehler_2" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="-6200" y="5600">
+		</SubApp>
+		<FB Name="AW_SPLIT_2a_2" Type="adapter::events::unidirectional::AW_SPLIT_2" x="-5700" y="6400">
+		</FB>
+		<FB Name="ServoPublish_2" Type="adapter::net::AW_PUBLISH_1" x="-3800" y="5400">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="ID" Value="T20_SERVO2_WRITE"/>
+		</FB>
+		<FB Name="ToAUDI_2" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="-5800" y="7100">
+		</FB>
+		<FB Name="AnzeigeServo_2" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="-3800" y="6700">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="u16ObjId" Value="NumberVariable_Servo2"/>
+		</FB>
+		<Comment Comment="Wie Uebung 273d, aber die Servos haengen an Geraet B.&#10;Die geprueften Stellungen liegen als OPC-UA-Knoten&#10;/Objects/T20/Servo1 und /Objects/T20/Servo2 auf diesem Geraet." x="-5200" y="-100" width="2700" height="800"/>
+		<AdapterConnections>
+			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN"/>
+			<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoPublish.IN"/>
+			<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN"/>
+			<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue"/>
+			<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN"/>
+			<Connection Source="MitteBeiFehler_2.OUT" Destination="AW_SPLIT_2a_2.IN"/>
+			<Connection Source="AW_SPLIT_2a_2.OUT1" Destination="ServoPublish_2.IN"/>
+			<Connection Source="AW_SPLIT_2a_2.OUT2" Destination="ToAUDI_2.AW_IN"/>
+			<Connection Source="ToAUDI_2.AUDI_OUT" Destination="AnzeigeServo_2.u32NewValue"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+</SubAppType>

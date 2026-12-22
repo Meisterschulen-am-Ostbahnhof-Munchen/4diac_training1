@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubAppType Name="Uebung_273d_AX" Comment="Zwei Servos an Output_Q1/Q2 per Joystick (2 AUX-N-Achsen, analog, Rueckkehr auf 50 %)">
+	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
+	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Zwei Joystick-Achsen (AuxFunction2_Servo/_Servo2), zwei Servos an Q1 und Q2">
+	</VersionInfo>
+	<CompilerInfo packageName="Uebungen">
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo2"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo2"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q2"/>
+	</CompilerInfo>
+	<SubAppInterfaceList>
+	</SubAppInterfaceList>
+	<SubAppNetwork>
+		<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="-6300" y="-100">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="PARAMS" Value="">
+				<Attribute Name="Visible" Value="false"/>
+			</Parameter>
+			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
+		</FB>
+		<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="-6200" y="1100">
+		</SubApp>
+		<FB Name="AW_SPLIT_2a" Type="adapter::events::unidirectional::AW_SPLIT_2" x="-5700" y="1900">
+		</FB>
+		<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="-3800" y="900">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="PARAMS" Value="">
+				<Attribute Name="Visible" Value="false"/>
+			</Parameter>
+			<Parameter Name="Output" Value="Output_Q1"/>
+			<Parameter Name="PULSE_MIN" Value="T#500us"/>
+			<Parameter Name="PULSE_MAX" Value="T#2500us"/>
+		</FB>
+		<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="-5800" y="2600">
+		</FB>
+		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="-3800" y="2200">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
+		</FB>
+		<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="-6300" y="4400">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="PARAMS" Value="">
+				<Attribute Name="Visible" Value="false"/>
+			</Parameter>
+			<Parameter Name="u16ObjId" Value="AuxFunction2_Servo2"/>
+		</FB>
+		<SubApp Name="MitteBeiFehler_2" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="-6200" y="5600">
+		</SubApp>
+		<FB Name="AW_SPLIT_2a_2" Type="adapter::events::unidirectional::AW_SPLIT_2" x="-5700" y="6400">
+		</FB>
+		<FB Name="ServoQ2" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="-3800" y="5400">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="PARAMS" Value="">
+				<Attribute Name="Visible" Value="false"/>
+			</Parameter>
+			<Parameter Name="Output" Value="Output_Q2"/>
+			<Parameter Name="PULSE_MIN" Value="T#500us"/>
+			<Parameter Name="PULSE_MAX" Value="T#2500us"/>
+		</FB>
+		<FB Name="ToAUDI_2" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="-5800" y="7100">
+		</FB>
+		<FB Name="AnzeigeServo_2" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="-3800" y="6700">
+			<Parameter Name="QI" Value="TRUE"/>
+			<Parameter Name="u16ObjId" Value="NumberVariable_Servo2"/>
+		</FB>
+		<Comment Comment="Zwei Achsen: AuxFunction2_Servo -&gt; Servo an Q1, AuxFunction2_Servo2 -&gt; Servo an Q2.&#10;Je Achse eigene Pruefung (Mitte bei Fehler) und eigene Anzeige." x="-5200" y="-100" width="2700" height="800"/>
+		<AdapterConnections>
+			<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoQ1.OUT" dx1="960"/>
+			<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN" dx1="80" dx2="80" dy="293.33"/>
+			<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue" dx1="180"/>
+			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN" dx1="66.67" dx2="66.67" dy="346.67"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN" dx1="66.67" dx2="66.67" dy="253.33"/>
+			<Connection Source="AW_SPLIT_2a_2.OUT1" Destination="ServoQ2.OUT"/>
+			<Connection Source="AW_SPLIT_2a_2.OUT2" Destination="ToAUDI_2.AW_IN"/>
+			<Connection Source="ToAUDI_2.AUDI_OUT" Destination="AnzeigeServo_2.u32NewValue"/>
+			<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN"/>
+			<Connection Source="MitteBeiFehler_2.OUT" Destination="AW_SPLIT_2a_2.IN"/>
+		</AdapterConnections>
+	</SubAppNetwork>
+	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Zwei Servos per Joystick (2 AUX-N-Achsen, analog)</h1>
+
+<p>Variante von Übung 273 mit zwei Achsen: <code>AuxFunction2_Servo</code> steuert den Servo an <code>Output_Q1</code>,
+<code>AuxFunction2_Servo2</code> den Servo an <code>Output_Q2</code> (beide Typ 3, „Analog, Rückkehr auf 50 %“).
+Jede Achse hat ihre eigene Prüfung (Mitte bei Fehler) und ihre eigene Anzeige (zweite Zeile am VT,
+<code>NumberVariable_Servo2</code>). Pool: <code>Workspace_Servo</code>. Konzept:
+<code>ISO-DesignerProjects/Workspace_Servo/SERVO_JOYSTICK_KONZEPT.md</code>.</p>
+
+<h2>Arbeitsauftrag</h2>
+
+<p>Am VT zwei Joystick-Achsen zuweisen (oder zwei Joysticks). Jede Achse bewegt nur ihren Servo.
+Was passiert, wenn man beide Achsen derselben Funktion zuweisen will?</p>
+]]></Attribute>
+</SubAppType>

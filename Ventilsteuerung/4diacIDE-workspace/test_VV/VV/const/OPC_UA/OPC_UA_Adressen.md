@@ -64,6 +64,9 @@ Zusammengehörige Aktionen (siehe 4diac-Doku `opcua.adoc`):
   (19c mit `PUBLISH_1`/`SUBSCRIBE_1`). Details in
   `ISO-DesignerProjects/Workspace_Servo/SERVO_JOYSTICK_KONZEPT.md`.
 
+- `T20_*` (zwei Achsen, Training_20/20b/20c): wie `T19_*`, aber je Servo ein Knoten,
+  `/Objects/T20/Servo1` und `/Objects/T20/Servo2`.
+
 ## Hinweise
 
 - `Comment=` in der GCF kurz halten, sonst schneidet der Resave der IDE lange

@@ -201,12 +201,34 @@ stehen. Ein Timeout auf Station B geht nicht einfach über „kein neuer Wert“
 Subscription meldet nur Änderungen, und bei ruhendem Joystick ändert sich nichts.
 Dafür bräuchte es einen Lebenszeichen-Zähler von A nach B (Folgeübung).
 
+## Zwei Achsen, zwei Servos (273d, Training_20/20b/20c)
+
+Alle fünf Übungen gibt es auch mit zwei Joystick-Achsen und zwei Servos:
+
+| Ein Servo | Zwei Servos | Projekt |
+|---|---|---|
+| `Uebung_273_AX` | `Uebung_273d_AX` | test_AX |
+| `Uebung_273` | `Uebung_273d` | test_B |
+| `Training_19_OPC_UA_RES` | `Training_20_OPC_UA_RES` | test_VV, SubApp je Station |
+| `Training_19b_OPC_UA_RES` | `Training_20b_OPC_UA_RES` | test_VV, Stil Training_02, Adapter |
+| `Training_19c_OPC_UA_RES` | `Training_20c_OPC_UA_RES` | test_VV, Stil Training_02, diskret |
+
+- Pool: zweite AUX-Funktion **`AuxFunction2_Servo2`** (31001, ebenfalls Typ 3, eigener Icon-Proxy),
+  `NumberVariable_Servo2` (21001), dazu Label „Servo2“, Prozentzahl und Balken in einer zweiten Zeile
+  (Top 124..198). Die Ein-Achs-Übungen nutzen die neuen Objekte nicht, die zweite Zeile steht dort auf 50 %.
+- Achse 2 ist eine vollständige Kopie von Achse 1 (Namen mit `_2`): eigene Prüfung `MitteBeiFehler_2`,
+  Servo `ServoQ2` an **`Output_Q2`** (500/2500 µs), eigene Anzeige.
+- OPC UA (test_VV): je Servo ein Knoten, `/Objects/T20/Servo1` und `/Objects/T20/Servo2`
+  (`T20_SERVO1_*`, `T20_SERVO2_*` in `myOpcUaAddresses.gcf`).
+- Am VT bekommt jede Funktion ihre eigene Achse. Ein Joystick mit zwei Typ-3-Achsen oder zwei
+  Joysticks gehen beide.
+
 ## Erweiterungen (Folgeübungen)
 
 - **273b**: Timeout-Überwachung (`E_DELAY` neu starten bei jedem `IND`, Ablauf → Mitte)
 - **273c**: Totzone um 50 % und Kennlinie (feinfühlig in der Mitte)
-- **273d**: zwei Achsen, zwei Servos: zwei Typ-3-Funktionen oder eine Typ-13-Funktion
-  (Value1/Value2, `Aux_Val2_IW`), je nachdem, was der Joystick anbietet
+- **273d**: zwei Achsen, zwei Servos: umgesetzt mit zwei Typ-3-Funktionen, siehe unten.
+    Alternative: eine Typ-13-Funktion (Value1/Value2, `Aux_Val2_IW`), je nachdem, was der Joystick anbietet
 - Stellungsrückmeldung am Joystick-Display mit `Q_NumericValueAux`
 
 ## Test am Gerät (2026-12-21)
