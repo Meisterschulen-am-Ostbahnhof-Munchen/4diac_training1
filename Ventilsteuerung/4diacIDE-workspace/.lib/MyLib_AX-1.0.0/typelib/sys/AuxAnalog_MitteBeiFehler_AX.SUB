@@ -29,6 +29,7 @@
 		</FB>
 		<FB Name="Einpacken" Type="adapter::conversion::unidirectional::AW_WORD_TO_W" x="5200" y="400">
 		</FB>
+		<Comment Comment="Hier bewusst nicht mit Adapter-Verbindungen.&#10;Mit Adaptern kaemen Wert und Gueltigkeit getrennt am Selektor an,&#10;dazwischen koennte ein Wert ueber 0xFAFF durchrutschen.&#10;REQ/CNF-Kette: erst pruefen (F_LE), dann auswaehlen (F_SEL).&#10;Nicht auf Adapter zurueckbauen (siehe Dokumentation, PR #483)." x="700" y="1300" width="4000" height="1000"/>
 		<EventConnections>
 			<Connection Source="Auspacken.CNF" Destination="Gueltig.REQ"/>
 			<Connection Source="Gueltig.CNF" Destination="MitteBeiFehler.REQ"/>
@@ -36,14 +37,14 @@
 		</EventConnections>
 		<DataConnections>
 			<Connection Source="Auspacken.IN" Destination="Gueltig.IN1"/>
-			<Connection Source="Auspacken.IN" Destination="MitteBeiFehler.IN1"/>
-			<Connection Source="MITTE" Destination="MitteBeiFehler.IN0"/>
+			<Connection Source="Auspacken.IN" Destination="MitteBeiFehler.IN1" dx1="106.67" dx2="546.67" dy="260"/>
+			<Connection Source="MITTE" Destination="MitteBeiFehler.IN0" dx1="1380" dx2="546.67" dy="-60"/>
 			<Connection Source="Gueltig.OUT" Destination="MitteBeiFehler.G"/>
 			<Connection Source="MitteBeiFehler.OUT" Destination="Einpacken.OUT"/>
 		</DataConnections>
 		<AdapterConnections>
-			<Connection Source="IN" Destination="Auspacken.AW_IN"/>
-			<Connection Source="Einpacken.AW_OUT" Destination="OUT"/>
+			<Connection Source="IN" Destination="Auspacken.AW_IN" dx1="1380"/>
+			<Connection Source="Einpacken.AW_OUT" Destination="OUT" dx1="833.33"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>AuxAnalog_MitteBeiFehler_AX</h1>
@@ -54,6 +55,9 @@
 	<li>Über 0xFAFF (0xFE00..0xFEFF Fehler, 0xFF00..0xFFFF nicht verfügbar): es wird <code>MITTE</code> ausgegeben
 	(Standard 0x7D80 = 50 %, passend zu Funktionstyp 3 „Analog, Rückkehr auf 50 %“).</li>
 </ul>
+<p><b>Hier bewusst nicht mit Adapter-Verbindungen.</b> Mit Adaptern (<code>AW_SPLIT_2</code>, <code>AW_LE</code>,
+<code>AW_AX_SEL_AW</code>) kämen Wert und Gültigkeit als zwei getrennte Ereignisse am Selektor an. Welches zuerst
+ankommt, legt FORTE fest, und dazwischen gibt der Selektor einen Wert aus. Bitte nicht auf Adapter „zurückbauen“.</p>
 <p>Innen wird der Adapter ausgepackt (<code>AW_W_TO_WORD</code>), dann laufen Prüfung (<code>F_LE</code>) und Auswahl
 (<code>F_SEL</code>) als feste REQ/CNF-Kette, danach wird wieder eingepackt (<code>AW_WORD_TO_W</code>). So sieht die Auswahl
 immer Wert und Gültigkeit aus demselben Ereignis, ein Zwischenwert über 0xFAFF kann nicht durchrutschen.
