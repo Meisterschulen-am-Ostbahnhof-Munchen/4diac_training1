@@ -223,6 +223,24 @@ Alle fünf Übungen gibt es auch mit zwei Joystick-Achsen und zwei Servos:
 - Am VT bekommt jede Funktion ihre eigene Achse. Ein Joystick mit zwei Typ-3-Achsen oder zwei
   Joysticks gehen beide.
 
+### Beide Werte über eine Verbindung (Training_20d/20e)
+
+20b und 20c schicken jeden Servo-Wert über eine eigene Verbindung (2× PUBLISH_1, 2× SUBSCRIBE_1).
+20d und 20e bündeln beide Werte in **einer** Verbindung:
+
+| Variante | PC_A | PC_B |
+|---|---|---|
+| `Training_20d_OPC_UA_RES` (aus 20b, Adapter) | `AW_PUBLISH_2` (Sockets `IN1`, `IN2`) | `AW_SUBSCRIBE_2` (Plugs `OUT1`, `OUT2`) |
+| `Training_20e_OPC_UA_RES` (aus 20c, diskret) | `E_MERGE` beider `CNF` → `PUBLISH_2` (`SD_1`, `SD_2`) | `SUBSCRIBE_2.IND` → beide Servos, `RD_1`/`RD_2` |
+
+- Die ID `T20_PAAR_*` enthält beide Knoten `/Objects/T20/Servo1` und `/Servo2`, mit demselben
+  Trick wie `SW2_PRESS_ID` in Training_12 (weiteres Paar im ID-Teil).
+- Jede Änderung an einer Achse schickt **beide** Werte. Der Servo, dessen Wert gleich bleibt,
+  bekommt denselben Wert noch einmal, das schadet nicht.
+- `AW_PUBLISH_2/4` und `AW_SUBSCRIBE_2/4` sind neu in `net_adapter-3.0.0/typelib/net/WORD`
+  (Composite wie `AW_PUBLISH_1`, je Wert ein `E_D_FF_ANY`). Sie brauchen ein neues ELF von
+  `net_adapter`. Die 4er-Variante deckt zwei Joysticks mit je zwei Achsen ab.
+
 ## Erweiterungen (Folgeübungen)
 
 - **273b**: Timeout-Überwachung (`E_DELAY` neu starten bei jedem `IND`, Ablauf → Mitte)
