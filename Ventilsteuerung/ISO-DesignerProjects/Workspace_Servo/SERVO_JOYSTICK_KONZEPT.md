@@ -39,22 +39,23 @@ Lerninhalte:
 Zahl und Balken binden dieselbe `NumberVariable_Servo`. Das Steuergerät schreibt den Wert
 deshalb nur einmal.
 
-## Netzwerk `Uebung_273_AX` (AX-Stil, nur Adapter)
+## Netzwerk `Uebung_273_AX` (AX-Stil, Adapter)
 
 ```
-Aux_Val1_IWA ─AW─► AW_SPLIT_2b ─OUT1─► AW_LE.IN1 ◄─IN2─ initval_AW (0xFAFF)
-(AuxFunction2_Servo)          │              │ AX (gültig)
-                              └─OUT2─► AW_AX_SEL_AW.IN1   (G ? IN1 : IN0) ◄─IN0─ initval_AW (0x7D80)
-                                               │ AW
-                                         AW_SPLIT_2a
-                         OUT1 ──► logiBUS_QWA_SERVO (Output_Q1, 50 Hz, 0,5..2,5 ms)
-                         OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
+Aux_Val1_IWA ─AW─► AuxAnalog_MitteBeiFehler_AX ─AW─► AW_SPLIT_2
+(AuxFunction2_Servo)                                  OUT1 ──► logiBUS_QWA_SERVO (Output_Q1, 50 Hz, 0,5..2,5 ms)
+                                                      OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
+
+AuxAnalog_MitteBeiFehler_AX (innen):
+IN ─AW─► AW_W_TO_WORD ─CNF─► F_LE (IN ≤ 0xFAFF) ─CNF─► F_SEL (G ? IN : MITTE) ─CNF─► AW_WORD_TO_W ─AW─► OUT
 ```
 
-Die Prüfung (Split, `AW_LE` mit Grenze 0xFAFF, `AW_AX_SEL_AW` mit Mitte) steckt als
-wiederverwendbare SubApp **`MyLib::sys::AuxAnalog_MitteBeiFehler_AX`** in MyLib_AX
-(Socket `IN`, Plug `OUT`, Eingang `MITTE`, Standard 0x7D80). In der Übung:
-`Aux_Val1_IWA` → `AuxAnalog_MitteBeiFehler_AX` → `AW_SPLIT_2` → Servo und Anzeige.
+Die Prüfung steckt als wiederverwendbare SubApp **`MyLib::sys::AuxAnalog_MitteBeiFehler_AX`** in MyLib_AX
+(Socket `IN`, Plug `OUT`, Eingang `MITTE`, Standard 0x7D80). Nach außen ist sie reiner Adapter-Stil. Innen wird
+der Adapter ausgepackt, damit Prüfung und Auswahl als feste REQ/CNF-Kette laufen. Eine erste Fassung mit
+`AW_SPLIT_2`, `AW_LE` und `AW_AX_SEL_AW` bekam Wert und Gültigkeit als zwei getrennte Ereignisse. Dabei
+konnte für einen Zyklus ein Wert über 0xFAFF durchrutschen (Review PR #482). Die SubApp nutzt nur vorhandene
+Typen, ein ELF-Neubau ist nicht nötig.
 
 ## Netzwerk `Uebung_273` (test_B, einfache FBs)
 
