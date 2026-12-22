@@ -176,6 +176,23 @@ AW_SUBSCRIBE_1 (T19_SERVO_REMOTE_SUBSCRIBE) ─AW─► logiBUS_QWA_SERVO (Outpu
   geht also nur 0..0xFAFF.
 - Nur bewährte Bausteine aus `net_adapter`, kein ELF-Neubau.
 
+### Varianten 19b und 19c (Stil Training_02)
+
+Training_19 kapselt jede Station in einer eigenen SubApp (`SubApp_PC_A`/`SubApp_PC_B`).
+Die Varianten b und c zeigen den anderen Weg aus Training_02: In der **Application** steht
+das Netzwerk wie in der lokalen Übung, einzelne FBs werden auf die Geräte **gemappt**.
+`ServoQ1` liegt auf PC_B, alles andere auf PC_A. Die Verbindung zum Servo geht damit über
+die Gerätegrenze. In den **Ressourcen** ersetzen die OPC-UA-Bausteine diese Verbindung.
+
+| Variante | Application wie | Ressource PC_A | Ressource PC_B |
+|---|---|---|---|
+| `Training_19b_OPC_UA_RES` (Adapter) | `Uebung_273_AX` | `AW_PUBLISH_1` an `AW_SPLIT_2a.OUT1` | `AW_SUBSCRIBE_1` → `ServoQ1.OUT` |
+| `Training_19c_OPC_UA_RES` (diskret) | `Uebung_273` (test_B) | `PUBLISH_1`: `MitteBeiFehler.CNF`/`OUT` → `REQ`/`SD_1` | `SUBSCRIBE_1`: `IND`/`RD_1` → `ServoQ1.REQ`/`OUT` |
+
+Alle drei Varianten nutzen denselben Knoten `/Objects/T19/Servo` (`T19_*`). Es läuft immer
+nur eine davon. In den Ressourcen löst `E_TRIG` mit `EVENTTYPE 'EInit'` beim Kaltstart die
+INIT-Ereignisse aus, wie in Training_11.
+
 Ablauf: Pool auf **Station A** hochladen (siehe oben), beide Stationen aus der IDE
 deployen (`App_OPC_UA_RES19`), Joystick am VT von Station A zuweisen.
 

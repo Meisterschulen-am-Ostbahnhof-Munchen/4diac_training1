@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<System Name="test_Training_19b_OPC_UA">
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Servo per Joystick verteilt, Stil Training_02, mit Adaptern">
+	</VersionInfo>
+	<CompilerInfo packageName="Training_OPC_UA_RES19b">
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::PC_A"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::PC_B"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T19_SERVO_WRITE"/>
+		<Import declaration="VV::const::OPC_UA::myOpcUaAddresses::T19_SERVO_REMOTE_SUBSCRIBE"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::AuxFunction2_Servo"/>
+		<Import declaration="Uebungen::const::UT::Servo::DefaultPool_Servo::NumberVariable_Servo"/>
+		<Import declaration="logiBUS::io::DQ::logiBUS_DO::Output_Q1"/>
+	</CompilerInfo>
+	<Application Name="App_OPC_UA_RES19b">
+		<SubAppNetwork>
+			<FB Name="Joystick" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="1000" y="1200">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
+			</FB>
+			<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="2800" y="1200">
+			</SubApp>
+			<FB Name="AW_SPLIT_2a" Type="adapter::events::unidirectional::AW_SPLIT_2" x="4800" y="1200">
+			</FB>
+			<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="7000" y="1200">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="Output" Value="Output_Q1"/>
+				<Parameter Name="PULSE_MIN" Value="T#500us"/>
+				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
+			</FB>
+			<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="5200" y="2600">
+			</FB>
+			<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="7000" y="2600">
+				<Parameter Name="QI" Value="TRUE"/>
+				<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
+			</FB>
+			<Comment Comment="Wie Uebung_273_AX, aber ServoQ1 ist auf PC_B gemappt.&#10;Die Verbindung AW_SPLIT_2a.OUT1 -&gt; ServoQ1.OUT geht ueber die Geraetegrenze:&#10;In den Ressourcen ersetzt sie AW_PUBLISH_1 (PC_A) und AW_SUBSCRIBE_1 (PC_B)." x="1000" y="-200" width="4000" height="900"/>
+			<AdapterConnections>
+				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
+				<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN"/>
+				<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoQ1.OUT"/>
+				<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN"/>
+				<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue"/>
+			</AdapterConnections>
+		</SubAppNetwork>
+	</Application>
+	<Device Name="FORTE_PC_A" Type="iec61499::system::FORTE_PC" x="1760" y="1840">
+		<Parameter Name="MGR_ID" Value="PC_A" Comment="Device manager socket ID"/>
+		<Attribute Name="Profile" Type="STRING" Value="HOLOBLOC"/>
+		<Attribute Name="Color" Type="STRING" Value="255,190,111"/>
+		<Resource Name="EMB_RES_A" Type="iec61499::system::EMB_RES" x="0" y="0">
+			<FBNetwork>
+				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="1900" y="100">
+					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
+				</FB>
+				<FB Name="PUBLISH_SERVO" Type="adapter::net::AW_PUBLISH_1" x="5200" y="1500">
+					<Parameter Name="QI" Value="TRUE"/>
+					<Parameter Name="ID" Value="T19_SERVO_WRITE"/>
+				</FB>
+				<EventConnections>
+					<Connection Source="START.COLD" Destination="E_TRIG.REQ"/>
+				</EventConnections>
+				<AdapterConnections>
+					<Connection Source="App_OPC_UA_RES19b.AW_SPLIT_2a.OUT1" Destination="PUBLISH_SERVO.IN"/>
+				</AdapterConnections>
+			</FBNetwork>
+		</Resource>
+	</Device>
+	<Device Name="FORTE_PC_B" Type="iec61499::system::FORTE_PC" x="2400" y="2560">
+		<Parameter Name="MGR_ID" Value="PC_B" Comment="Device manager socket ID"/>
+		<Attribute Name="Profile" Type="STRING" Value="HOLOBLOC"/>
+		<Attribute Name="Color" Type="STRING" Value="59,215,47"/>
+		<Resource Name="EMB_RES_B" Type="iec61499::system::EMB_RES" x="0" y="0">
+			<FBNetwork>
+				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="2300" y="200">
+					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
+				</FB>
+				<FB Name="SUBSCRIBE_SERVO" Type="adapter::net::AW_SUBSCRIBE_1" x="2800" y="700">
+					<Parameter Name="QI" Value="TRUE"/>
+					<Parameter Name="ID" Value="T19_SERVO_REMOTE_SUBSCRIBE"/>
+				</FB>
+				<EventConnections>
+					<Connection Source="START.COLD" Destination="E_TRIG.REQ"/>
+				</EventConnections>
+				<AdapterConnections>
+					<Connection Source="SUBSCRIBE_SERVO.OUT" Destination="App_OPC_UA_RES19b.ServoQ1.OUT"/>
+				</AdapterConnections>
+			</FBNetwork>
+		</Resource>
+	</Device>
+	<Segment Name="Ethernet" Type="iec61499::system::Ethernet" x="2640" y="1440" dx1="2000">
+		<Attribute Name="Color" Type="STRING" Value="56,90,235"/>
+	</Segment>
+	<Mapping From="App_OPC_UA_RES19b.Joystick" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES19b.MitteBeiFehler" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES19b.AW_SPLIT_2a" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES19b.ToAUDI" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES19b.AnzeigeServo" To="FORTE_PC_A.EMB_RES_A"/>
+	<Mapping From="App_OPC_UA_RES19b.ServoQ1" To="FORTE_PC_B.EMB_RES_B"/>
+	<Link SegmentName="Ethernet" CommResource="FORTE_PC_A" Comment="">
+	</Link>
+	<Link SegmentName="Ethernet" CommResource="FORTE_PC_B" Comment="">
+	</Link>
+</System>

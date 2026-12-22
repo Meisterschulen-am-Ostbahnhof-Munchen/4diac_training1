@@ -60,7 +60,8 @@ Zusammengehörige Aktionen (siehe 4diac-Doku `opcua.adoc`):
 
 - `T19_*` (Servo per Joystick, verteilt): `T19_SERVO_WRITE` legt auf PC_A den Knoten
   `/Objects/T19/Servo` an (`AW_PUBLISH_1`), PC_B abonniert ihn mit
-  `T19_SERVO_REMOTE_SUBSCRIBE` (`AW_SUBSCRIBE_1`). Details in
+  `T19_SERVO_REMOTE_SUBSCRIBE` (`AW_SUBSCRIBE_1`). Training_19b/19c nutzen dieselben IDs
+  (19c mit `PUBLISH_1`/`SUBSCRIBE_1`). Details in
   `ISO-DesignerProjects/Workspace_Servo/SERVO_JOYSTICK_KONZEPT.md`.
 
 ## Hinweise
