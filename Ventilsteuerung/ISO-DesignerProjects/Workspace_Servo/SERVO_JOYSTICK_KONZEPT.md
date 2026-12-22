@@ -44,7 +44,7 @@ deshalb nur einmal.
 ```
 Aux_Val1_IWA ─AW─► AuxAnalog_MitteBeiFehler_AX ─AW─► AW_SPLIT_2
 (AuxFunction2_Servo)                                  OUT1 ──► logiBUS_QWA_SERVO (Output_Q1, 50 Hz, 0,5..2,5 ms)
-                                                      OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
+                                                      OUT2 ──► AW_TO_Q_NumericValue (MyLib, NumberVariable_Servo)
 
 AuxAnalog_MitteBeiFehler_AX (innen):
 IN ─AW─► AW_W_TO_WORD ─CNF─► F_LE (IN ≤ 0xFAFF) ─CNF─► F_SEL (G ? IN : MITTE) ─CNF─► AW_WORD_TO_W ─AW─► OUT
@@ -60,7 +60,7 @@ Typen, ein ELF-Neubau ist nicht nötig.
 ## Netzwerk `Uebung_273` (test_B, einfache FBs)
 
 `Aux_Val1_IW` → **`MyLib::sys::AuxAnalog_MitteBeiFehler`** (MyLib_B: `F_LE` ≤ 0xFAFF,
-`F_SEL` sonst `MITTE` = 0x7D80) → `logiBUS_QW_SERVO` und `F_WORD_TO_UDINT` → `Q_NumericValue`.
+`F_SEL` sonst `MITTE` = 0x7D80) → `logiBUS_QW_SERVO` und `WORD_TO_Q_NumericValue` (MyLib, `F_WORD_TO_UDINT` + `Q_NumericValue`).
 
 Für eine Funktion vom Typ 4 („Analog, Rückkehr auf 0 %“) `MITTE` auf 0 setzen.
 
@@ -159,7 +159,7 @@ PUBLISH, remote SUBSCRIBE).
 Station A (PC_A, VT + Joystick)
 Aux_Val1_IWA ─AW─► AuxAnalog_MitteBeiFehler_AX ─AW─► AW_SPLIT_2
                                                       OUT1 ──► AW_PUBLISH_1 (T19_SERVO_WRITE, Knoten /Objects/T19/Servo)
-                                                      OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
+                                                      OUT2 ──► AW_TO_Q_NumericValue (MyLib, NumberVariable_Servo)
                                    │
                                 OPC UA (SUBSCRIBE)
                                    ▼

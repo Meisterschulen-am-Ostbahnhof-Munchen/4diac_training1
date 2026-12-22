@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <System Name="test_Training_20b_OPC_UA">
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Anzeige: AW_TO_AUDI + Q_NumericValue_AUDI ersetzt durch MyLib::sys::AW_TO_Q_NumericValue">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Zwei Joystick-Achsen, zwei Servos verteilt, Stil Training_02, mit Adaptern">
 	</VersionInfo>
 	<CompilerInfo packageName="Training_OPC_UA_RES20b">
@@ -32,12 +34,9 @@
 				<Parameter Name="PULSE_MIN" Value="T#500us"/>
 				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 			</FB>
-			<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="5200" y="2600">
-			</FB>
-			<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="7000" y="2600">
-				<Parameter Name="QI" Value="TRUE"/>
+			<SubApp Name="AnzeigeServo" Type="MyLib::sys::AW_TO_Q_NumericValue" x="7000" y="2600">
 				<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
-			</FB>
+			</SubApp>
 			<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="1000" y="5700">
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo2"/>
@@ -52,24 +51,19 @@
 				<Parameter Name="PULSE_MIN" Value="T#500us"/>
 				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 			</FB>
-			<FB Name="ToAUDI_2" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="5200" y="7100">
-			</FB>
-			<FB Name="AnzeigeServo_2" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="7000" y="7100">
-				<Parameter Name="QI" Value="TRUE"/>
+			<SubApp Name="AnzeigeServo_2" Type="MyLib::sys::AW_TO_Q_NumericValue" x="7000" y="7100">
 				<Parameter Name="u16ObjId" Value="NumberVariable_Servo2"/>
-			</FB>
+			</SubApp>
 			<Comment Comment="Zwei Achsen: AuxFunction2_Servo -&gt; ServoQ1, AuxFunction2_Servo2 -&gt; ServoQ2 (beide auf PC_B gemappt).&#10;In den Ressourcen ersetzen je Achse ein PUBLISH (PC_A) und ein SUBSCRIBE (PC_B) die Verbindung ueber die Geraetegrenze." x="1000" y="-200" width="4000" height="900"/>
 			<AdapterConnections>
 				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
 				<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN"/>
 				<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoQ1.OUT"/>
-				<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN"/>
-				<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue"/>
+				<Connection Source="AW_SPLIT_2a.OUT2" Destination="AnzeigeServo.IN"/>
 				<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN"/>
 				<Connection Source="MitteBeiFehler_2.OUT" Destination="AW_SPLIT_2a_2.IN"/>
 				<Connection Source="AW_SPLIT_2a_2.OUT1" Destination="ServoQ2.OUT"/>
-				<Connection Source="AW_SPLIT_2a_2.OUT2" Destination="ToAUDI_2.AW_IN"/>
-				<Connection Source="ToAUDI_2.AUDI_OUT" Destination="AnzeigeServo_2.u32NewValue"/>
+				<Connection Source="AW_SPLIT_2a_2.OUT2" Destination="AnzeigeServo_2.IN"/>
 			</AdapterConnections>
 		</SubAppNetwork>
 	</Application>
@@ -133,13 +127,11 @@
 	<Mapping From="App_OPC_UA_RES20b.Joystick" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.MitteBeiFehler" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.AW_SPLIT_2a" To="FORTE_PC_A.EMB_RES_A"/>
-	<Mapping From="App_OPC_UA_RES20b.ToAUDI" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.AnzeigeServo" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.ServoQ1" To="FORTE_PC_B.EMB_RES_B"/>
 	<Mapping From="App_OPC_UA_RES20b.Joystick_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.MitteBeiFehler_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.AW_SPLIT_2a_2" To="FORTE_PC_A.EMB_RES_A"/>
-	<Mapping From="App_OPC_UA_RES20b.ToAUDI_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.AnzeigeServo_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20b.ServoQ2" To="FORTE_PC_B.EMB_RES_B"/>
 	<Link SegmentName="Ethernet" CommResource="FORTE_PC_A" Comment="">

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <System Name="test_Training_20d_OPC_UA">
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Anzeige: AW_TO_AUDI + Q_NumericValue_AUDI ersetzt durch MyLib::sys::AW_TO_Q_NumericValue">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Wie Training_20b, aber beide Servo-Werte ueber EINE Verbindung (AW_PUBLISH_2/AW_SUBSCRIBE_2)">
 	</VersionInfo>
 	<CompilerInfo packageName="Training_OPC_UA_RES20d">
@@ -20,22 +22,19 @@
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
 			</FB>
-			<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="2800" y="1200">
+			<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler_AX" x="2600" y="1600">
 			</SubApp>
-			<FB Name="AW_SPLIT_2a" Type="adapter::events::unidirectional::AW_SPLIT_2" x="4800" y="1200">
+			<FB Name="AW_SPLIT_2a" Type="adapter::events::unidirectional::AW_SPLIT_2" x="4500" y="1700">
 			</FB>
-			<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="7000" y="1200">
+			<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QWA_SERVO" x="6700" y="1700">
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="Output" Value="Output_Q1"/>
 				<Parameter Name="PULSE_MIN" Value="T#500us"/>
 				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 			</FB>
-			<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="5200" y="2600">
-			</FB>
-			<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="7000" y="2600">
-				<Parameter Name="QI" Value="TRUE"/>
+			<SubApp Name="AnzeigeServo" Type="MyLib::sys::AW_TO_Q_NumericValue" x="6600" y="900">
 				<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
-			</FB>
+			</SubApp>
 			<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IWA" x="1000" y="5700">
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo2"/>
@@ -50,24 +49,19 @@
 				<Parameter Name="PULSE_MIN" Value="T#500us"/>
 				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 			</FB>
-			<FB Name="ToAUDI_2" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="5200" y="7100">
-			</FB>
-			<FB Name="AnzeigeServo_2" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="7000" y="7100">
-				<Parameter Name="QI" Value="TRUE"/>
+			<SubApp Name="AnzeigeServo_2" Type="MyLib::sys::AW_TO_Q_NumericValue" x="7000" y="7100">
 				<Parameter Name="u16ObjId" Value="NumberVariable_Servo2"/>
-			</FB>
+			</SubApp>
 			<Comment Comment="Zwei Achsen: AuxFunction2_Servo -&gt; ServoQ1, AuxFunction2_Servo2 -&gt; ServoQ2 (beide auf PC_B gemappt).&#10;In den Ressourcen laufen BEIDE Werte ueber EINE Verbindung: AW_PUBLISH_2 (PC_A), AW_SUBSCRIBE_2 (PC_B)." x="1000" y="-200" width="4000" height="900"/>
 			<AdapterConnections>
-				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
-				<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN"/>
-				<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoQ1.OUT"/>
-				<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN"/>
-				<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue"/>
-				<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN"/>
-				<Connection Source="MitteBeiFehler_2.OUT" Destination="AW_SPLIT_2a_2.IN"/>
-				<Connection Source="AW_SPLIT_2a_2.OUT1" Destination="ServoQ2.OUT"/>
-				<Connection Source="AW_SPLIT_2a_2.OUT2" Destination="ToAUDI_2.AW_IN"/>
-				<Connection Source="ToAUDI_2.AUDI_OUT" Destination="AnzeigeServo_2.u32NewValue"/>
+				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN" dx1="473.33"/>
+				<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN" dx1="226.67"/>
+				<Connection Source="AW_SPLIT_2a.OUT2" Destination="ServoQ1.OUT" dx1="720"/>
+				<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN" dx1="473.33"/>
+				<Connection Source="MitteBeiFehler_2.OUT" Destination="AW_SPLIT_2a_2.IN" dx1="226.67"/>
+				<Connection Source="AW_SPLIT_2a_2.OUT1" Destination="ServoQ2.OUT" dx1="720"/>
+				<Connection Source="AW_SPLIT_2a_2.OUT2" Destination="AnzeigeServo_2.IN" dx1="720"/>
+				<Connection Source="AW_SPLIT_2a.OUT1" Destination="AnzeigeServo.IN" dx1="966.67"/>
 			</AdapterConnections>
 		</SubAppNetwork>
 	</Application>
@@ -80,7 +74,7 @@
 				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="1900" y="100">
 					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
 				</FB>
-				<FB Name="PUBLISH_SERVOS" Type="adapter::net::AW_PUBLISH_2" x="7100" y="3000">
+				<FB Name="PUBLISH_SERVOS" Type="adapter::net::AW_PUBLISH_2" x="7200" y="2000">
 					<Parameter Name="QI" Value="TRUE"/>
 					<Parameter Name="ID" Value="T20_PAAR_WRITE"/>
 				</FB>
@@ -88,8 +82,8 @@
 					<Connection Source="START.COLD" Destination="E_TRIG.REQ" dx1="546.67"/>
 				</EventConnections>
 				<AdapterConnections>
-					<Connection Source="App_OPC_UA_RES20d.AW_SPLIT_2a.OUT1" Destination="PUBLISH_SERVOS.IN1"/>
-					<Connection Source="App_OPC_UA_RES20d.AW_SPLIT_2a_2.OUT1" Destination="PUBLISH_SERVOS.IN2"/>
+					<Connection Source="App_OPC_UA_RES20d.AW_SPLIT_2a_2.OUT1" Destination="PUBLISH_SERVOS.IN2" dx1="773.33"/>
+					<Connection Source="App_OPC_UA_RES20d.AW_SPLIT_2a.OUT2" Destination="PUBLISH_SERVOS.IN1" dx1="820"/>
 				</AdapterConnections>
 			</FBNetwork>
 		</Resource>
@@ -123,13 +117,11 @@
 	<Mapping From="App_OPC_UA_RES20d.Joystick" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.MitteBeiFehler" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.AW_SPLIT_2a" To="FORTE_PC_A.EMB_RES_A"/>
-	<Mapping From="App_OPC_UA_RES20d.ToAUDI" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.AnzeigeServo" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.ServoQ1" To="FORTE_PC_B.EMB_RES_B"/>
 	<Mapping From="App_OPC_UA_RES20d.Joystick_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.MitteBeiFehler_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.AW_SPLIT_2a_2" To="FORTE_PC_A.EMB_RES_A"/>
-	<Mapping From="App_OPC_UA_RES20d.ToAUDI_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.AnzeigeServo_2" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES20d.ServoQ2" To="FORTE_PC_B.EMB_RES_B"/>
 	<Link SegmentName="Ethernet" CommResource="FORTE_PC_A" Comment="">

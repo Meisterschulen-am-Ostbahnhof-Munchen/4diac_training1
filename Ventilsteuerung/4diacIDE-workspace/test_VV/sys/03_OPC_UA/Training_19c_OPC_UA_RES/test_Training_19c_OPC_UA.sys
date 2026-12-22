@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <System Name="test_Training_19c_OPC_UA">
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Anzeige: F_WORD_TO_UDINT + Q_NumericValue ersetzt durch MyLib::sys::WORD_TO_Q_NumericValue">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Servo per Joystick verteilt, Stil Training_02, diskrete Daten und Events">
 	</VersionInfo>
 	<CompilerInfo packageName="Training_OPC_UA_RES19c">
@@ -25,24 +27,19 @@
 				<Parameter Name="PULSE_MIN" Value="T#500us"/>
 				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 			</FB>
-			<FB Name="ToUDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="5000" y="2600">
-			</FB>
-			<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue" x="7000" y="2600">
-				<Parameter Name="QI" Value="TRUE"/>
+			<SubApp Name="AnzeigeServo" Type="MyLib::sys::WORD_TO_Q_NumericValue" x="7000" y="2600">
 				<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
-			</FB>
+			</SubApp>
 			<Comment Comment="Wie Uebung_273 (test_B), aber ServoQ1 ist auf PC_B gemappt.&#10;Die Verbindungen MitteBeiFehler.CNF/OUT -&gt; ServoQ1.REQ/OUT gehen ueber die Geraetegrenze:&#10;In den Ressourcen ersetzen sie PUBLISH_1 (PC_A) und SUBSCRIBE_1 (PC_B)." x="1000" y="-200" width="4000" height="900"/>
 			<EventConnections>
 				<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ"/>
 				<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ"/>
-				<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ"/>
-				<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ"/>
+				<Connection Source="MitteBeiFehler.CNF" Destination="AnzeigeServo.REQ"/>
 			</EventConnections>
 			<DataConnections>
 				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
 				<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT"/>
-				<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN"/>
-				<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue"/>
+				<Connection Source="MitteBeiFehler.OUT" Destination="AnzeigeServo.IN"/>
 			</DataConnections>
 		</SubAppNetwork>
 	</Application>
@@ -97,7 +94,6 @@
 	</Segment>
 	<Mapping From="App_OPC_UA_RES19c.Joystick" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES19c.MitteBeiFehler" To="FORTE_PC_A.EMB_RES_A"/>
-	<Mapping From="App_OPC_UA_RES19c.ToUDINT" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES19c.AnzeigeServo" To="FORTE_PC_A.EMB_RES_A"/>
 	<Mapping From="App_OPC_UA_RES19c.ServoQ1" To="FORTE_PC_B.EMB_RES_B"/>
 	<Link SegmentName="Ethernet" CommResource="FORTE_PC_A" Comment="">

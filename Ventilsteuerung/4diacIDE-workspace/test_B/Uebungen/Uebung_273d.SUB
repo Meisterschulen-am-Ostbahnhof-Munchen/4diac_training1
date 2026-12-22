@@ -2,6 +2,8 @@
 <SubAppType Name="Uebung_273d" Comment="Zwei Servos an Output_Q1/Q2 per Joystick (2 AUX-N-Achsen, analog, Rueckkehr auf 50 %)">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Anzeige: F_WORD_TO_UDINT + Q_NumericValue ersetzt durch MyLib::sys::WORD_TO_Q_NumericValue">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Zwei Joystick-Achsen (AuxFunction2_Servo/_Servo2), zwei Servos an Q1 und Q2">
 	</VersionInfo>
 	<CompilerInfo packageName="Uebungen">
@@ -33,12 +35,9 @@
 			<Parameter Name="PULSE_MIN" Value="T#500us"/>
 			<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 		</FB>
-		<FB Name="ToUDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="-4100" y="3000">
-		</FB>
-		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue" x="-2000" y="2700">
-			<Parameter Name="QI" Value="TRUE"/>
+		<SubApp Name="AnzeigeServo" Type="MyLib::sys::WORD_TO_Q_NumericValue" x="-2000" y="2700">
 			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
-		</FB>
+		</SubApp>
 		<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="-4600" y="4500">
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="PARAMS" Value="">
@@ -57,32 +56,25 @@
 			<Parameter Name="PULSE_MIN" Value="T#500us"/>
 			<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 		</FB>
-		<FB Name="ToUDINT_2" Type="iec61131::conversion::F_WORD_TO_UDINT" x="-4100" y="7500">
-		</FB>
-		<FB Name="AnzeigeServo_2" Type="isobus::UT::Q::Q_NumericValue" x="-2000" y="7200">
-			<Parameter Name="QI" Value="TRUE"/>
+		<SubApp Name="AnzeigeServo_2" Type="MyLib::sys::WORD_TO_Q_NumericValue" x="-2000" y="7200">
 			<Parameter Name="u16ObjId" Value="NumberVariable_Servo2"/>
-		</FB>
+		</SubApp>
 		<Comment Comment="Zwei Achsen: AuxFunction2_Servo -&gt; Servo an Q1, AuxFunction2_Servo2 -&gt; Servo an Q2.&#10;Je Achse eigene Pruefung (Mitte bei Fehler) und eigene Anzeige." x="-3600" y="100" width="2700" height="1000"/>
 		<EventConnections>
 			<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ" dx1="100" dx2="66.67" dy="886.67"/>
 			<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="100"/>
-			<Connection Source="MitteBeiFehler.CNF" Destination="ToUDINT.REQ" dx1="100" dx2="66.67" dy="886.67"/>
-			<Connection Source="ToUDINT.CNF" Destination="AnzeigeServo.REQ" dx1="540"/>
+			<Connection Source="MitteBeiFehler.CNF" Destination="AnzeigeServo.REQ"/>
 			<Connection Source="Joystick_2.IND" Destination="MitteBeiFehler_2.REQ"/>
 			<Connection Source="MitteBeiFehler_2.CNF" Destination="ServoQ2.REQ"/>
-			<Connection Source="MitteBeiFehler_2.CNF" Destination="ToUDINT_2.REQ"/>
-			<Connection Source="ToUDINT_2.CNF" Destination="AnzeigeServo_2.REQ"/>
+			<Connection Source="MitteBeiFehler_2.CNF" Destination="AnzeigeServo_2.REQ"/>
 		</EventConnections>
 		<DataConnections>
 			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN" dx1="66.67" dx2="100" dy="426.67"/>
 			<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="66.67"/>
-			<Connection Source="MitteBeiFehler.OUT" Destination="ToUDINT.IN" dx1="66.67" dx2="100" dy="640"/>
-			<Connection Source="ToUDINT.OUT" Destination="AnzeigeServo.u32NewValue" dx1="540"/>
+			<Connection Source="MitteBeiFehler.OUT" Destination="AnzeigeServo.IN"/>
 			<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN"/>
 			<Connection Source="MitteBeiFehler_2.OUT" Destination="ServoQ2.OUT"/>
-			<Connection Source="MitteBeiFehler_2.OUT" Destination="ToUDINT_2.IN"/>
-			<Connection Source="ToUDINT_2.OUT" Destination="AnzeigeServo_2.u32NewValue"/>
+			<Connection Source="MitteBeiFehler_2.OUT" Destination="AnzeigeServo_2.IN"/>
 		</DataConnections>
 	</SubAppNetwork>
 	<Attribute Name="Documentation" Type="CDATA"><![CDATA[<h1>Zwei Servos per Joystick (2 AUX-N-Achsen, analog)</h1>

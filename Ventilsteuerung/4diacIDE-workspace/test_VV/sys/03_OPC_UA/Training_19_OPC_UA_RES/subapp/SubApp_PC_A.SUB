@@ -2,6 +2,8 @@
 <SubAppType Name="SubApp_PC_A" Comment="Geraet A: AUX-N-Joystick, Pruefung, Anzeige am VT, PUBLISH der Stellung">
 	<Identification Standard="61499-2" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Anzeige: AW_TO_AUDI + Q_NumericValue_AUDI ersetzt durch MyLib::sys::AW_TO_Q_NumericValue">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-12-22" Remarks="Uebung 273 verteilt: Joystick auf PC_A, Servo auf PC_B, dazwischen OPC UA">
 	</VersionInfo>
 	<CompilerInfo packageName="subapp::Training_19_OPC_UA_RES">
@@ -24,19 +26,15 @@
 			<Parameter Name="QI" Value="TRUE"/>
 			<Parameter Name="ID" Value="T19_SERVO_WRITE"/>
 		</FB>
-		<FB Name="ToAUDI" Type="adapter::conversion::unidirectional::AW_TO_AUDI" x="-5800" y="2600">
-		</FB>
-		<FB Name="AnzeigeServo" Type="isobus::UT::Q::Q_NumericValue_AUDI" x="-3800" y="2200">
-			<Parameter Name="QI" Value="TRUE"/>
+		<SubApp Name="AnzeigeServo" Type="MyLib::sys::AW_TO_Q_NumericValue" x="-3800" y="2200">
 			<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
-		</FB>
+		</SubApp>
 		<Comment Comment="Wie Uebung 273, aber der Servo haengt an Geraet B.&#10;Die gepruefte Stellung (0..0xFAFF) liegt als OPC-UA-Knoten&#10;/Objects/T19/Servo auf diesem Geraet, B abonniert ihn." x="-5200" y="-100" width="2700" height="800"/>
 		<AdapterConnections>
 			<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
 			<Connection Source="MitteBeiFehler.OUT" Destination="AW_SPLIT_2a.IN"/>
 			<Connection Source="AW_SPLIT_2a.OUT1" Destination="ServoPublish.IN"/>
-			<Connection Source="AW_SPLIT_2a.OUT2" Destination="ToAUDI.AW_IN"/>
-			<Connection Source="ToAUDI.AUDI_OUT" Destination="AnzeigeServo.u32NewValue"/>
+			<Connection Source="AW_SPLIT_2a.OUT2" Destination="AnzeigeServo.IN"/>
 		</AdapterConnections>
 	</SubAppNetwork>
 </SubAppType>
