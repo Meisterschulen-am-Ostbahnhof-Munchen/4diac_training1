@@ -24,48 +24,48 @@
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo"/>
 			</FB>
-			<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="3000" y="1200">
+			<SubApp Name="MitteBeiFehler" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="2600" y="1500">
 			</SubApp>
-			<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="7000" y="1200">
+			<FB Name="ServoQ1" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="5300" y="1800">
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="Output" Value="Output_Q1"/>
 				<Parameter Name="PULSE_MIN" Value="T#500us"/>
 				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 			</FB>
-			<SubApp Name="AnzeigeServo" Type="MyLib::sys::WORD_TO_Q_NumericValue" x="7000" y="2600">
+			<SubApp Name="AnzeigeServo" Type="MyLib::sys::WORD_TO_Q_NumericValue" x="5200" y="700">
 				<Parameter Name="u16ObjId" Value="NumberVariable_Servo"/>
 			</SubApp>
-			<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="1000" y="5700">
+			<FB Name="Joystick_2" Type="isobus::UT::io::Auxiliary::IN::Aux_Val1_IW" x="1100" y="3600">
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="u16ObjId" Value="AuxFunction2_Servo2"/>
 			</FB>
-			<SubApp Name="MitteBeiFehler_2" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="3000" y="5700">
+			<SubApp Name="MitteBeiFehler_2" Type="MyLib::sys::AuxAnalog_MitteBeiFehler" x="2500" y="3800">
 			</SubApp>
-			<FB Name="ServoQ2" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="7000" y="5700">
+			<FB Name="ServoQ2" Type="logiBUS::io::DO_SERVO::logiBUS_QW_SERVO" x="5300" y="4000">
 				<Parameter Name="QI" Value="TRUE"/>
 				<Parameter Name="Output" Value="Output_Q2"/>
 				<Parameter Name="PULSE_MIN" Value="T#500us"/>
 				<Parameter Name="PULSE_MAX" Value="T#2500us"/>
 			</FB>
-			<SubApp Name="AnzeigeServo_2" Type="MyLib::sys::WORD_TO_Q_NumericValue" x="7000" y="7100">
+			<SubApp Name="AnzeigeServo_2" Type="MyLib::sys::WORD_TO_Q_NumericValue" x="5300" y="3100">
 				<Parameter Name="u16ObjId" Value="NumberVariable_Servo2"/>
 			</SubApp>
 			<Comment Comment="Zwei Achsen: AuxFunction2_Servo -&gt; ServoQ1, AuxFunction2_Servo2 -&gt; ServoQ2 (beide auf PC_B gemappt).&#10;In den Ressourcen ersetzen je Achse ein PUBLISH (PC_A) und ein SUBSCRIBE (PC_B) die Verbindung ueber die Geraetegrenze." x="1000" y="-200" width="4000" height="900"/>
 			<EventConnections>
-				<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ"/>
-				<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ"/>
-				<Connection Source="MitteBeiFehler.CNF" Destination="AnzeigeServo.REQ"/>
-				<Connection Source="Joystick_2.IND" Destination="MitteBeiFehler_2.REQ"/>
-				<Connection Source="MitteBeiFehler_2.CNF" Destination="ServoQ2.REQ"/>
-				<Connection Source="MitteBeiFehler_2.CNF" Destination="AnzeigeServo_2.REQ"/>
+				<Connection Source="Joystick.IND" Destination="MitteBeiFehler.REQ" dx1="600"/>
+				<Connection Source="MitteBeiFehler.CNF" Destination="ServoQ1.REQ" dx1="880"/>
+				<Connection Source="MitteBeiFehler.CNF" Destination="AnzeigeServo.REQ" dx1="93.33"/>
+				<Connection Source="Joystick_2.IND" Destination="MitteBeiFehler_2.REQ" dx1="420"/>
+				<Connection Source="MitteBeiFehler_2.CNF" Destination="ServoQ2.REQ" dx1="1033.33"/>
+				<Connection Source="MitteBeiFehler_2.CNF" Destination="AnzeigeServo_2.REQ" dx1="146.67"/>
 			</EventConnections>
 			<DataConnections>
-				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN"/>
-				<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT"/>
-				<Connection Source="MitteBeiFehler.OUT" Destination="AnzeigeServo.IN"/>
-				<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN"/>
-				<Connection Source="MitteBeiFehler_2.OUT" Destination="ServoQ2.OUT"/>
-				<Connection Source="MitteBeiFehler_2.OUT" Destination="AnzeigeServo_2.IN"/>
+				<Connection Source="Joystick.IN" Destination="MitteBeiFehler.IN" dx1="600"/>
+				<Connection Source="MitteBeiFehler.OUT" Destination="ServoQ1.OUT" dx1="446.67"/>
+				<Connection Source="MitteBeiFehler.OUT" Destination="AnzeigeServo.IN" dx1="1113.33"/>
+				<Connection Source="Joystick_2.IN" Destination="MitteBeiFehler_2.IN" dx1="420"/>
+				<Connection Source="MitteBeiFehler_2.OUT" Destination="ServoQ2.OUT" dx1="626.67"/>
+				<Connection Source="MitteBeiFehler_2.OUT" Destination="AnzeigeServo_2.IN" dx1="400"/>
 			</DataConnections>
 		</SubAppNetwork>
 	</Application>
@@ -107,7 +107,7 @@
 				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="2300" y="200">
 					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
 				</FB>
-				<FB Name="SUBSCRIBE_SERVO" Type="iec61499::net::SUBSCRIBE_1" x="2800" y="700">
+				<FB Name="SUBSCRIBE_SERVO" Type="iec61499::net::SUBSCRIBE_1" x="3300" y="2000">
 					<Parameter Name="QI" Value="TRUE"/>
 					<Parameter Name="ID" Value="T20_SERVO1_REMOTE_SUBSCRIBE"/>
 				</FB>
@@ -116,13 +116,13 @@
 					<Parameter Name="ID" Value="T20_SERVO2_REMOTE_SUBSCRIBE"/>
 				</FB>
 				<EventConnections>
-					<Connection Source="START.COLD" Destination="E_TRIG.REQ"/>
+					<Connection Source="START.COLD" Destination="E_TRIG.REQ" dx1="746.67"/>
 					<Connection Source="SUBSCRIBE_SERVO.IND" Destination="App_OPC_UA_RES20c.ServoQ1.REQ"/>
-					<Connection Source="SUBSCRIBE_SERVO_2.IND" Destination="App_OPC_UA_RES20c.ServoQ2.REQ"/>
+					<Connection Source="SUBSCRIBE_SERVO_2.IND" Destination="App_OPC_UA_RES20c.ServoQ2.REQ" dx1="1700"/>
 				</EventConnections>
 				<DataConnections>
 					<Connection Source="SUBSCRIBE_SERVO.RD_1" Destination="App_OPC_UA_RES20c.ServoQ1.OUT"/>
-					<Connection Source="SUBSCRIBE_SERVO_2.RD_1" Destination="App_OPC_UA_RES20c.ServoQ2.OUT"/>
+					<Connection Source="SUBSCRIBE_SERVO_2.RD_1" Destination="App_OPC_UA_RES20c.ServoQ2.OUT" dx1="1700"/>
 				</DataConnections>
 			</FBNetwork>
 		</Resource>
