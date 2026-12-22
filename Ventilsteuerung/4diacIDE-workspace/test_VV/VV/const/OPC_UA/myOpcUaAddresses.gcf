@@ -2,6 +2,8 @@
 <GlobalConstants Name="myOpcUaAddresses" Comment="Global constants">
 	<Identification Standard="61499-1" Description="Copyright (c) 2026 Meisterschulen am Ostbahnhof  &#10; &#10;This program and the accompanying materials are made  &#10;available under the terms of the Eclipse Public License 2.0  &#10;which is available at https://www.eclipse.org/legal/epl-2.0/  &#10; &#10;SPDX-License-Identifier: EPL-2.0">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-22" Remarks="T19: Servo per Joystick (AUX-N) ueber OPC UA">
+	</VersionInfo>
 	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.0" Author="Franz Höpfinger" Date="2026-09-02">
 	</VersionInfo>
 	<CompilerInfo packageName="VV::const::OPC_UA">
@@ -140,6 +142,10 @@
 		<VarDeclaration Name="T18_VAR_DELETE" Type="WSTRING" Comment="T18: Variable loeschen" InitialValue="CONCAT(&quot;opc_ua[DELETE_VARIABLE;&quot;, T18_VAR_BROWSE, &quot;]&quot;)"/>
 		<VarDeclaration Name="T18_OBJ_DELETE" Type="WSTRING" Comment="T18: Objekt loeschen" InitialValue="CONCAT(&quot;opc_ua[DELETE_OBJECT;&quot;, T18_OBJ_BROWSE, &quot;]&quot;)"/>
 		<VarDeclaration Name="T18_VAR_CLIENT_READ" Type="WSTRING" Comment="T18: PC_A liest die Variable per CLIENT" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T18_VAR_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T19_SERVO_BROWSE" Type="WSTRING" Comment="T19: Knoten Servo-Stellung" InitialValue="&quot;/Objects/T19/Servo&quot;"/>
+		<VarDeclaration Name="T19_SERVO_ID" Type="WSTRING" InitialValue="&quot;1:s=T19_Servo&quot;"/>
+		<VarDeclaration Name="T19_SERVO_WRITE" Type="WSTRING" Comment="T19: PC_A legt Servo lokal an (PUBLISH)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T19_SERVO_BROWSE, T19_SERVO_ID)"/>
+		<VarDeclaration Name="T19_SERVO_REMOTE_SUBSCRIBE" Type="WSTRING" Comment="T19: PC_B abonniert Servo auf PC_A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T19_SERVO_BROWSE, T19_SERVO_ID, PC_A_HOST, OPC_PORT)"/>
 	</GlobalConstants>
 	<OriginalSource><![CDATA[PACKAGE VV::const::OPC_UA;
 
@@ -302,6 +308,14 @@ GLOBALCONSTANTS myOpcUaAddresses
 		T18_VAR_DELETE : WSTRING := CONCAT("opc_ua[DELETE_VARIABLE;", T18_VAR_BROWSE, "]"); // T18: Variable loeschen
 		T18_OBJ_DELETE : WSTRING := CONCAT("opc_ua[DELETE_OBJECT;", T18_OBJ_BROWSE, "]"); // T18: Objekt loeschen
 		T18_VAR_CLIENT_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T18_VAR_BROWSE, "", PC_B_HOST, OPC_PORT); // T18: PC_A liest die Variable per CLIENT
+
+		(*
+		 * T19 - Training_19 - Servo per Joystick (AUX-N): PC_A PUBLISH Stellung (WORD), PC_B SUBSCRIBE -> Servo.
+		 *)
+		T19_SERVO_BROWSE : WSTRING := "/Objects/T19/Servo"; // T19: Knoten Servo-Stellung
+		T19_SERVO_ID : WSTRING := "1:s=T19_Servo";
+		T19_SERVO_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T19_SERVO_BROWSE, T19_SERVO_ID); // T19: PC_A legt Servo lokal an (PUBLISH)
+		T19_SERVO_REMOTE_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T19_SERVO_BROWSE, T19_SERVO_ID, PC_A_HOST, OPC_PORT); // T19: PC_B abonniert Servo auf PC_A
 	END_VAR
 END_GLOBALCONSTANTS
 ]]></OriginalSource>

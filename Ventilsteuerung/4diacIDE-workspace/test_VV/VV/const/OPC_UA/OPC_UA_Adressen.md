@@ -58,6 +58,11 @@ Zusammengehörige Aktionen (siehe 4diac-Doku `opcua.adoc`):
 - `T18_*` (CREATE/DELETE von Objekt und Variable) hat keine Function in der Lib. Die IDs
   werden per `CONCAT` aus `T18_*_BROWSE` gebaut, damit der Pfad nur einmal dasteht.
 
+- `T19_*` (Servo per Joystick, verteilt): `T19_SERVO_WRITE` legt auf PC_A den Knoten
+  `/Objects/T19/Servo` an (`AW_PUBLISH_1`), PC_B abonniert ihn mit
+  `T19_SERVO_REMOTE_SUBSCRIBE` (`AW_SUBSCRIBE_1`). Details in
+  `ISO-DesignerProjects/Workspace_Servo/SERVO_JOYSTICK_KONZEPT.md`.
+
 ## Hinweise
 
 - `Comment=` in der GCF kurz halten, sonst schneidet der Resave der IDE lange

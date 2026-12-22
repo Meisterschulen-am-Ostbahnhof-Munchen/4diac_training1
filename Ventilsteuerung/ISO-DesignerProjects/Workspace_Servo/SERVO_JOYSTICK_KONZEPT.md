@@ -149,6 +149,41 @@ Das muss am Gerät geprüft werden.
 5. Am VT im AUX-Zuweisungsdialog die Joystick-Achse auf „Servo“ legen.
 6. Joystick bewegen: Servo, Prozentanzeige und Balken folgen. Loslassen ergibt 50 %.
 
+## Verteilte Variante (test_VV, Training_19)
+
+Dieselbe Übung auf zwei Stationen: Der Joystick hängt am ISOBUS von **Station A**, der
+Servo an Q1 von **Station B**. Dazwischen läuft OPC UA (Muster wie Training_13: lokal
+PUBLISH, remote SUBSCRIBE).
+
+```
+Station A (PC_A, VT + Joystick)
+Aux_Val1_IWA ─AW─► AuxAnalog_MitteBeiFehler_AX ─AW─► AW_SPLIT_2
+                                                      OUT1 ──► AW_PUBLISH_1 (T19_SERVO_WRITE, Knoten /Objects/T19/Servo)
+                                                      OUT2 ──► AW_TO_AUDI ──► Q_NumericValue_AUDI (NumberVariable_Servo)
+                                   │
+                                OPC UA (SUBSCRIBE)
+                                   ▼
+Station B (PC_B)
+AW_SUBSCRIBE_1 (T19_SERVO_REMOTE_SUBSCRIBE) ─AW─► logiBUS_QWA_SERVO (Output_Q1, 0,5..2,5 ms)
+```
+
+- System: `test_VV/sys/03_OPC_UA/Training_19_OPC_UA_RES/test_Training_19_OPC_UA.sys`,
+  SubApps `SubApp_PC_A`/`SubApp_PC_B` daneben in `subapp/`.
+- OPC-UA-IDs `T19_*` in `test_VV/VV/const/OPC_UA/myOpcUaAddresses.gcf`. Stationen wie bei
+  allen Trainings über `PC_A`/`PC_B`.
+- VT-Konstanten in `test_VV/Uebungen/const/UT/Servo/`, erzeugt mit `RunSkript_Workspace_Servo_VV`.
+- Die Prüfung auf gültige Werte passiert auf Station A, vor dem Senden. Über OPC UA
+  geht also nur 0..0xFAFF.
+- Nur bewährte Bausteine aus `net_adapter`, kein ELF-Neubau.
+
+Ablauf: Pool auf **Station A** hochladen (siehe oben), beide Stationen aus der IDE
+deployen (`App_OPC_UA_RES19`), Joystick am VT von Station A zuweisen.
+
+Offen: Bricht die OPC-UA-Verbindung ab, bleibt der Servo auf der letzten Stellung
+stehen. Ein Timeout auf Station B geht nicht einfach über „kein neuer Wert“: Die
+Subscription meldet nur Änderungen, und bei ruhendem Joystick ändert sich nichts.
+Dafür bräuchte es einen Lebenszeichen-Zähler von A nach B (Folgeübung).
+
 ## Erweiterungen (Folgeübungen)
 
 - **273b**: Timeout-Überwachung (`E_DELAY` neu starten bei jedem `IND`, Ablauf → Mitte)
