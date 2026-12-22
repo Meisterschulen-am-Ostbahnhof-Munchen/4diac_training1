@@ -9,104 +9,137 @@
 	<GlobalConstants>
 		<VarDeclaration Name="PC_A" Type="WSTRING" Comment="Station A (MGR_ID) - einzige Stelle" InitialValue="logiBUS::stations::Computers::C_11"/>
 		<VarDeclaration Name="PC_B" Type="WSTRING" Comment="Station B (MGR_ID) - einzige Stelle" InitialValue="logiBUS::stations::Computers::C_12"/>
-		<VarDeclaration Name="PC_A_OPC" Type="WSTRING" Comment="OPC-UA-Endpunkt Station A" InitialValue="MyLib_OPC::F_MGR_TO_OPC(PC_A)"/>
-		<VarDeclaration Name="PC_B_OPC" Type="WSTRING" Comment="OPC-UA-Endpunkt Station B" InitialValue="MyLib_OPC::F_MGR_TO_OPC(PC_B)"/>
-		<VarDeclaration Name="Q1_NODE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="&quot;/Objects/DigitalOutput/Q1,1:s=Output_Q1&quot;"/>
-		<VarDeclaration Name="Q1_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, Q1_NODE)"/>
-		<VarDeclaration Name="Q1_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, Q1_NODE)"/>
-		<VarDeclaration Name="FF1_TRIGGER_NODE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/ToggleFF/FF1_Trigger&quot;"/>
-		<VarDeclaration Name="FF1_TRIGGER_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;CREATE_METHOD&quot;, FF1_TRIGGER_NODE)"/>
-		<VarDeclaration Name="FF1_TRIGGER_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;CALL_METHOD&quot;, PC_B_OPC, FF1_TRIGGER_NODE)"/>
-		<VarDeclaration Name="FF1_STATE_NODE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/ToggleFF/FF1_State,1:s=FF1_State&quot;"/>
-		<VarDeclaration Name="FF1_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, FF1_STATE_NODE)"/>
-		<VarDeclaration Name="FF1_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_A_OPC, FF1_STATE_NODE)"/>
-		<VarDeclaration Name="SR1_SET_NODE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR1_Set&quot;"/>
-		<VarDeclaration Name="SR1_SET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;CREATE_METHOD&quot;, SR1_SET_NODE)"/>
-		<VarDeclaration Name="SR1_SET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;CALL_METHOD&quot;, PC_B_OPC, SR1_SET_NODE)"/>
-		<VarDeclaration Name="SR1_RESET_NODE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR1_Reset&quot;"/>
-		<VarDeclaration Name="SR1_RESET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;CREATE_METHOD&quot;, SR1_RESET_NODE)"/>
-		<VarDeclaration Name="SR1_RESET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;CALL_METHOD&quot;, PC_B_OPC, SR1_RESET_NODE)"/>
-		<VarDeclaration Name="SR1_TOGGLE_NODE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR1_Toggle&quot;"/>
-		<VarDeclaration Name="SR1_TOGGLE_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;CREATE_METHOD&quot;, SR1_TOGGLE_NODE)"/>
-		<VarDeclaration Name="SR1_TOGGLE_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;CALL_METHOD&quot;, PC_B_OPC, SR1_TOGGLE_NODE)"/>
-		<VarDeclaration Name="SR1_STATE_NODE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/SRFlipflop/SR1_State,1:s=SR1_State&quot;"/>
-		<VarDeclaration Name="SR1_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SR1_STATE_NODE)"/>
-		<VarDeclaration Name="SR1_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_A_OPC, SR1_STATE_NODE)"/>
-		<VarDeclaration Name="SR2_SET_NODE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR2_Set&quot;"/>
-		<VarDeclaration Name="SR2_SET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;CREATE_METHOD&quot;, SR2_SET_NODE)"/>
-		<VarDeclaration Name="SR2_SET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;CALL_METHOD&quot;, PC_B_OPC, SR2_SET_NODE)"/>
-		<VarDeclaration Name="SR2_RESET_NODE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR2_Reset&quot;"/>
-		<VarDeclaration Name="SR2_RESET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;CREATE_METHOD&quot;, SR2_RESET_NODE)"/>
-		<VarDeclaration Name="SR2_RESET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;CALL_METHOD&quot;, PC_B_OPC, SR2_RESET_NODE)"/>
-		<VarDeclaration Name="SR2_STATE_NODE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/SRFlipflop/SR2_State,1:s=SR2_State&quot;"/>
-		<VarDeclaration Name="SR2_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SR2_STATE_NODE)"/>
-		<VarDeclaration Name="SR2_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_A_OPC, SR2_STATE_NODE)"/>
-		<VarDeclaration Name="SW1_UP_NODE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="&quot;/Objects/Switch1/Up,1:s=Switch1_Up&quot;"/>
-		<VarDeclaration Name="SW1_UP_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SW1_UP_NODE)"/>
-		<VarDeclaration Name="SW1_UP_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, SW1_UP_NODE)"/>
-		<VarDeclaration Name="SW1_DOWN_NODE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="&quot;/Objects/Switch1/Down,1:s=Switch1_Down&quot;"/>
-		<VarDeclaration Name="SW1_DOWN_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SW1_DOWN_NODE)"/>
-		<VarDeclaration Name="SW1_DOWN_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, SW1_DOWN_NODE)"/>
-		<VarDeclaration Name="SW1_UP_STATE_NODE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/Switch1/UpState,1:s=Switch1_UpState&quot;"/>
-		<VarDeclaration Name="SW1_UP_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SW1_UP_STATE_NODE)"/>
-		<VarDeclaration Name="SW1_UP_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_A_OPC, SW1_UP_STATE_NODE)"/>
-		<VarDeclaration Name="SW1_DOWN_STATE_NODE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/Switch1/DownState,1:s=Switch1_DownState&quot;"/>
-		<VarDeclaration Name="SW1_DOWN_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SW1_DOWN_STATE_NODE)"/>
-		<VarDeclaration Name="SW1_DOWN_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_A_OPC, SW1_DOWN_STATE_NODE)"/>
-		<VarDeclaration Name="SW2_PRESS_NODE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="&quot;/Objects/Switch2/Up,1:s=Switch2_Up;/Objects/Switch2/Down,1:s=Switch2_Down&quot;"/>
-		<VarDeclaration Name="SW2_PRESS_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SW2_PRESS_NODE)"/>
-		<VarDeclaration Name="SW2_PRESS_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, SW2_PRESS_NODE)"/>
-		<VarDeclaration Name="SW2_STATE_NODE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/Switch2/UpState,1:s=Switch2_UpState;/Objects/Switch2/DownState,1:s=Switch2_DownState&quot;"/>
-		<VarDeclaration Name="SW2_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, SW2_STATE_NODE)"/>
-		<VarDeclaration Name="SW2_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_A_OPC, SW2_STATE_NODE)"/>
-		<VarDeclaration Name="T13_FLIP_NODE" Type="WSTRING" Comment="T13: Knoten Flip" InitialValue="&quot;/Objects/T13/Flip,1:s=T13_Flip&quot;"/>
-		<VarDeclaration Name="T13_FLOP_NODE" Type="WSTRING" Comment="T13: Knoten Flop" InitialValue="&quot;/Objects/T13/Flop,1:s=T13_Flop&quot;"/>
-		<VarDeclaration Name="T13_FLIP_READ" Type="WSTRING" Comment="T13: Flip lokal lesen (SUBSCRIBE)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, T13_FLIP_NODE)"/>
-		<VarDeclaration Name="T13_FLOP_WRITE" Type="WSTRING" Comment="T13: Flop lokal schreiben (PUBLISH)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, T13_FLOP_NODE)"/>
-		<VarDeclaration Name="T13_FLIP_REMOTE_WRITE" Type="WSTRING" Comment="T13: PC_A schreibt Flip auf PC_B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, T13_FLIP_NODE)"/>
-		<VarDeclaration Name="T13_FLOP_REMOTE_SUBSCRIBE" Type="WSTRING" Comment="T13: PC_A abonniert Flop auf PC_B" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;SUBSCRIBE&quot;, PC_B_OPC, T13_FLOP_NODE)"/>
-		<VarDeclaration Name="T14_NUM1_NODE" Type="WSTRING" Comment="T14: Knoten Num1" InitialValue="&quot;/Objects/T14/Num1,1:s=T14_Num1&quot;"/>
-		<VarDeclaration Name="T14_NUM2_NODE" Type="WSTRING" Comment="T14: Knoten Num2" InitialValue="&quot;/Objects/T14/Num2,1:s=T14_Num2&quot;"/>
-		<VarDeclaration Name="T14_RESULT_NODE" Type="WSTRING" Comment="T14: Knoten Result" InitialValue="&quot;/Objects/T14/Result,1:s=T14_Result&quot;"/>
-		<VarDeclaration Name="T14_NUM1_READ" Type="WSTRING" Comment="T14: Num1 lokal lesen" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, T14_NUM1_NODE)"/>
-		<VarDeclaration Name="T14_NUM2_READ" Type="WSTRING" Comment="T14: Num2 lokal lesen" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, T14_NUM2_NODE)"/>
-		<VarDeclaration Name="T14_RESULT_WRITE" Type="WSTRING" Comment="T14: Result lokal schreiben" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, T14_RESULT_NODE)"/>
-		<VarDeclaration Name="T15_ADD_NODE" Type="WSTRING" Comment="T15: Knoten AddValues" InitialValue="&quot;/Objects/T15/AddValues&quot;"/>
-		<VarDeclaration Name="T15_ADD_METHOD" Type="WSTRING" Comment="T15: Methode AddValues anlegen (SERVER_1_2)" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;CREATE_METHOD&quot;, T15_ADD_NODE)"/>
-		<VarDeclaration Name="T15_ADD_CALL" Type="WSTRING" Comment="T15: AddValues aufrufen (CLIENT_2_1)" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;CALL_METHOD&quot;, PC_B_OPC, T15_ADD_NODE)"/>
-		<VarDeclaration Name="T16_INC_NODE" Type="WSTRING" Comment="T16: Knoten Increment" InitialValue="&quot;/Objects/T16/Increment,1:s=T16_Increment&quot;"/>
-		<VarDeclaration Name="T16_INCD_NODE" Type="WSTRING" Comment="T16: Knoten Incremented" InitialValue="&quot;/Objects/T16/Incremented,1:s=T16_Incremented&quot;"/>
-		<VarDeclaration Name="T16_INC_READ" Type="WSTRING" Comment="T16: Increment lokal lesen" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, T16_INC_NODE)"/>
-		<VarDeclaration Name="T16_INCD_WRITE" Type="WSTRING" Comment="T16: Incremented lokal schreiben" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, T16_INCD_NODE)"/>
-		<VarDeclaration Name="T16_INC_CLIENT_WRITE" Type="WSTRING" Comment="T16: Increment per CLIENT schreiben" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, T16_INC_NODE)"/>
-		<VarDeclaration Name="T16_INCD_CLIENT_READ" Type="WSTRING" Comment="T16: Incremented per CLIENT lesen" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;READ&quot;, PC_B_OPC, T16_INCD_NODE)"/>
-		<VarDeclaration Name="T16B_INC_NODE" Type="WSTRING" Comment="T16B: Knoten Increment" InitialValue="&quot;/Objects/T16B/Increment,1:s=T16B_Increment&quot;"/>
-		<VarDeclaration Name="T16B_INCD_NODE" Type="WSTRING" Comment="T16B: Knoten Incremented" InitialValue="&quot;/Objects/T16B/Incremented,1:s=T16B_Incremented&quot;"/>
-		<VarDeclaration Name="T16B_INC_READ" Type="WSTRING" Comment="T16B: Increment lokal lesen" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, T16B_INC_NODE)"/>
-		<VarDeclaration Name="T16B_INCD_WRITE" Type="WSTRING" Comment="T16B: Incremented lokal schreiben" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, T16B_INCD_NODE)"/>
-		<VarDeclaration Name="T16B_INC_CLIENT_WRITE" Type="WSTRING" Comment="T16B: Increment per CLIENT schreiben" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, T16B_INC_NODE)"/>
-		<VarDeclaration Name="T16B_INCD_CLIENT_READ" Type="WSTRING" Comment="T16B: Incremented per CLIENT lesen" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;READ&quot;, PC_B_OPC, T16B_INCD_NODE)"/>
-		<VarDeclaration Name="T16B_INCD_SUBSCRIBE" Type="WSTRING" Comment="T16B: Incremented abonnieren (Ausloeser fuer Lesen)" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;SUBSCRIBE&quot;, PC_B_OPC, T16B_INCD_NODE)"/>
-		<VarDeclaration Name="T17_INC_NODE" Type="WSTRING" Comment="T17: Knoten Increment" InitialValue="&quot;/Objects/T17/Increment,1:s=T17_Increment&quot;"/>
-		<VarDeclaration Name="T17_INCD_NODE" Type="WSTRING" Comment="T17: Knoten Incremented" InitialValue="&quot;/Objects/T17/Incremented,1:s=T17_Incremented&quot;"/>
-		<VarDeclaration Name="T17_INC_READ" Type="WSTRING" Comment="T17: Increment lokal lesen" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, T17_INC_NODE)"/>
-		<VarDeclaration Name="T17_INCD_WRITE" Type="WSTRING" Comment="T17: Incremented lokal schreiben" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, T17_INCD_NODE)"/>
-		<VarDeclaration Name="T17_INC_CLIENT_WRITE" Type="WSTRING" Comment="T17: Increment per CLIENT schreiben" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, T17_INC_NODE)"/>
-		<VarDeclaration Name="T17_INCD_CLIENT_READ" Type="WSTRING" Comment="T17: Incremented per CLIENT lesen" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;READ&quot;, PC_B_OPC, T17_INCD_NODE)"/>
-		<VarDeclaration Name="T17_INCD_SUBSCRIBE" Type="WSTRING" Comment="T17: Incremented abonnieren (SUBSCRIBE mit Endpunkt)" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;SUBSCRIBE&quot;, PC_B_OPC, T17_INCD_NODE)"/>
-		<VarDeclaration Name="T17B_INC_NODE" Type="WSTRING" Comment="T17B: Knoten Increment" InitialValue="&quot;/Objects/T17B/Increment,1:s=T17B_Increment&quot;"/>
-		<VarDeclaration Name="T17B_INCD_NODE" Type="WSTRING" Comment="T17B: Knoten Incremented" InitialValue="&quot;/Objects/T17B/Incremented,1:s=T17B_Incremented&quot;"/>
-		<VarDeclaration Name="T17B_INC_READ" Type="WSTRING" Comment="T17B: Increment lokal lesen" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;READ&quot;, T17B_INC_NODE)"/>
-		<VarDeclaration Name="T17B_INCD_WRITE" Type="WSTRING" Comment="T17B: Incremented lokal schreiben" InitialValue="MyLib_OPC::F_OPC_LOCAL(&quot;WRITE&quot;, T17B_INCD_NODE)"/>
-		<VarDeclaration Name="T17B_INC_CLIENT_WRITE" Type="WSTRING" Comment="T17B: Increment per CLIENT schreiben" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;WRITE&quot;, PC_B_OPC, T17B_INC_NODE)"/>
-		<VarDeclaration Name="T17B_INCD_CLIENT_READ" Type="WSTRING" Comment="T17B: Incremented per CLIENT lesen" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;READ&quot;, PC_B_OPC, T17B_INCD_NODE)"/>
-		<VarDeclaration Name="T17B_INCD_SUBSCRIBE" Type="WSTRING" Comment="T17B: Incremented abonnieren (SUBSCRIBE mit Endpunkt)" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;SUBSCRIBE&quot;, PC_B_OPC, T17B_INCD_NODE)"/>
-		<VarDeclaration Name="T18_OBJ_CREATE" Type="WSTRING" Comment="T18: Objekt anlegen (Typ BaseObjectType i=58)" InitialValue="&quot;opc_ua[CREATE_OBJECT;,i=58;/Objects/1:T18_MyObject]&quot;"/>
-		<VarDeclaration Name="T18_VAR_CREATE" Type="WSTRING" Comment="T18: Variable anlegen (BaseDataVariableType, Int32)" InitialValue="&quot;opc_ua[CREATE_VARIABLE;,i=63;,i=6;/Objects/1:T18_MyVariable]&quot;"/>
-		<VarDeclaration Name="T18_VAR_DELETE" Type="WSTRING" Comment="T18: Variable loeschen" InitialValue="&quot;opc_ua[DELETE_VARIABLE;/Objects/1:T18_MyVariable]&quot;"/>
-		<VarDeclaration Name="T18_OBJ_DELETE" Type="WSTRING" Comment="T18: Objekt loeschen" InitialValue="&quot;opc_ua[DELETE_OBJECT;/Objects/1:T18_MyObject]&quot;"/>
-		<VarDeclaration Name="T18_VAR_NODE" Type="WSTRING" Comment="T18: Knoten der angelegten Variable" InitialValue="&quot;/Objects/1:T18_MyVariable&quot;"/>
-		<VarDeclaration Name="T18_VAR_CLIENT_READ" Type="WSTRING" Comment="T18: PC_A liest die Variable per CLIENT" InitialValue="MyLib_OPC::F_OPC_REMOTE(&quot;READ&quot;, PC_B_OPC, T18_VAR_NODE)"/>
+		<VarDeclaration Name="OPC_PORT" Type="UINT" Comment="OPC-UA-Port aller Stationen" InitialValue="4840"/>
+		<VarDeclaration Name="PC_A_HOST" Type="WSTRING" Comment="OPC-UA-Host aus MGR_ID PC_A" InitialValue="eclipse4diac::opcua::F_OpcUaHostFromMgrId(PC_A)"/>
+		<VarDeclaration Name="PC_B_HOST" Type="WSTRING" Comment="OPC-UA-Host aus MGR_ID PC_B" InitialValue="eclipse4diac::opcua::F_OpcUaHostFromMgrId(PC_B)"/>
+		<VarDeclaration Name="Q1_BROWSE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="&quot;/Objects/DigitalOutput/Q1&quot;"/>
+		<VarDeclaration Name="Q1_ID" Type="WSTRING" InitialValue="&quot;1:s=Output_Q1&quot;"/>
+		<VarDeclaration Name="Q1_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(Q1_BROWSE, Q1_ID)"/>
+		<VarDeclaration Name="Q1_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(Q1_BROWSE, Q1_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="FF1_TRIGGER_BROWSE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/ToggleFF/FF1_Trigger&quot;"/>
+		<VarDeclaration Name="FF1_TRIGGER_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateMethodId(FF1_TRIGGER_BROWSE, &quot;&quot;)"/>
+		<VarDeclaration Name="FF1_TRIGGER_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateCallMethodId(FF1_TRIGGER_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="FF1_STATE_BROWSE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/ToggleFF/FF1_State&quot;"/>
+		<VarDeclaration Name="FF1_STATE_ID" Type="WSTRING" InitialValue="&quot;1:s=FF1_State&quot;"/>
+		<VarDeclaration Name="FF1_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(FF1_STATE_BROWSE, FF1_STATE_ID)"/>
+		<VarDeclaration Name="FF1_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(FF1_STATE_BROWSE, FF1_STATE_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SR1_SET_BROWSE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR1_Set&quot;"/>
+		<VarDeclaration Name="SR1_SET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateMethodId(SR1_SET_BROWSE, &quot;&quot;)"/>
+		<VarDeclaration Name="SR1_SET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR1_SET_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SR1_RESET_BROWSE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR1_Reset&quot;"/>
+		<VarDeclaration Name="SR1_RESET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateMethodId(SR1_RESET_BROWSE, &quot;&quot;)"/>
+		<VarDeclaration Name="SR1_RESET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR1_RESET_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SR1_TOGGLE_BROWSE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR1_Toggle&quot;"/>
+		<VarDeclaration Name="SR1_TOGGLE_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateMethodId(SR1_TOGGLE_BROWSE, &quot;&quot;)"/>
+		<VarDeclaration Name="SR1_TOGGLE_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR1_TOGGLE_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SR1_STATE_BROWSE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/SRFlipflop/SR1_State&quot;"/>
+		<VarDeclaration Name="SR1_STATE_ID" Type="WSTRING" InitialValue="&quot;1:s=SR1_State&quot;"/>
+		<VarDeclaration Name="SR1_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SR1_STATE_BROWSE, SR1_STATE_ID)"/>
+		<VarDeclaration Name="SR1_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SR1_STATE_BROWSE, SR1_STATE_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SR2_SET_BROWSE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR2_Set&quot;"/>
+		<VarDeclaration Name="SR2_SET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateMethodId(SR2_SET_BROWSE, &quot;&quot;)"/>
+		<VarDeclaration Name="SR2_SET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR2_SET_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SR2_RESET_BROWSE" Type="WSTRING" Comment="Methode auf Station B" InitialValue="&quot;/Objects/SRFlipflop/SR2_Reset&quot;"/>
+		<VarDeclaration Name="SR2_RESET_LOCAL_METHOD" Type="WSTRING" Comment="Station B: lokal (CREATE_METHOD)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateMethodId(SR2_RESET_BROWSE, &quot;&quot;)"/>
+		<VarDeclaration Name="SR2_RESET_REMOTE_CALL" Type="WSTRING" Comment="Station A: CALL_METHOD auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR2_RESET_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SR2_STATE_BROWSE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/SRFlipflop/SR2_State&quot;"/>
+		<VarDeclaration Name="SR2_STATE_ID" Type="WSTRING" InitialValue="&quot;1:s=SR2_State&quot;"/>
+		<VarDeclaration Name="SR2_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SR2_STATE_BROWSE, SR2_STATE_ID)"/>
+		<VarDeclaration Name="SR2_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SR2_STATE_BROWSE, SR2_STATE_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SW1_UP_BROWSE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="&quot;/Objects/Switch1/Up&quot;"/>
+		<VarDeclaration Name="SW1_UP_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch1_Up&quot;"/>
+		<VarDeclaration Name="SW1_UP_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_UP_BROWSE, SW1_UP_ID)"/>
+		<VarDeclaration Name="SW1_UP_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_UP_BROWSE, SW1_UP_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SW1_DOWN_BROWSE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="&quot;/Objects/Switch1/Down&quot;"/>
+		<VarDeclaration Name="SW1_DOWN_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch1_Down&quot;"/>
+		<VarDeclaration Name="SW1_DOWN_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_DOWN_BROWSE, SW1_DOWN_ID)"/>
+		<VarDeclaration Name="SW1_DOWN_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_DOWN_BROWSE, SW1_DOWN_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SW1_UP_STATE_BROWSE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/Switch1/UpState&quot;"/>
+		<VarDeclaration Name="SW1_UP_STATE_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch1_UpState&quot;"/>
+		<VarDeclaration Name="SW1_UP_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_UP_STATE_BROWSE, SW1_UP_STATE_ID)"/>
+		<VarDeclaration Name="SW1_UP_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_UP_STATE_BROWSE, SW1_UP_STATE_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SW1_DOWN_STATE_BROWSE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="&quot;/Objects/Switch1/DownState&quot;"/>
+		<VarDeclaration Name="SW1_DOWN_STATE_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch1_DownState&quot;"/>
+		<VarDeclaration Name="SW1_DOWN_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_DOWN_STATE_BROWSE, SW1_DOWN_STATE_ID)"/>
+		<VarDeclaration Name="SW1_DOWN_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_DOWN_STATE_BROWSE, SW1_DOWN_STATE_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SW2_UP_BROWSE" Type="WSTRING" InitialValue="&quot;/Objects/Switch2/Up&quot;"/>
+		<VarDeclaration Name="SW2_UP_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch2_Up&quot;"/>
+		<VarDeclaration Name="SW2_DOWN_BROWSE" Type="WSTRING" InitialValue="&quot;/Objects/Switch2/Down&quot;"/>
+		<VarDeclaration Name="SW2_DOWN_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch2_Down&quot;"/>
+		<VarDeclaration Name="SW2_PRESS_BROWSE" Type="WSTRING" Comment="Knoten auf Station B" InitialValue="SW2_UP_BROWSE"/>
+		<VarDeclaration Name="SW2_PRESS_ID" Type="WSTRING" Comment="Weitere Paare im ID-Teil, bis opcua mehrere Paare kann" InitialValue="CONCAT(SW2_UP_ID, &quot;;&quot;, SW2_DOWN_BROWSE, &quot;,&quot;, SW2_DOWN_ID)"/>
+		<VarDeclaration Name="SW2_PRESS_LOCAL_READ" Type="WSTRING" Comment="Station B: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SW2_PRESS_BROWSE, SW2_PRESS_ID)"/>
+		<VarDeclaration Name="SW2_PRESS_REMOTE_WRITE" Type="WSTRING" Comment="Station A: WRITE auf Station B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW2_PRESS_BROWSE, SW2_PRESS_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="SW2_UP_STATE_BROWSE" Type="WSTRING" InitialValue="&quot;/Objects/Switch2/UpState&quot;"/>
+		<VarDeclaration Name="SW2_UP_STATE_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch2_UpState&quot;"/>
+		<VarDeclaration Name="SW2_DOWN_STATE_BROWSE" Type="WSTRING" InitialValue="&quot;/Objects/Switch2/DownState&quot;"/>
+		<VarDeclaration Name="SW2_DOWN_STATE_ID" Type="WSTRING" InitialValue="&quot;1:s=Switch2_DownState&quot;"/>
+		<VarDeclaration Name="SW2_STATE_BROWSE" Type="WSTRING" Comment="Knoten auf Station A" InitialValue="SW2_UP_STATE_BROWSE"/>
+		<VarDeclaration Name="SW2_STATE_ID" Type="WSTRING" Comment="Weitere Paare im ID-Teil, bis opcua mehrere Paare kann" InitialValue="CONCAT(SW2_UP_STATE_ID, &quot;;&quot;, SW2_DOWN_STATE_BROWSE, &quot;,&quot;, SW2_DOWN_STATE_ID)"/>
+		<VarDeclaration Name="SW2_STATE_LOCAL_READ" Type="WSTRING" Comment="Station A: lokal (READ)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(SW2_STATE_BROWSE, SW2_STATE_ID)"/>
+		<VarDeclaration Name="SW2_STATE_REMOTE_WRITE" Type="WSTRING" Comment="Station B: WRITE auf Station A" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW2_STATE_BROWSE, SW2_STATE_ID, PC_A_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T13_FLIP_BROWSE" Type="WSTRING" Comment="T13: Knoten Flip" InitialValue="&quot;/Objects/T13/Flip&quot;"/>
+		<VarDeclaration Name="T13_FLIP_ID" Type="WSTRING" InitialValue="&quot;1:s=T13_Flip&quot;"/>
+		<VarDeclaration Name="T13_FLOP_BROWSE" Type="WSTRING" Comment="T13: Knoten Flop" InitialValue="&quot;/Objects/T13/Flop&quot;"/>
+		<VarDeclaration Name="T13_FLOP_ID" Type="WSTRING" InitialValue="&quot;1:s=T13_Flop&quot;"/>
+		<VarDeclaration Name="T13_FLIP_READ" Type="WSTRING" Comment="T13: Flip lokal lesen (SUBSCRIBE)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(T13_FLIP_BROWSE, T13_FLIP_ID)"/>
+		<VarDeclaration Name="T13_FLOP_WRITE" Type="WSTRING" Comment="T13: Flop lokal schreiben (PUBLISH)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T13_FLOP_BROWSE, T13_FLOP_ID)"/>
+		<VarDeclaration Name="T13_FLIP_REMOTE_WRITE" Type="WSTRING" Comment="T13: PC_A schreibt Flip auf PC_B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T13_FLIP_BROWSE, T13_FLIP_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T13_FLOP_REMOTE_SUBSCRIBE" Type="WSTRING" Comment="T13: PC_A abonniert Flop auf PC_B" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T13_FLOP_BROWSE, T13_FLOP_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T14_NUM1_BROWSE" Type="WSTRING" Comment="T14: Knoten Num1" InitialValue="&quot;/Objects/T14/Num1&quot;"/>
+		<VarDeclaration Name="T14_NUM1_ID" Type="WSTRING" InitialValue="&quot;1:s=T14_Num1&quot;"/>
+		<VarDeclaration Name="T14_NUM2_BROWSE" Type="WSTRING" Comment="T14: Knoten Num2" InitialValue="&quot;/Objects/T14/Num2&quot;"/>
+		<VarDeclaration Name="T14_NUM2_ID" Type="WSTRING" InitialValue="&quot;1:s=T14_Num2&quot;"/>
+		<VarDeclaration Name="T14_RESULT_BROWSE" Type="WSTRING" Comment="T14: Knoten Result" InitialValue="&quot;/Objects/T14/Result&quot;"/>
+		<VarDeclaration Name="T14_RESULT_ID" Type="WSTRING" InitialValue="&quot;1:s=T14_Result&quot;"/>
+		<VarDeclaration Name="T14_NUM1_READ" Type="WSTRING" Comment="T14: Num1 lokal lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(T14_NUM1_BROWSE, T14_NUM1_ID)"/>
+		<VarDeclaration Name="T14_NUM2_READ" Type="WSTRING" Comment="T14: Num2 lokal lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(T14_NUM2_BROWSE, T14_NUM2_ID)"/>
+		<VarDeclaration Name="T14_RESULT_WRITE" Type="WSTRING" Comment="T14: Result lokal schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T14_RESULT_BROWSE, T14_RESULT_ID)"/>
+		<VarDeclaration Name="T15_ADD_BROWSE" Type="WSTRING" Comment="T15: Knoten AddValues" InitialValue="&quot;/Objects/T15/AddValues&quot;"/>
+		<VarDeclaration Name="T15_ADD_METHOD" Type="WSTRING" Comment="T15: Methode AddValues anlegen (SERVER_1_2)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateMethodId(T15_ADD_BROWSE, &quot;&quot;)"/>
+		<VarDeclaration Name="T15_ADD_CALL" Type="WSTRING" Comment="T15: AddValues aufrufen (CLIENT_2_1)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateCallMethodId(T15_ADD_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T16_INC_BROWSE" Type="WSTRING" Comment="T16: Knoten Increment" InitialValue="&quot;/Objects/T16/Increment&quot;"/>
+		<VarDeclaration Name="T16_INC_ID" Type="WSTRING" InitialValue="&quot;1:s=T16_Increment&quot;"/>
+		<VarDeclaration Name="T16_INCD_BROWSE" Type="WSTRING" Comment="T16: Knoten Incremented" InitialValue="&quot;/Objects/T16/Incremented&quot;"/>
+		<VarDeclaration Name="T16_INCD_ID" Type="WSTRING" InitialValue="&quot;1:s=T16_Incremented&quot;"/>
+		<VarDeclaration Name="T16_INC_READ" Type="WSTRING" Comment="T16: Increment lokal lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(T16_INC_BROWSE, T16_INC_ID)"/>
+		<VarDeclaration Name="T16_INCD_WRITE" Type="WSTRING" Comment="T16: Incremented lokal schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T16_INCD_BROWSE, T16_INCD_ID)"/>
+		<VarDeclaration Name="T16_INC_CLIENT_WRITE" Type="WSTRING" Comment="T16: Increment per CLIENT schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T16_INC_BROWSE, T16_INC_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T16_INCD_CLIENT_READ" Type="WSTRING" Comment="T16: Incremented per CLIENT lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T16_INCD_BROWSE, T16_INCD_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T16B_INC_BROWSE" Type="WSTRING" Comment="T16B: Knoten Increment" InitialValue="&quot;/Objects/T16B/Increment&quot;"/>
+		<VarDeclaration Name="T16B_INC_ID" Type="WSTRING" InitialValue="&quot;1:s=T16B_Increment&quot;"/>
+		<VarDeclaration Name="T16B_INCD_BROWSE" Type="WSTRING" Comment="T16B: Knoten Incremented" InitialValue="&quot;/Objects/T16B/Incremented&quot;"/>
+		<VarDeclaration Name="T16B_INCD_ID" Type="WSTRING" InitialValue="&quot;1:s=T16B_Incremented&quot;"/>
+		<VarDeclaration Name="T16B_INC_READ" Type="WSTRING" Comment="T16B: Increment lokal lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(T16B_INC_BROWSE, T16B_INC_ID)"/>
+		<VarDeclaration Name="T16B_INCD_WRITE" Type="WSTRING" Comment="T16B: Incremented lokal schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T16B_INCD_BROWSE, T16B_INCD_ID)"/>
+		<VarDeclaration Name="T16B_INC_CLIENT_WRITE" Type="WSTRING" Comment="T16B: Increment per CLIENT schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T16B_INC_BROWSE, T16B_INC_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T16B_INCD_CLIENT_READ" Type="WSTRING" Comment="T16B: Incremented per CLIENT lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T16B_INCD_BROWSE, T16B_INCD_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T16B_INCD_SUBSCRIBE" Type="WSTRING" Comment="T16B: Incremented abonnieren (Ausloeser fuer Lesen)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T16B_INCD_BROWSE, T16B_INCD_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T17_INC_BROWSE" Type="WSTRING" Comment="T17: Knoten Increment" InitialValue="&quot;/Objects/T17/Increment&quot;"/>
+		<VarDeclaration Name="T17_INC_ID" Type="WSTRING" InitialValue="&quot;1:s=T17_Increment&quot;"/>
+		<VarDeclaration Name="T17_INCD_BROWSE" Type="WSTRING" Comment="T17: Knoten Incremented" InitialValue="&quot;/Objects/T17/Incremented&quot;"/>
+		<VarDeclaration Name="T17_INCD_ID" Type="WSTRING" InitialValue="&quot;1:s=T17_Incremented&quot;"/>
+		<VarDeclaration Name="T17_INC_READ" Type="WSTRING" Comment="T17: Increment lokal lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(T17_INC_BROWSE, T17_INC_ID)"/>
+		<VarDeclaration Name="T17_INCD_WRITE" Type="WSTRING" Comment="T17: Incremented lokal schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T17_INCD_BROWSE, T17_INCD_ID)"/>
+		<VarDeclaration Name="T17_INC_CLIENT_WRITE" Type="WSTRING" Comment="T17: Increment per CLIENT schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T17_INC_BROWSE, T17_INC_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T17_INCD_CLIENT_READ" Type="WSTRING" Comment="T17: Incremented per CLIENT lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T17_INCD_BROWSE, T17_INCD_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T17_INCD_SUBSCRIBE" Type="WSTRING" Comment="T17: Incremented abonnieren (SUBSCRIBE mit Endpunkt)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T17_INCD_BROWSE, T17_INCD_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T17B_INC_BROWSE" Type="WSTRING" Comment="T17B: Knoten Increment" InitialValue="&quot;/Objects/T17B/Increment&quot;"/>
+		<VarDeclaration Name="T17B_INC_ID" Type="WSTRING" InitialValue="&quot;1:s=T17B_Increment&quot;"/>
+		<VarDeclaration Name="T17B_INCD_BROWSE" Type="WSTRING" Comment="T17B: Knoten Incremented" InitialValue="&quot;/Objects/T17B/Incremented&quot;"/>
+		<VarDeclaration Name="T17B_INCD_ID" Type="WSTRING" InitialValue="&quot;1:s=T17B_Incremented&quot;"/>
+		<VarDeclaration Name="T17B_INC_READ" Type="WSTRING" Comment="T17B: Increment lokal lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateReadId(T17B_INC_BROWSE, T17B_INC_ID)"/>
+		<VarDeclaration Name="T17B_INCD_WRITE" Type="WSTRING" Comment="T17B: Incremented lokal schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateWriteId(T17B_INCD_BROWSE, T17B_INCD_ID)"/>
+		<VarDeclaration Name="T17B_INC_CLIENT_WRITE" Type="WSTRING" Comment="T17B: Increment per CLIENT schreiben" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T17B_INC_BROWSE, T17B_INC_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T17B_INCD_CLIENT_READ" Type="WSTRING" Comment="T17B: Incremented per CLIENT lesen" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T17B_INCD_BROWSE, T17B_INCD_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T17B_INCD_SUBSCRIBE" Type="WSTRING" Comment="T17B: Incremented abonnieren (SUBSCRIBE mit Endpunkt)" InitialValue="eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T17B_INCD_BROWSE, T17B_INCD_ID, PC_B_HOST, OPC_PORT)"/>
+		<VarDeclaration Name="T18_OBJ_BROWSE" Type="WSTRING" InitialValue="&quot;/Objects/1:T18_MyObject&quot;"/>
+		<VarDeclaration Name="T18_OBJ_CREATE" Type="WSTRING" Comment="T18: Objekt anlegen (Typ BaseObjectType i=58)" InitialValue="CONCAT(&quot;opc_ua[CREATE_OBJECT;,i=58;&quot;, T18_OBJ_BROWSE, &quot;]&quot;)"/>
+		<VarDeclaration Name="T18_VAR_BROWSE" Type="WSTRING" InitialValue="&quot;/Objects/1:T18_MyVariable&quot;"/>
+		<VarDeclaration Name="T18_VAR_CREATE" Type="WSTRING" Comment="T18: Variable anlegen (BaseDataVariableType, Int32)" InitialValue="CONCAT(&quot;opc_ua[CREATE_VARIABLE;,i=63;,i=6;&quot;, T18_VAR_BROWSE, &quot;]&quot;)"/>
+		<VarDeclaration Name="T18_VAR_DELETE" Type="WSTRING" Comment="T18: Variable loeschen" InitialValue="CONCAT(&quot;opc_ua[DELETE_VARIABLE;&quot;, T18_VAR_BROWSE, &quot;]&quot;)"/>
+		<VarDeclaration Name="T18_OBJ_DELETE" Type="WSTRING" Comment="T18: Objekt loeschen" InitialValue="CONCAT(&quot;opc_ua[DELETE_OBJECT;&quot;, T18_OBJ_BROWSE, &quot;]&quot;)"/>
+		<VarDeclaration Name="T18_VAR_CLIENT_READ" Type="WSTRING" Comment="T18: PC_A liest die Variable per CLIENT" InitialValue="eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T18_VAR_BROWSE, &quot;&quot;, PC_B_HOST, OPC_PORT)"/>
 	</GlobalConstants>
 	<OriginalSource><![CDATA[PACKAGE VV::const::OPC_UA;
 
@@ -114,128 +147,161 @@ GLOBALCONSTANTS myOpcUaAddresses
 	VAR_GLOBAL CONSTANT
 		PC_A : WSTRING := logiBUS::stations::Computers::C_11;
 		PC_B : WSTRING := logiBUS::stations::Computers::C_12;
-		PC_A_OPC : WSTRING := MyLib_OPC::F_MGR_TO_OPC(PC_A);
-		PC_B_OPC : WSTRING := MyLib_OPC::F_MGR_TO_OPC(PC_B);
-		Q1_NODE : WSTRING := "/Objects/DigitalOutput/Q1,1:s=Output_Q1";
-		Q1_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", Q1_NODE);
-		Q1_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, Q1_NODE);
-		FF1_TRIGGER_NODE : WSTRING := "/Objects/ToggleFF/FF1_Trigger";
-		FF1_TRIGGER_LOCAL_METHOD : WSTRING := MyLib_OPC::F_OPC_LOCAL("CREATE_METHOD", FF1_TRIGGER_NODE);
-		FF1_TRIGGER_REMOTE_CALL : WSTRING := MyLib_OPC::F_OPC_REMOTE("CALL_METHOD", PC_B_OPC, FF1_TRIGGER_NODE);
-		FF1_STATE_NODE : WSTRING := "/Objects/ToggleFF/FF1_State,1:s=FF1_State";
-		FF1_STATE_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", FF1_STATE_NODE);
-		FF1_STATE_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_A_OPC, FF1_STATE_NODE);
-		SR1_SET_NODE : WSTRING := "/Objects/SRFlipflop/SR1_Set";
-		SR1_SET_LOCAL_METHOD : WSTRING := MyLib_OPC::F_OPC_LOCAL("CREATE_METHOD", SR1_SET_NODE);
-		SR1_SET_REMOTE_CALL : WSTRING := MyLib_OPC::F_OPC_REMOTE("CALL_METHOD", PC_B_OPC, SR1_SET_NODE);
-		SR1_RESET_NODE : WSTRING := "/Objects/SRFlipflop/SR1_Reset";
-		SR1_RESET_LOCAL_METHOD : WSTRING := MyLib_OPC::F_OPC_LOCAL("CREATE_METHOD", SR1_RESET_NODE);
-		SR1_RESET_REMOTE_CALL : WSTRING := MyLib_OPC::F_OPC_REMOTE("CALL_METHOD", PC_B_OPC, SR1_RESET_NODE);
-		SR1_TOGGLE_NODE : WSTRING := "/Objects/SRFlipflop/SR1_Toggle";
-		SR1_TOGGLE_LOCAL_METHOD : WSTRING := MyLib_OPC::F_OPC_LOCAL("CREATE_METHOD", SR1_TOGGLE_NODE);
-		SR1_TOGGLE_REMOTE_CALL : WSTRING := MyLib_OPC::F_OPC_REMOTE("CALL_METHOD", PC_B_OPC, SR1_TOGGLE_NODE);
-		SR1_STATE_NODE : WSTRING := "/Objects/SRFlipflop/SR1_State,1:s=SR1_State";
-		SR1_STATE_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SR1_STATE_NODE);
-		SR1_STATE_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_A_OPC, SR1_STATE_NODE);
-		SR2_SET_NODE : WSTRING := "/Objects/SRFlipflop/SR2_Set";
-		SR2_SET_LOCAL_METHOD : WSTRING := MyLib_OPC::F_OPC_LOCAL("CREATE_METHOD", SR2_SET_NODE);
-		SR2_SET_REMOTE_CALL : WSTRING := MyLib_OPC::F_OPC_REMOTE("CALL_METHOD", PC_B_OPC, SR2_SET_NODE);
-		SR2_RESET_NODE : WSTRING := "/Objects/SRFlipflop/SR2_Reset";
-		SR2_RESET_LOCAL_METHOD : WSTRING := MyLib_OPC::F_OPC_LOCAL("CREATE_METHOD", SR2_RESET_NODE);
-		SR2_RESET_REMOTE_CALL : WSTRING := MyLib_OPC::F_OPC_REMOTE("CALL_METHOD", PC_B_OPC, SR2_RESET_NODE);
-		SR2_STATE_NODE : WSTRING := "/Objects/SRFlipflop/SR2_State,1:s=SR2_State";
-		SR2_STATE_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SR2_STATE_NODE);
-		SR2_STATE_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_A_OPC, SR2_STATE_NODE);
-		SW1_UP_NODE : WSTRING := "/Objects/Switch1/Up,1:s=Switch1_Up";
-		SW1_UP_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SW1_UP_NODE);
-		SW1_UP_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, SW1_UP_NODE);
-		SW1_DOWN_NODE : WSTRING := "/Objects/Switch1/Down,1:s=Switch1_Down";
-		SW1_DOWN_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SW1_DOWN_NODE);
-		SW1_DOWN_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, SW1_DOWN_NODE);
-		SW1_UP_STATE_NODE : WSTRING := "/Objects/Switch1/UpState,1:s=Switch1_UpState";
-		SW1_UP_STATE_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SW1_UP_STATE_NODE);
-		SW1_UP_STATE_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_A_OPC, SW1_UP_STATE_NODE);
-		SW1_DOWN_STATE_NODE : WSTRING := "/Objects/Switch1/DownState,1:s=Switch1_DownState";
-		SW1_DOWN_STATE_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SW1_DOWN_STATE_NODE);
-		SW1_DOWN_STATE_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_A_OPC, SW1_DOWN_STATE_NODE);
-		SW2_PRESS_NODE : WSTRING := "/Objects/Switch2/Up,1:s=Switch2_Up;/Objects/Switch2/Down,1:s=Switch2_Down";
-		SW2_PRESS_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SW2_PRESS_NODE);
-		SW2_PRESS_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, SW2_PRESS_NODE);
-		SW2_STATE_NODE : WSTRING := "/Objects/Switch2/UpState,1:s=Switch2_UpState;/Objects/Switch2/DownState,1:s=Switch2_DownState";
-		SW2_STATE_LOCAL_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", SW2_STATE_NODE);
-		SW2_STATE_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_A_OPC, SW2_STATE_NODE);
+		OPC_PORT : UINT := 4840; // OPC-UA-Port aller Stationen
+		PC_A_HOST : WSTRING := eclipse4diac::opcua::F_OpcUaHostFromMgrId(PC_A); // OPC-UA-Host aus MGR_ID PC_A
+		PC_B_HOST : WSTRING := eclipse4diac::opcua::F_OpcUaHostFromMgrId(PC_B); // OPC-UA-Host aus MGR_ID PC_B
+		Q1_BROWSE : WSTRING := "/Objects/DigitalOutput/Q1"; // Knoten auf Station B
+		Q1_ID : WSTRING := "1:s=Output_Q1";
+		Q1_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(Q1_BROWSE, Q1_ID); // Station B: lokal (READ)
+		Q1_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(Q1_BROWSE, Q1_ID, PC_B_HOST, OPC_PORT); // Station A: WRITE auf Station B
+		FF1_TRIGGER_BROWSE : WSTRING := "/Objects/ToggleFF/FF1_Trigger"; // Methode auf Station B
+		FF1_TRIGGER_LOCAL_METHOD : WSTRING := eclipse4diac::opcua::F_OpcUaCreateMethodId(FF1_TRIGGER_BROWSE, ""); // Station B: lokal (CREATE_METHOD)
+		FF1_TRIGGER_REMOTE_CALL : WSTRING := eclipse4diac::opcua::F_OpcUaCreateCallMethodId(FF1_TRIGGER_BROWSE, "", PC_B_HOST, OPC_PORT); // Station A: CALL_METHOD auf Station B
+		FF1_STATE_BROWSE : WSTRING := "/Objects/ToggleFF/FF1_State"; // Knoten auf Station A
+		FF1_STATE_ID : WSTRING := "1:s=FF1_State";
+		FF1_STATE_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(FF1_STATE_BROWSE, FF1_STATE_ID); // Station A: lokal (READ)
+		FF1_STATE_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(FF1_STATE_BROWSE, FF1_STATE_ID, PC_A_HOST, OPC_PORT); // Station B: WRITE auf Station A
+		SR1_SET_BROWSE : WSTRING := "/Objects/SRFlipflop/SR1_Set"; // Methode auf Station B
+		SR1_SET_LOCAL_METHOD : WSTRING := eclipse4diac::opcua::F_OpcUaCreateMethodId(SR1_SET_BROWSE, ""); // Station B: lokal (CREATE_METHOD)
+		SR1_SET_REMOTE_CALL : WSTRING := eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR1_SET_BROWSE, "", PC_B_HOST, OPC_PORT); // Station A: CALL_METHOD auf Station B
+		SR1_RESET_BROWSE : WSTRING := "/Objects/SRFlipflop/SR1_Reset"; // Methode auf Station B
+		SR1_RESET_LOCAL_METHOD : WSTRING := eclipse4diac::opcua::F_OpcUaCreateMethodId(SR1_RESET_BROWSE, ""); // Station B: lokal (CREATE_METHOD)
+		SR1_RESET_REMOTE_CALL : WSTRING := eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR1_RESET_BROWSE, "", PC_B_HOST, OPC_PORT); // Station A: CALL_METHOD auf Station B
+		SR1_TOGGLE_BROWSE : WSTRING := "/Objects/SRFlipflop/SR1_Toggle"; // Methode auf Station B
+		SR1_TOGGLE_LOCAL_METHOD : WSTRING := eclipse4diac::opcua::F_OpcUaCreateMethodId(SR1_TOGGLE_BROWSE, ""); // Station B: lokal (CREATE_METHOD)
+		SR1_TOGGLE_REMOTE_CALL : WSTRING := eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR1_TOGGLE_BROWSE, "", PC_B_HOST, OPC_PORT); // Station A: CALL_METHOD auf Station B
+		SR1_STATE_BROWSE : WSTRING := "/Objects/SRFlipflop/SR1_State"; // Knoten auf Station A
+		SR1_STATE_ID : WSTRING := "1:s=SR1_State";
+		SR1_STATE_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SR1_STATE_BROWSE, SR1_STATE_ID); // Station A: lokal (READ)
+		SR1_STATE_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SR1_STATE_BROWSE, SR1_STATE_ID, PC_A_HOST, OPC_PORT); // Station B: WRITE auf Station A
+		SR2_SET_BROWSE : WSTRING := "/Objects/SRFlipflop/SR2_Set"; // Methode auf Station B
+		SR2_SET_LOCAL_METHOD : WSTRING := eclipse4diac::opcua::F_OpcUaCreateMethodId(SR2_SET_BROWSE, ""); // Station B: lokal (CREATE_METHOD)
+		SR2_SET_REMOTE_CALL : WSTRING := eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR2_SET_BROWSE, "", PC_B_HOST, OPC_PORT); // Station A: CALL_METHOD auf Station B
+		SR2_RESET_BROWSE : WSTRING := "/Objects/SRFlipflop/SR2_Reset"; // Methode auf Station B
+		SR2_RESET_LOCAL_METHOD : WSTRING := eclipse4diac::opcua::F_OpcUaCreateMethodId(SR2_RESET_BROWSE, ""); // Station B: lokal (CREATE_METHOD)
+		SR2_RESET_REMOTE_CALL : WSTRING := eclipse4diac::opcua::F_OpcUaCreateCallMethodId(SR2_RESET_BROWSE, "", PC_B_HOST, OPC_PORT); // Station A: CALL_METHOD auf Station B
+		SR2_STATE_BROWSE : WSTRING := "/Objects/SRFlipflop/SR2_State"; // Knoten auf Station A
+		SR2_STATE_ID : WSTRING := "1:s=SR2_State";
+		SR2_STATE_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SR2_STATE_BROWSE, SR2_STATE_ID); // Station A: lokal (READ)
+		SR2_STATE_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SR2_STATE_BROWSE, SR2_STATE_ID, PC_A_HOST, OPC_PORT); // Station B: WRITE auf Station A
+		SW1_UP_BROWSE : WSTRING := "/Objects/Switch1/Up"; // Knoten auf Station B
+		SW1_UP_ID : WSTRING := "1:s=Switch1_Up";
+		SW1_UP_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_UP_BROWSE, SW1_UP_ID); // Station B: lokal (READ)
+		SW1_UP_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_UP_BROWSE, SW1_UP_ID, PC_B_HOST, OPC_PORT); // Station A: WRITE auf Station B
+		SW1_DOWN_BROWSE : WSTRING := "/Objects/Switch1/Down"; // Knoten auf Station B
+		SW1_DOWN_ID : WSTRING := "1:s=Switch1_Down";
+		SW1_DOWN_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_DOWN_BROWSE, SW1_DOWN_ID); // Station B: lokal (READ)
+		SW1_DOWN_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_DOWN_BROWSE, SW1_DOWN_ID, PC_B_HOST, OPC_PORT); // Station A: WRITE auf Station B
+		SW1_UP_STATE_BROWSE : WSTRING := "/Objects/Switch1/UpState"; // Knoten auf Station A
+		SW1_UP_STATE_ID : WSTRING := "1:s=Switch1_UpState";
+		SW1_UP_STATE_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_UP_STATE_BROWSE, SW1_UP_STATE_ID); // Station A: lokal (READ)
+		SW1_UP_STATE_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_UP_STATE_BROWSE, SW1_UP_STATE_ID, PC_A_HOST, OPC_PORT); // Station B: WRITE auf Station A
+		SW1_DOWN_STATE_BROWSE : WSTRING := "/Objects/Switch1/DownState"; // Knoten auf Station A
+		SW1_DOWN_STATE_ID : WSTRING := "1:s=Switch1_DownState";
+		SW1_DOWN_STATE_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SW1_DOWN_STATE_BROWSE, SW1_DOWN_STATE_ID); // Station A: lokal (READ)
+		SW1_DOWN_STATE_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW1_DOWN_STATE_BROWSE, SW1_DOWN_STATE_ID, PC_A_HOST, OPC_PORT); // Station B: WRITE auf Station A
+		SW2_UP_BROWSE : WSTRING := "/Objects/Switch2/Up";
+		SW2_UP_ID : WSTRING := "1:s=Switch2_Up";
+		SW2_DOWN_BROWSE : WSTRING := "/Objects/Switch2/Down";
+		SW2_DOWN_ID : WSTRING := "1:s=Switch2_Down";
+		SW2_PRESS_BROWSE : WSTRING := SW2_UP_BROWSE; // Knoten auf Station B
+		SW2_PRESS_ID : WSTRING := CONCAT(SW2_UP_ID, ";", SW2_DOWN_BROWSE, ",", SW2_DOWN_ID); // Weitere Paare im ID-Teil, bis opcua mehrere Paare kann
+		SW2_PRESS_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SW2_PRESS_BROWSE, SW2_PRESS_ID); // Station B: lokal (READ)
+		SW2_PRESS_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW2_PRESS_BROWSE, SW2_PRESS_ID, PC_B_HOST, OPC_PORT); // Station A: WRITE auf Station B
+		SW2_UP_STATE_BROWSE : WSTRING := "/Objects/Switch2/UpState";
+		SW2_UP_STATE_ID : WSTRING := "1:s=Switch2_UpState";
+		SW2_DOWN_STATE_BROWSE : WSTRING := "/Objects/Switch2/DownState";
+		SW2_DOWN_STATE_ID : WSTRING := "1:s=Switch2_DownState";
+		SW2_STATE_BROWSE : WSTRING := SW2_UP_STATE_BROWSE; // Knoten auf Station A
+		SW2_STATE_ID : WSTRING := CONCAT(SW2_UP_STATE_ID, ";", SW2_DOWN_STATE_BROWSE, ",", SW2_DOWN_STATE_ID); // Weitere Paare im ID-Teil, bis opcua mehrere Paare kann
+		SW2_STATE_LOCAL_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(SW2_STATE_BROWSE, SW2_STATE_ID); // Station A: lokal (READ)
+		SW2_STATE_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(SW2_STATE_BROWSE, SW2_STATE_ID, PC_A_HOST, OPC_PORT); // Station B: WRITE auf Station A
 
 		(*
 		 * T13 - Training_13 - Flip-Flop: Flip per SUBSCRIBE, negiert ueber E_SWITCH/E_SR als Flop per PUBLISH.
 		 *)
-		T13_FLIP_NODE : WSTRING := "/Objects/T13/Flip,1:s=T13_Flip"; // T13: Knoten Flip
-		T13_FLOP_NODE : WSTRING := "/Objects/T13/Flop,1:s=T13_Flop"; // T13: Knoten Flop
-		T13_FLIP_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", T13_FLIP_NODE); // T13: Flip lokal lesen (SUBSCRIBE)
-		T13_FLOP_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", T13_FLOP_NODE); // T13: Flop lokal schreiben (PUBLISH)
-		T13_FLIP_REMOTE_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, T13_FLIP_NODE); // T13: PC_A schreibt Flip auf PC_B
-		T13_FLOP_REMOTE_SUBSCRIBE : WSTRING := MyLib_OPC::F_OPC_REMOTE("SUBSCRIBE", PC_B_OPC, T13_FLOP_NODE); // T13: PC_A abonniert Flop auf PC_B
+		T13_FLIP_BROWSE : WSTRING := "/Objects/T13/Flip"; // T13: Knoten Flip
+		T13_FLIP_ID : WSTRING := "1:s=T13_Flip";
+		T13_FLOP_BROWSE : WSTRING := "/Objects/T13/Flop"; // T13: Knoten Flop
+		T13_FLOP_ID : WSTRING := "1:s=T13_Flop";
+		T13_FLIP_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(T13_FLIP_BROWSE, T13_FLIP_ID); // T13: Flip lokal lesen (SUBSCRIBE)
+		T13_FLOP_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T13_FLOP_BROWSE, T13_FLOP_ID); // T13: Flop lokal schreiben (PUBLISH)
+		T13_FLIP_REMOTE_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T13_FLIP_BROWSE, T13_FLIP_ID, PC_B_HOST, OPC_PORT); // T13: PC_A schreibt Flip auf PC_B
+		T13_FLOP_REMOTE_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T13_FLOP_BROWSE, T13_FLOP_ID, PC_B_HOST, OPC_PORT); // T13: PC_A abonniert Flop auf PC_B
 
 		(*
 		 * T14 - Training_14 - Adder: Num1 + Num2 = Result, Werte von aussen (UaExpert).
 		 *)
-		T14_NUM1_NODE : WSTRING := "/Objects/T14/Num1,1:s=T14_Num1"; // T14: Knoten Num1
-		T14_NUM2_NODE : WSTRING := "/Objects/T14/Num2,1:s=T14_Num2"; // T14: Knoten Num2
-		T14_RESULT_NODE : WSTRING := "/Objects/T14/Result,1:s=T14_Result"; // T14: Knoten Result
-		T14_NUM1_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", T14_NUM1_NODE); // T14: Num1 lokal lesen
-		T14_NUM2_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", T14_NUM2_NODE); // T14: Num2 lokal lesen
-		T14_RESULT_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", T14_RESULT_NODE); // T14: Result lokal schreiben
+		T14_NUM1_BROWSE : WSTRING := "/Objects/T14/Num1"; // T14: Knoten Num1
+		T14_NUM1_ID : WSTRING := "1:s=T14_Num1";
+		T14_NUM2_BROWSE : WSTRING := "/Objects/T14/Num2"; // T14: Knoten Num2
+		T14_NUM2_ID : WSTRING := "1:s=T14_Num2";
+		T14_RESULT_BROWSE : WSTRING := "/Objects/T14/Result"; // T14: Knoten Result
+		T14_RESULT_ID : WSTRING := "1:s=T14_Result";
+		T14_NUM1_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(T14_NUM1_BROWSE, T14_NUM1_ID); // T14: Num1 lokal lesen
+		T14_NUM2_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(T14_NUM2_BROWSE, T14_NUM2_ID); // T14: Num2 lokal lesen
+		T14_RESULT_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T14_RESULT_BROWSE, T14_RESULT_ID); // T14: Result lokal schreiben
 
 		(*
 		 * T15 - Training_15 - Methode AddValues: SERVER_1_2 rechnet RD_1 + RD_2, CLIENT_2_1 ruft mit Endpunkt auf.
 		 *)
-		T15_ADD_NODE : WSTRING := "/Objects/T15/AddValues"; // T15: Knoten AddValues
-		T15_ADD_METHOD : WSTRING := MyLib_OPC::F_OPC_LOCAL("CREATE_METHOD", T15_ADD_NODE); // T15: Methode AddValues anlegen (SERVER_1_2)
-		T15_ADD_CALL : WSTRING := MyLib_OPC::F_OPC_REMOTE("CALL_METHOD", PC_B_OPC, T15_ADD_NODE); // T15: AddValues aufrufen (CLIENT_2_1)
+		T15_ADD_BROWSE : WSTRING := "/Objects/T15/AddValues"; // T15: Knoten AddValues
+		T15_ADD_METHOD : WSTRING := eclipse4diac::opcua::F_OpcUaCreateMethodId(T15_ADD_BROWSE, ""); // T15: Methode AddValues anlegen (SERVER_1_2)
+		T15_ADD_CALL : WSTRING := eclipse4diac::opcua::F_OpcUaCreateCallMethodId(T15_ADD_BROWSE, "", PC_B_HOST, OPC_PORT); // T15: AddValues aufrufen (CLIENT_2_1)
 
 		(*
 		 * T16 - Training_16 - Variablen per CLIENT: WRITE auf Increment, READ von Incremented (Increment + 1).
 		 *)
-		T16_INC_NODE : WSTRING := "/Objects/T16/Increment,1:s=T16_Increment"; // T16: Knoten Increment
-		T16_INCD_NODE : WSTRING := "/Objects/T16/Incremented,1:s=T16_Incremented"; // T16: Knoten Incremented
-		T16_INC_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", T16_INC_NODE); // T16: Increment lokal lesen
-		T16_INCD_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", T16_INCD_NODE); // T16: Incremented lokal schreiben
-		T16_INC_CLIENT_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, T16_INC_NODE); // T16: Increment per CLIENT schreiben
-		T16_INCD_CLIENT_READ : WSTRING := MyLib_OPC::F_OPC_REMOTE("READ", PC_B_OPC, T16_INCD_NODE); // T16: Incremented per CLIENT lesen
-		T16B_INC_NODE : WSTRING := "/Objects/T16B/Increment,1:s=T16B_Increment"; // T16B: Knoten Increment
-		T16B_INCD_NODE : WSTRING := "/Objects/T16B/Incremented,1:s=T16B_Incremented"; // T16B: Knoten Incremented
-		T16B_INC_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", T16B_INC_NODE); // T16B: Increment lokal lesen
-		T16B_INCD_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", T16B_INCD_NODE); // T16B: Incremented lokal schreiben
-		T16B_INC_CLIENT_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, T16B_INC_NODE); // T16B: Increment per CLIENT schreiben
-		T16B_INCD_CLIENT_READ : WSTRING := MyLib_OPC::F_OPC_REMOTE("READ", PC_B_OPC, T16B_INCD_NODE); // T16B: Incremented per CLIENT lesen
-		T16B_INCD_SUBSCRIBE : WSTRING := MyLib_OPC::F_OPC_REMOTE("SUBSCRIBE", PC_B_OPC, T16B_INCD_NODE); // T16B: Incremented abonnieren (Ausloeser fuer Lesen)
+		T16_INC_BROWSE : WSTRING := "/Objects/T16/Increment"; // T16: Knoten Increment
+		T16_INC_ID : WSTRING := "1:s=T16_Increment";
+		T16_INCD_BROWSE : WSTRING := "/Objects/T16/Incremented"; // T16: Knoten Incremented
+		T16_INCD_ID : WSTRING := "1:s=T16_Incremented";
+		T16_INC_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(T16_INC_BROWSE, T16_INC_ID); // T16: Increment lokal lesen
+		T16_INCD_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T16_INCD_BROWSE, T16_INCD_ID); // T16: Incremented lokal schreiben
+		T16_INC_CLIENT_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T16_INC_BROWSE, T16_INC_ID, PC_B_HOST, OPC_PORT); // T16: Increment per CLIENT schreiben
+		T16_INCD_CLIENT_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T16_INCD_BROWSE, T16_INCD_ID, PC_B_HOST, OPC_PORT); // T16: Incremented per CLIENT lesen
+		T16B_INC_BROWSE : WSTRING := "/Objects/T16B/Increment"; // T16B: Knoten Increment
+		T16B_INC_ID : WSTRING := "1:s=T16B_Increment";
+		T16B_INCD_BROWSE : WSTRING := "/Objects/T16B/Incremented"; // T16B: Knoten Incremented
+		T16B_INCD_ID : WSTRING := "1:s=T16B_Incremented";
+		T16B_INC_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(T16B_INC_BROWSE, T16B_INC_ID); // T16B: Increment lokal lesen
+		T16B_INCD_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T16B_INCD_BROWSE, T16B_INCD_ID); // T16B: Incremented lokal schreiben
+		T16B_INC_CLIENT_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T16B_INC_BROWSE, T16B_INC_ID, PC_B_HOST, OPC_PORT); // T16B: Increment per CLIENT schreiben
+		T16B_INCD_CLIENT_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T16B_INCD_BROWSE, T16B_INCD_ID, PC_B_HOST, OPC_PORT); // T16B: Incremented per CLIENT lesen
+		T16B_INCD_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T16B_INCD_BROWSE, T16B_INCD_ID, PC_B_HOST, OPC_PORT); // T16B: Incremented abonnieren (Ausloeser fuer Lesen)
 
 		(*
 		 * T17 - Training_17 - Client-Subscription: wie 16, zusaetzlich SUBSCRIBE mit Endpunkt auf Incremented.
 		 *)
-		T17_INC_NODE : WSTRING := "/Objects/T17/Increment,1:s=T17_Increment"; // T17: Knoten Increment
-		T17_INCD_NODE : WSTRING := "/Objects/T17/Incremented,1:s=T17_Incremented"; // T17: Knoten Incremented
-		T17_INC_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", T17_INC_NODE); // T17: Increment lokal lesen
-		T17_INCD_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", T17_INCD_NODE); // T17: Incremented lokal schreiben
-		T17_INC_CLIENT_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, T17_INC_NODE); // T17: Increment per CLIENT schreiben
-		T17_INCD_CLIENT_READ : WSTRING := MyLib_OPC::F_OPC_REMOTE("READ", PC_B_OPC, T17_INCD_NODE); // T17: Incremented per CLIENT lesen
-		T17_INCD_SUBSCRIBE : WSTRING := MyLib_OPC::F_OPC_REMOTE("SUBSCRIBE", PC_B_OPC, T17_INCD_NODE); // T17: Incremented abonnieren (SUBSCRIBE mit Endpunkt)
-		T17B_INC_NODE : WSTRING := "/Objects/T17B/Increment,1:s=T17B_Increment"; // T17B: Knoten Increment
-		T17B_INCD_NODE : WSTRING := "/Objects/T17B/Incremented,1:s=T17B_Incremented"; // T17B: Knoten Incremented
-		T17B_INC_READ : WSTRING := MyLib_OPC::F_OPC_LOCAL("READ", T17B_INC_NODE); // T17B: Increment lokal lesen
-		T17B_INCD_WRITE : WSTRING := MyLib_OPC::F_OPC_LOCAL("WRITE", T17B_INCD_NODE); // T17B: Incremented lokal schreiben
-		T17B_INC_CLIENT_WRITE : WSTRING := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, T17B_INC_NODE); // T17B: Increment per CLIENT schreiben
-		T17B_INCD_CLIENT_READ : WSTRING := MyLib_OPC::F_OPC_REMOTE("READ", PC_B_OPC, T17B_INCD_NODE); // T17B: Incremented per CLIENT lesen
-		T17B_INCD_SUBSCRIBE : WSTRING := MyLib_OPC::F_OPC_REMOTE("SUBSCRIBE", PC_B_OPC, T17B_INCD_NODE); // T17B: Incremented abonnieren (SUBSCRIBE mit Endpunkt)
+		T17_INC_BROWSE : WSTRING := "/Objects/T17/Increment"; // T17: Knoten Increment
+		T17_INC_ID : WSTRING := "1:s=T17_Increment";
+		T17_INCD_BROWSE : WSTRING := "/Objects/T17/Incremented"; // T17: Knoten Incremented
+		T17_INCD_ID : WSTRING := "1:s=T17_Incremented";
+		T17_INC_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(T17_INC_BROWSE, T17_INC_ID); // T17: Increment lokal lesen
+		T17_INCD_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T17_INCD_BROWSE, T17_INCD_ID); // T17: Incremented lokal schreiben
+		T17_INC_CLIENT_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T17_INC_BROWSE, T17_INC_ID, PC_B_HOST, OPC_PORT); // T17: Increment per CLIENT schreiben
+		T17_INCD_CLIENT_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T17_INCD_BROWSE, T17_INCD_ID, PC_B_HOST, OPC_PORT); // T17: Incremented per CLIENT lesen
+		T17_INCD_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T17_INCD_BROWSE, T17_INCD_ID, PC_B_HOST, OPC_PORT); // T17: Incremented abonnieren (SUBSCRIBE mit Endpunkt)
+		T17B_INC_BROWSE : WSTRING := "/Objects/T17B/Increment"; // T17B: Knoten Increment
+		T17B_INC_ID : WSTRING := "1:s=T17B_Increment";
+		T17B_INCD_BROWSE : WSTRING := "/Objects/T17B/Incremented"; // T17B: Knoten Incremented
+		T17B_INCD_ID : WSTRING := "1:s=T17B_Incremented";
+		T17B_INC_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateReadId(T17B_INC_BROWSE, T17B_INC_ID); // T17B: Increment lokal lesen
+		T17B_INCD_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateWriteId(T17B_INCD_BROWSE, T17B_INCD_ID); // T17B: Incremented lokal schreiben
+		T17B_INC_CLIENT_WRITE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(T17B_INC_BROWSE, T17B_INC_ID, PC_B_HOST, OPC_PORT); // T17B: Increment per CLIENT schreiben
+		T17B_INCD_CLIENT_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T17B_INCD_BROWSE, T17B_INCD_ID, PC_B_HOST, OPC_PORT); // T17B: Incremented per CLIENT lesen
+		T17B_INCD_SUBSCRIBE : WSTRING := eclipse4diac::opcua::F_OpcUaCreateSubscribeId(T17B_INCD_BROWSE, T17B_INCD_ID, PC_B_HOST, OPC_PORT); // T17B: Incremented abonnieren (SUBSCRIBE mit Endpunkt)
 
 		(*
 		 * T18 - Training_18 - PUBLISH_0: Objekt und Variable anlegen und loeschen (lokal, remote nicht erlaubt).
 		 *)
-		T18_OBJ_CREATE : WSTRING := "opc_ua[CREATE_OBJECT;,i=58;/Objects/1:T18_MyObject]"; // T18: Objekt anlegen (Typ BaseObjectType i=58)
-		T18_VAR_CREATE : WSTRING := "opc_ua[CREATE_VARIABLE;,i=63;,i=6;/Objects/1:T18_MyVariable]"; // T18: Variable anlegen (BaseDataVariableType, Int32)
-		T18_VAR_DELETE : WSTRING := "opc_ua[DELETE_VARIABLE;/Objects/1:T18_MyVariable]"; // T18: Variable loeschen
-		T18_OBJ_DELETE : WSTRING := "opc_ua[DELETE_OBJECT;/Objects/1:T18_MyObject]"; // T18: Objekt loeschen
-		T18_VAR_NODE : WSTRING := "/Objects/1:T18_MyVariable"; // T18: Knoten der angelegten Variable
-		T18_VAR_CLIENT_READ : WSTRING := MyLib_OPC::F_OPC_REMOTE("READ", PC_B_OPC, T18_VAR_NODE); // T18: PC_A liest die Variable per CLIENT
+		T18_OBJ_BROWSE : WSTRING := "/Objects/1:T18_MyObject";
+		T18_OBJ_CREATE : WSTRING := CONCAT("opc_ua[CREATE_OBJECT;,i=58;", T18_OBJ_BROWSE, "]"); // T18: Objekt anlegen (Typ BaseObjectType i=58)
+		T18_VAR_BROWSE : WSTRING := "/Objects/1:T18_MyVariable";
+		T18_VAR_CREATE : WSTRING := CONCAT("opc_ua[CREATE_VARIABLE;,i=63;,i=6;", T18_VAR_BROWSE, "]"); // T18: Variable anlegen (BaseDataVariableType, Int32)
+		T18_VAR_DELETE : WSTRING := CONCAT("opc_ua[DELETE_VARIABLE;", T18_VAR_BROWSE, "]"); // T18: Variable loeschen
+		T18_OBJ_DELETE : WSTRING := CONCAT("opc_ua[DELETE_OBJECT;", T18_OBJ_BROWSE, "]"); // T18: Objekt loeschen
+		T18_VAR_CLIENT_READ : WSTRING := eclipse4diac::opcua::F_OpcUaCreateRemoteReadId(T18_VAR_BROWSE, "", PC_B_HOST, OPC_PORT); // T18: PC_A liest die Variable per CLIENT
 	END_VAR
 END_GLOBALCONSTANTS
 ]]></OriginalSource>

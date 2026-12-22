@@ -1,14 +1,14 @@
 {
   "format": 1,
-  "forte_abi": 6,
+  "forte_abi": 7,
   "arch": "riscv32",
   "libs": [
     {
       "name": "adapter_conversion",
       "version": "3.0.0",
       "file": "adapter_conversion-3.0.0-riscv32.elf",
-      "size": 800876,
-      "sha256": "ec822feb0c4ce9289874e3a348247a874d58cf815f67f4a0cc3a57bdab9ac014",
+      "size": 871520,
+      "sha256": "022c3f11257917c8808226eea9b44ff8bc6765367e8641319e415484932fb597",
       "requires": [
         {
           "name": "adapter_types",
@@ -24,8 +24,8 @@
       "name": "adapter_events",
       "version": "3.0.0",
       "file": "adapter_events-3.0.0-riscv32.elf",
-      "size": 520416,
-      "sha256": "591dfe1dd78a77a5521f7db91eeb57a30b8337c8cbf40f4afa211099d726325f",
+      "size": 553352,
+      "sha256": "7829cf58866a37ea5f075435e09899b65bf64f49ff03d0bfec424ea00583f82f",
       "requires": [
         {
           "name": "adapter",
@@ -50,7 +50,7 @@
       "version": "3.0.0",
       "file": "adapter_iec61131-3-3.0.0-riscv32.elf",
       "size": 588512,
-      "sha256": "78d1667c31d8fa4fa45fb80092e022abd3dca44ec4c958919f23213b750ad5ab",
+      "sha256": "5d3b78cac06b51ea54b681adf9ad11cc0b7c3b73d338e5f573401c8cf8e9c707",
       "requires": [
         {
           "name": "adapter_conversion",
@@ -75,68 +75,19 @@
       ]
     },
     {
-      "name": "net_adapter",
+      "name": "adapter_types",
       "version": "3.0.0",
-      "file": "net_adapter-3.0.0-riscv32.elf",
-      "size": 315964,
-      "sha256": "4e5bcf6c69f28f4cc2b6f826f10402a1b413274be1a0675f8c3e3198b83b49b9",
-      "requires": [
-        {
-          "name": "adapter_types",
-          "range": "^3.0"
-        },
-        {
-          "name": "events",
-          "range": "^3.0"
-        },
-        {
-          "name": "iec61131-3",
-          "range": "^3.0"
-        },
-        {
-          "name": "iec61131-3-bool",
-          "range": "^3.0"
-        }
-      ]
-    },
-    {
-      "name": "init_stages",
-      "version": "1.0.0",
-      "file": "init_stages-1.0.0-riscv32.elf",
-      "size": 20908,
-      "sha256": "302a5fac62e8ac8268fb96c0d0c5970d5e640460a974259195e2d64b0a865eac",
-      "requires": []
-    },
-    {
-      "name": "iec61131-3",
-      "version": "3.0.1",
-      "file": "iec61131-3-3.0.1-riscv32.elf",
-      "size": 997180,
-      "sha256": "db3ebfbdb8756b98d31d6f99762eb69dec14645c328226b022d827e235c3afbe",
-      "requires": []
-    },
-    {
-      "name": "iec61131-3-bool",
-      "version": "3.0.1",
-      "file": "iec61131-3-bool-3.0.1-riscv32.elf",
-      "size": 28064,
-      "sha256": "b5e677193f79ad152006884ba1c2c69727fefe09380742400a1a21bd96b7b404",
+      "file": "adapter_types-3.0.0-riscv32.elf",
+      "size": 238488,
+      "sha256": "c676d9c0796b84cfef082aa126485a1bf7f0bed7b3ae5dedb0e52a93856a7666",
       "requires": []
     },
     {
       "name": "events",
       "version": "3.0.0",
       "file": "events-3.0.0-riscv32.elf",
-      "size": 188316,
-      "sha256": "e71982a1b92d9f24efed36a6d52a496b78dd0ad6f90a702f90ac6cd995220377",
-      "requires": []
-    },
-    {
-      "name": "isobus_UT",
-      "version": "3.1.1",
-      "file": "isobus_UT-3.1.1-riscv32.elf",
-      "size": 258736,
-      "sha256": "6820369ca68edc3c63b4b7f31012adfc58d5454c4725988e9a73005ddc033694",
+      "size": 188340,
+      "sha256": "c43bea46e7172226d190ef187aeccb49faca75962860f6e419de29db953f758b",
       "requires": []
     },
     {
@@ -144,7 +95,7 @@
       "version": "3.1.1",
       "file": "isobus_UT_adapter-3.1.1-riscv32.elf",
       "size": 119184,
-      "sha256": "352af39c4bb436b38bcc392a4936a57ad1b83d728d439c856b7bd369d24d01b0",
+      "sha256": "b732577ef365ad7cddb7ed1128f55cdd3718673b1025afac286320710ea9f216",
       "requires": [
         {
           "name": "adapter_types",
@@ -160,8 +111,8 @@
       "name": "isobus_UT_io_adapter",
       "version": "3.0.0",
       "file": "isobus_UT_io_adapter-3.0.0-riscv32.elf",
-      "size": 68164,
-      "sha256": "190299718ddda5fcb21ff5627ff33074e9c2f7fdb238d3b39e89a1306de981d5",
+      "size": 102316,
+      "sha256": "6bbdd899a441565ea19e72b34a96f5aa96bc3f3b0af111093f7f4140678224a8",
       "requires": [
         {
           "name": "adapter_types",
@@ -181,8 +132,8 @@
       "name": "logiBUS_io",
       "version": "3.3.0",
       "file": "logiBUS_io-3.3.0-riscv32.elf",
-      "size": 253396,
-      "sha256": "a4f98d3a80f749c75a274db16445b51c06c312cfbf7b6b00f05d643c427c8492",
+      "size": 305920,
+      "sha256": "402400200c0b262761330896d82ff5dc9e16204d8b357bad0bc68aac3430b1f5",
       "requires": [
         {
           "name": "adapter_types",
@@ -195,19 +146,19 @@
       ]
     },
     {
-      "name": "adapter_types",
-      "version": "3.0.0",
-      "file": "adapter_types-3.0.0-riscv32.elf",
-      "size": 238488,
-      "sha256": "476e3c318b39fd33a0a0a3c831bc946d8cfa07585b2a7dd1e635bbe962b5d296",
+      "name": "iec61131-3",
+      "version": "3.0.1",
+      "file": "iec61131-3-3.0.1-riscv32.elf",
+      "size": 997228,
+      "sha256": "22d1a4d130d32844f9563599abc887a02c6a92b3528d8299b3a36cc0cbfbcbeb",
       "requires": []
     },
     {
       "name": "adapter",
       "version": "3.0.0",
       "file": "adapter-3.0.0-riscv32.elf",
-      "size": 240388,
-      "sha256": "8509bdd1f80f3dd484f23f470c999eb6fb33194e27689f09f61229d102e072f9",
+      "size": 236724,
+      "sha256": "764891fd49fd4c2c86dc6a29050f3a6e48b2bff6ad652b2bb2abca8d98b4096d",
       "requires": [
         {
           "name": "adapter_types",
@@ -228,26 +179,42 @@
       ]
     },
     {
+      "name": "isobus_UT",
+      "version": "3.1.1",
+      "file": "isobus_UT-3.1.1-riscv32.elf",
+      "size": 259360,
+      "sha256": "e7e9575bf03bd74e4ab279befbc9258ed28349680127fc184394291ebc0709eb",
+      "requires": []
+    },
+    {
       "name": "isobus_UT_io",
       "version": "3.0.1",
       "file": "isobus_UT_io-3.0.1-riscv32.elf",
-      "size": 116724,
-      "sha256": "cf5624716cda71e413ab3b73e80de4634caf5d4ba8b22c2bb2bafa7bcde0968f",
+      "size": 120956,
+      "sha256": "88606ce160d6bee9e77e9bc684b6a35fb0928c9e3d6172e0f017b5554717d51b",
       "requires": [
         {
           "name": "isobus_UT",
           "range": "^3.1"
         }
       ]
+    },
+    {
+      "name": "iec61131-3-bool",
+      "version": "3.0.1",
+      "file": "iec61131-3-bool-3.0.1-riscv32.elf",
+      "size": 28052,
+      "sha256": "3a87d1a238be549faad6ee6d3924c3c09945b89a430f3a11b76d741d136bf913",
+      "requires": []
     }
   ],
   "files": [
     {
       "file": "test_AX_FORTE_PC_AX.fboot",
-      "size": 118791,
-      "sha256": "e4bb445f9a6e97b6b0879caf64b89f280e91893d07ee7a5b3da65aeab19e448e"
+      "size": 4534,
+      "sha256": "b8cff76cd43ba4c9965d4f0cc7f2d582395d5b9f978fa8c489542c68d7df9321"
     }
   ],
-  "manifest_sha256": "274acc7b3f39699086dad0d7104513ac450aa0f4342062a81840d97dbd702efe",
+  "manifest_sha256": "ad5c82335f9cbed8674e3ec6cd91c5ef8e525e1eece7908823f2490eabe7b44f",
   "signature": null
 }

@@ -2,7 +2,8 @@
 
 Die OPC-UA-IDs für die Trainings `test_VV/sys/03_OPC_UA/Training_01` bis `_12`
 werden in der GCF aus wenigen Grundwerten berechnet. Die Functions dafür stehen in
-der Lib `MyLib_OPC`. Der 4diac-Export wertet sie aus, im Bootfile stehen die fertigen Strings.
+der Standard-Lib `opcua` (`eclipse4diac::opcua`). Der 4diac-Export wertet sie aus, im
+Bootfile stehen die fertigen Strings.
 
 ## Stationen ändern: nur hier
 
@@ -12,24 +13,35 @@ PC_B : WSTRING := logiBUS::stations::Computers::C_12;
 ```
 
 - Die `.sys`-Dateien nutzen `PC_A`/`PC_B` als `MGR_ID`.
-- Die OPC-UA-Endpunkte `PC_A_OPC`/`PC_B_OPC` werden daraus mit
-  `MyLib_OPC::F_MGR_TO_OPC` abgeleitet (`192.168.1.12:61499` ->
-  `opc.tcp://192.168.1.12:4840`).
+- Die Hosts `PC_A_HOST`/`PC_B_HOST` werden daraus mit
+  `F_OpcUaHostFromMgrId` abgeleitet (`192.168.1.12:61499` -> `192.168.1.12`).
+  Der Port steht einmal in `OPC_PORT` (4840).
 
 Eine andere Station, etwa `C_13`, wirkt damit auf Deployment und alle Remote-IDs.
 
 ## Aufbau pro Signal
 
 ```
-Q1_NODE         := "/Objects/DigitalOutput/Q1,1:s=Output_Q1";            // Knoten, einmal
-Q1_LOCAL_READ   := MyLib_OPC::F_OPC_LOCAL("READ", Q1_NODE);               // Station, die den Knoten hat
-Q1_REMOTE_WRITE := MyLib_OPC::F_OPC_REMOTE("WRITE", PC_B_OPC, Q1_NODE);   // andere Station
+Q1_BROWSE       := "/Objects/DigitalOutput/Q1";     // Knoten, einmal
+Q1_ID           := "1:s=Output_Q1";
+Q1_LOCAL_READ   := eclipse4diac::opcua::F_OpcUaCreateReadId(Q1_BROWSE, Q1_ID);                                 // Station, die den Knoten hat
+Q1_REMOTE_WRITE := eclipse4diac::opcua::F_OpcUaCreateRemoteWriteId(Q1_BROWSE, Q1_ID, PC_B_HOST, OPC_PORT);    // andere Station
 ```
 
 | Function | Ergebnis |
 |---|---|
-| `F_OPC_LOCAL(action, node)` | `opc_ua[ACTION;NODE]` |
-| `F_OPC_REMOTE(action, endpoint, node)` | `opc_ua[ACTION;ENDPOINT#;NODE]` |
+| `F_OpcUaCreateReadId(browse, id)` | `opc_ua[READ;BROWSE,ID]` |
+| `F_OpcUaCreateWriteId(browse, id)` | `opc_ua[WRITE;BROWSE,ID]` |
+| `F_OpcUaCreateMethodId(browse, id)` | `opc_ua[CREATE_METHOD;BROWSE,ID]` |
+| `F_OpcUaCreateRemoteReadId(browse, id, host, port)` | `opc_ua[READ;opc.tcp://HOST:PORT#;BROWSE,ID]` |
+| `F_OpcUaCreateRemoteWriteId(browse, id, host, port)` | `opc_ua[WRITE;opc.tcp://HOST:PORT#;BROWSE,ID]` |
+| `F_OpcUaCreateCallMethodId(browse, id, host, port)` | `opc_ua[CALL_METHOD;opc.tcp://HOST:PORT#;BROWSE,ID]` |
+| `F_OpcUaCreateSubscribeId(browse, id, host, port)` | `opc_ua[SUBSCRIBE;opc.tcp://HOST:PORT#;BROWSE,ID]` |
+
+- `id` mit `=` (z. B. `1:s=Output_Q1`) wird unverändert übernommen. Ein leeres `id`
+  (`""`, z. B. bei Methoden) lässt `,ID` ganz weg.
+- Die Functions kommen aus dem PR für eclipse-4diac/4diac-ide#3077 und liegen hier
+  vorab in `.lib/opcua-3.0.0`.
 
 Zusammengehörige Aktionen (siehe 4diac-Doku `opcua.adoc`):
 
@@ -40,13 +52,21 @@ Zusammengehörige Aktionen (siehe 4diac-Doku `opcua.adoc`):
 
 - Der Name-Suffix `*_LOCAL_*`/`*_REMOTE_*` ist geblieben, damit die SubApps
   unverändert weiterlaufen.
-- `SW2_*` bündelt zwei Knoten in einem String (mit `;` getrennt) für `SUBSCRIBE_2`/`CLIENT_2_0`.
+- `SW2_*` bündelt zwei Knoten in einer ID (mit `;` getrennt) für `SUBSCRIBE_2`/`CLIENT_2_0`.
+  Die Lib kann bisher nur ein Paar. Bis dahin hängt `SW2_*_ID` per `CONCAT` das zweite
+  Paar an das erste an (offene Frage im PR, nach ca. 3 Monaten wieder ansehen).
+- `T18_*` (CREATE/DELETE von Objekt und Variable) hat keine Function in der Lib. Die IDs
+  werden per `CONCAT` aus `T18_*_BROWSE` gebaut, damit der Pfad nur einmal dasteht.
 
 ## Hinweise
 
 - `Comment=` in der GCF kurz halten, sonst schneidet der Resave der IDE lange
   Kommentare ab. Ausführliches gehört in diese Datei.
 - Geprüft: Die Bootfiles von Training_01 (PC_A und PC_B) sind vor und nach der Umstellung byte-identisch.
+- Geprüft (2026-12-17, Umstellung von `MyLib_OPC` auf die Lib `opcua`): Die Bootfiles von
+  Training_01, _04, _12 und _18 (je PC_A und PC_B) sind vor und nach der Umstellung
+  byte-identisch. Diese vier decken alle Fälle ab: Methoden ohne NodeId, READ/WRITE mit
+  NodeId lokal und remote, zwei Paare in einer ID (SW2) und CREATE/DELETE (T18).
 
 ## Offener Punkt: Adressierung der Knoten (2026-11-05)
 

@@ -9,7 +9,7 @@ on:
       - '**/*.SUB'
       - '**/*.dtp'
       - '**/*.atp'
-      - '.agents/skills/iec61499-creator/**'
+      - '.claude/skills/iec61499-creator/**'
   push:
     branches:
       - main
@@ -20,7 +20,7 @@ on:
       - '**/*.SUB'
       - '**/*.dtp'
       - '**/*.atp'
-      - '.agents/skills/iec61499-creator/**'
+      - '.claude/skills/iec61499-creator/**'
 
 permissions:
   contents: read
@@ -46,7 +46,7 @@ jobs:
           status=0
           while IFS= read -r -d '' f; do
             echo "::group::$f"
-            if ! python .agents/skills/iec61499-creator/scripts/validate.py "$f"; then
+            if ! python .claude/skills/iec61499-creator/scripts/validate.py "$f"; then
               status=1
             fi
             echo "::endgroup::"

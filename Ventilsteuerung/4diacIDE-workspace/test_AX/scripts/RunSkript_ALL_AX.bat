@@ -40,3 +40,5 @@ call RunSkript_BuildHystereseHorizontal_AX.bat
 if errorlevel 1 exit /b 1
 call RunSkript_BuildHystereseVertikal_AX.bat
 if errorlevel 1 exit /b 1
+call RunSkript_BuildServo_AX.bat
+if errorlevel 1 exit /b 1
