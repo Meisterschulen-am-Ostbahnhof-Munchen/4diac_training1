@@ -52,15 +52,15 @@
 				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="1900" y="100">
 					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
 				</FB>
-				<FB Name="PUBLISH_SERVO" Type="adapter::net::AW_PUBLISH_1" x="5200" y="1500">
+				<FB Name="PUBLISH_SERVO" Type="adapter::net::AW_PUBLISH_1" x="7100" y="900">
 					<Parameter Name="QI" Value="TRUE"/>
 					<Parameter Name="ID" Value="T19_SERVO_WRITE"/>
 				</FB>
 				<EventConnections>
-					<Connection Source="START.COLD" Destination="E_TRIG.REQ"/>
+					<Connection Source="START.COLD" Destination="E_TRIG.REQ" dx1="546.67"/>
 				</EventConnections>
 				<AdapterConnections>
-					<Connection Source="App_OPC_UA_RES19b.AW_SPLIT_2a.OUT1" Destination="PUBLISH_SERVO.IN"/>
+					<Connection Source="App_OPC_UA_RES19b.AW_SPLIT_2a.OUT1" Destination="PUBLISH_SERVO.IN" dx1="773.33"/>
 				</AdapterConnections>
 			</FBNetwork>
 		</Resource>
