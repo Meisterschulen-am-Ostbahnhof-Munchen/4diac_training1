@@ -1,0 +1,101 @@
+// ISO-Designer ISO 11783   Version 5.7.2.6664 Bucher Automation AG
+// Do not change!
+
+#include "Project_VT5.iop.h"
+#include "Project_VT5.c.h"
+
+#define WORD(w)  (unsigned char)w, (unsigned char)(w >> 8)
+#define LONG(l)  (unsigned char)l, \
+					(unsigned char)((unsigned long)l >> 8), \
+					(unsigned char)((unsigned long)l >> 16), \
+					(unsigned char)((unsigned long)l >> 24)
+#define ID(id)           WORD(id)
+#define REF(id)          WORD(id)
+#define XYREF(id, x, y)  WORD(id), WORD(x), WORD(y)
+#define MACRO(ev, id)    ev, id
+#define COLOR(c)         c
+
+const unsigned char ISO_OP_MEMORY_CLASS isoOP_Project_VT5[] = {
+	17,
+	ID(WorkingSet_0), TYPEID_WORKSET, COLOR_SILVER, 1, ID(DataMask_1000), 1, 0, 2,
+		XYREF(OutputString_WorkingSet, 40, 24),
+		'e', 'n',
+		'd', 'e',
+	ID(Macro_Animation_Start), TYPEID_MACRO, WORD(8),
+		CMD_ENABLE_DISABLE, ID(Animation_44000), 1, 0xFF, 0xFF, 0xFF, 0xFF,
+	ID(Macro_Animation_Stop), TYPEID_MACRO, WORD(8),
+		CMD_ENABLE_DISABLE, ID(Animation_44000), 0, 0xFF, 0xFF, 0xFF, 0xFF,
+	ID(Macro_Animation_Bild2), TYPEID_MACRO, WORD(8),
+		CMD_CHANGE_ATTRIBUTE, ID(Animation_44000), 4, LONG(1UL),
+	ID(Macro_Animation_Schnell), TYPEID_MACRO, WORD(8),
+		CMD_CHANGE_ATTRIBUTE, ID(Animation_44000), 3, LONG(200UL),
+	ID(Macro_ExternalReferenceName_Enable), TYPEID_MACRO, WORD(8),
+		CMD_CHANGE_ATTRIBUTE, ID(ExternalReferenceName_Partner), 1, LONG(1UL),
+	ID(Macro_ExternalObjectDefinition_Enable), TYPEID_MACRO, WORD(8),
+		CMD_CHANGE_ATTRIBUTE, ID(ExternalObjectDefinition_Partner), 1, LONG(1UL),
+	ID(Macro_ExternalObjectPointer_ExternalObjectID), TYPEID_MACRO, WORD(8),
+		CMD_CHANGE_ATTRIBUTE, ID(ExternalObjectPointer_43000), 3, LONG(44000UL),
+	ID(Macro_ExecuteExtendedMacro), TYPEID_MACRO, WORD(8),
+		CMD_EXECUTE_EXTENDED_MACRO, ID(Macro_Animation_Schnell), 0xFF, 0xFF, 0xFF, 0xFF, 
+	ID(DataMask_1000), TYPEID_DATAMASK, COLOR_SILVER, ID(ID_NULL), 8, 0, 
+		XYREF(InputString_Ziffern, 20, 20),
+		XYREF(Animation_44000, 20, 70),
+		XYREF(OutputString_Freigabe, 240, 70),
+		XYREF(ExternalObjectPointer_43000, 240, 100),
+		XYREF(Button_Start, 10, 420),
+		XYREF(Button_Stop, 126, 420),
+		XYREF(Button_Bild2, 242, 420),
+		XYREF(Button_Schnell, 358, 420),
+	ID(Button_Start), TYPEID_BUTTON, WORD(110), WORD(30), 8, 8, 2, 0, 1, 1, 
+		XYREF(OutputString_Start, 0, 3),
+		MACRO(EV_KEYPRESS, Macro_Animation_Start),
+	ID(Button_Stop), TYPEID_BUTTON, WORD(110), WORD(30), 8, 8, 3, 0, 1, 1, 
+		XYREF(OutputString_Stop, 0, 3),
+		MACRO(EV_KEYPRESS, Macro_Animation_Stop),
+	ID(Button_Bild2), TYPEID_BUTTON, WORD(110), WORD(30), 8, 8, 4, 0, 1, 1, 
+		XYREF(OutputString_Bild2, 0, 3),
+		MACRO(EV_KEYPRESS, Macro_Animation_Bild2),
+	ID(Button_Schnell), TYPEID_BUTTON, WORD(110), WORD(30), 8, 8, 5, 0, 1, 1, 
+		XYREF(OutputString_Schnell, 0, 3),
+		MACRO(EV_KEYPRESS, Macro_ExecuteExtendedMacro),
+	ID(InputString_Ziffern), TYPEID_INSTR, WORD(150), WORD(24), COLOR_WHITE, ID(FontAttributes_23000), 
+		ID(InputAttributes_Ziffern), 2, ID(ID_NULL), 0, 5, '1', '2', '3', '4', '5', 1, 0, 
+	ID(OutputString_Freigabe), TYPEID_OUTSTR, WORD(120), WORD(16), COLOR_WHITE, ID(FontAttributes_23000), 1,
+		ID(ID_NULL), 4, WORD(8), 'F', 'r', 'e', 'i', 'g', 'a', 'b', 'e', 0,
+	ID(OutputString_Ersatz), TYPEID_OUTSTR, WORD(150), WORD(16), COLOR_WHITE, ID(FontAttributes_23000), 1,
+		ID(ID_NULL), 4, WORD(12), 'k', 'e', 'i', 'n', ' ', 'P', 'a', 'r', 't', 'n', 'e', 'r', 0,
+	ID(OutputString_Start), TYPEID_OUTSTR, WORD(102), WORD(16), COLOR_WHITE, ID(FontAttributes_23000), 1,
+		ID(ID_NULL), 5, WORD(5), 'S', 't', 'a', 'r', 't', 0,
+	ID(OutputString_Stop), TYPEID_OUTSTR, WORD(102), WORD(16), COLOR_WHITE, ID(FontAttributes_23000), 1,
+		ID(ID_NULL), 5, WORD(4), 'S', 't', 'o', 'p', 0,
+	ID(OutputString_Bild2), TYPEID_OUTSTR, WORD(102), WORD(16), COLOR_WHITE, ID(FontAttributes_23000), 1,
+		ID(ID_NULL), 5, WORD(5), 'B', 'i', 'l', 'd', '2', 0,
+	ID(OutputString_Schnell), TYPEID_OUTSTR, WORD(102), WORD(16), COLOR_WHITE, ID(FontAttributes_23000), 1,
+		ID(ID_NULL), 5, WORD(7), 'S', 'c', 'h', 'n', 'e', 'l', 'l', 0,
+	ID(OutputString_WorkingSet), TYPEID_OUTSTR, WORD(80), WORD(32), COLOR_WHITE, ID(FontAttributes_WorkingSet), 1,
+		ID(ID_NULL), 5, WORD(3), 'V', 'T', '5', 0,
+	ID(Rectangle_Bild_rot), TYPEID_OUTRECT, ID(LineAttributes_schwarz), 
+		WORD(100), WORD(100), 0, ID(FillAttributes_rot), 0, 
+	ID(Rectangle_Bild_gelb), TYPEID_OUTRECT, ID(LineAttributes_schwarz), 
+		WORD(100), WORD(100), 0, ID(FillAttributes_gelb), 0, 
+	ID(Rectangle_Bild_gruen), TYPEID_OUTRECT, ID(LineAttributes_schwarz), 
+		WORD(100), WORD(100), 0, ID(FillAttributes_gruen), 0, 
+	ID(FontAttributes_23000), TYPEID_FONTATTR, COLOR_BLACK, 3, 0, 0, 0, 
+	ID(FontAttributes_WorkingSet), TYPEID_FONTATTR, COLOR_BLACK, 6, 0, 0, 0, 
+	ID(LineAttributes_schwarz), TYPEID_LINEATTR, COLOR_BLACK, 1, WORD(65535), 0, 
+	ID(FillAttributes_rot), TYPEID_FILLATTR, 2, COLOR_RED, ID(ID_NULL), 0, 
+	ID(FillAttributes_gelb), TYPEID_FILLATTR, 2, COLOR_YELLOW, ID(ID_NULL), 0, 
+	ID(FillAttributes_gruen), TYPEID_FILLATTR, 2, COLOR_LIME, ID(ID_NULL), 0, 
+	ID(InputAttributes_Ziffern), TYPEID_INPATTR, 0, 
+		11, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ', 
+		0, 
+	ID(ExternalObjectDefinition_Partner), TYPEID_EXTOBJDEF, 0, 00000000, 2,
+		REF(OutputString_Freigabe),
+		REF(Animation_44000),
+	ID(ExternalReferenceName_Partner), TYPEID_EXTREFNAME, 0, 
+	ID(ExternalObjectPointer_43000), TYPEID_EXTOBJPTR, ID(OutputString_Ersatz), WORD(42000), WORD(11010),
+	ID(Animation_44000), TYPEID_ANIMATION, WORD(101), WORD(101), WORD(500), 0, 1, 0, 2, 0, 5,
+		XYREF(Rectangle_Bild_rot, 0, 0),
+		XYREF(Rectangle_Bild_gelb, 0, 0),
+		XYREF(Rectangle_Bild_gruen, 0, 0),
+}; // isoOP_Project_VT5
