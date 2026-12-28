@@ -56,7 +56,7 @@ const unsigned char ISO_OP_MEMORY_CLASS isoOP_DefaultPool[] = {
 	ID(Bargraph_Servo), TYPEID_OUTLINBAR, WORD(468), WORD(28), COLOR_BLACK, COLOR_RED, 55, 10, 
 		WORD(0), WORD(64255), ID(NumberVariable_Servo), WORD(0), ID(ID_NULL), WORD(32127), 0, 
 	ID(Bargraph_Servo2), TYPEID_OUTLINBAR, WORD(468), WORD(28), COLOR_BLACK, COLOR_RED, 55, 10, 
-		WORD(0), WORD(64255), ID(NumberVariable_Servo), WORD(0), ID(ID_NULL), WORD(32127), 0, 
+		WORD(0), WORD(64255), ID(NumberVariable_Servo2), WORD(0), ID(ID_NULL), WORD(32127), 0, 
 	ID(Logos_icon), TYPEID_OUTPICT, WORD(64), WORD(64), WORD(64), 
 		0, 1, COLOR_WHITE, LONG(512UL), 0, 
 		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 
