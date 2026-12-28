@@ -76,21 +76,21 @@
 				<FB Name="E_TRIG" Type="iec61499::events::E_TRIG" x="1900" y="100">
 					<Parameter Name="EVENTTYPE" Value="'EInit'"/>
 				</FB>
-				<FB Name="BeideAchsen" Type="iec61499::events::E_MERGE" x="3800" y="3400">
+				<FB Name="BeideAchsen" Type="iec61499::events::E_MERGE" x="4900" y="2200">
 				</FB>
-				<FB Name="PUBLISH_SERVOS" Type="iec61499::net::PUBLISH_2" x="5200" y="3400">
+				<FB Name="PUBLISH_SERVOS" Type="iec61499::net::PUBLISH_2" x="6400" y="2300">
 					<Parameter Name="QI" Value="TRUE"/>
 					<Parameter Name="ID" Value="T20_PAAR_WRITE"/>
 				</FB>
 				<EventConnections>
-					<Connection Source="START.COLD" Destination="E_TRIG.REQ"/>
-					<Connection Source="BeideAchsen.EO" Destination="PUBLISH_SERVOS.REQ"/>
-					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler.CNF" Destination="BeideAchsen.EI1"/>
-					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler_2.CNF" Destination="BeideAchsen.EI2"/>
+					<Connection Source="START.COLD" Destination="E_TRIG.REQ" dx1="546.67"/>
+					<Connection Source="BeideAchsen.EO" Destination="PUBLISH_SERVOS.REQ" dx1="393.33"/>
+					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler.CNF" Destination="BeideAchsen.EI1" dx1="493.33"/>
+					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler_2.CNF" Destination="BeideAchsen.EI2" dx1="446.67"/>
 				</EventConnections>
 				<DataConnections>
-					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler.OUT" Destination="PUBLISH_SERVOS.SD_1"/>
-					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler_2.OUT" Destination="PUBLISH_SERVOS.SD_2"/>
+					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler.OUT" Destination="PUBLISH_SERVOS.SD_1" dx1="646.67"/>
+					<Connection Source="App_OPC_UA_RES20e.MitteBeiFehler_2.OUT" Destination="PUBLISH_SERVOS.SD_2" dx1="593.33"/>
 				</DataConnections>
 			</FBNetwork>
 		</Resource>

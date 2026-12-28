@@ -30,25 +30,25 @@
 		</OutputVars>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="F_WORD_TO_UDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="-800" y="0">
+		<FB Name="F_WORD_TO_UDINT" Type="iec61131::conversion::F_WORD_TO_UDINT" x="-700" y="-100">
 		</FB>
-		<FB Name="Q_NumericValue" Type="isobus::UT::Q::Q_NumericValue" x="1340" y="-873.33">
+		<FB Name="Q_NumericValue" Type="isobus::UT::Q::Q_NumericValue" x="1400" y="-900">
 		</FB>
 		<EventConnections>
-			<Connection Source="REQ" Destination="F_WORD_TO_UDINT.REQ"/>
-			<Connection Source="F_WORD_TO_UDINT.CNF" Destination="Q_NumericValue.REQ"/>
+			<Connection Source="REQ" Destination="F_WORD_TO_UDINT.REQ" dx1="760"/>
+			<Connection Source="F_WORD_TO_UDINT.CNF" Destination="Q_NumericValue.REQ" dx1="573.33"/>
 			<Connection Source="Q_NumericValue.CNF" Destination="CNF"/>
 			<Connection Source="INIT" Destination="Q_NumericValue.INIT"/>
 			<Connection Source="Q_NumericValue.INITO" Destination="INITO"/>
 		</EventConnections>
 		<DataConnections>
-			<Connection Source="IN" Destination="F_WORD_TO_UDINT.IN"/>
-			<Connection Source="F_WORD_TO_UDINT.OUT" Destination="Q_NumericValue.u32NewValue"/>
-			<Connection Source="u16ObjId" Destination="Q_NumericValue.u16ObjId">
+			<Connection Source="IN" Destination="F_WORD_TO_UDINT.IN" dx1="613.33"/>
+			<Connection Source="F_WORD_TO_UDINT.OUT" Destination="Q_NumericValue.u32NewValue" dx1="680"/>
+			<Connection Source="u16ObjId" Destination="Q_NumericValue.u16ObjId" dx1="446.67">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
-			<Connection Source="QI" Destination="Q_NumericValue.QI"/>
-			<Connection Source="Q_NumericValue.QO" Destination="QO"/>
+			<Connection Source="QI" Destination="Q_NumericValue.QI" dx1="446.67"/>
+			<Connection Source="Q_NumericValue.QO" Destination="QO" dx1="2360"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>
