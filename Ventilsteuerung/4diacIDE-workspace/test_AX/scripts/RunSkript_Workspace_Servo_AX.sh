@@ -1,15 +1,6 @@
 #!/bin/bash
 
-# Script to run GcfScript.py for Workspace_Servo on Linux
+# Baut Workspace_Servo mit Pool Maker: .iop, .iop.h und die .gcf fuer test_AX und test_B
+# (poolmaker.toml im Projekt). Bei einem Fehler bleiben die alten Dateien stehen.
 
-run_gcf() {
-    python3 ../../../scripts_central/GcfScript.py "$@"
-}
-
-echo "Starting GcfScript processing for Workspace_Servo..."
-
-# GcfScript ueberschreibt die Konstanten; bei einem Fehler bleiben die alten stehen.
-# DefaultPool_Servo for test_AX
-run_gcf --oldfile ISO-DesignerProjects/Workspace_Servo/DefaultPool/Output/DefaultPool.iop.h --newfolder 4diacIDE-workspace/test_AX/Uebungen/const/UT/Servo/ --newfile DefaultPool_Servo --package Uebungen::const::UT::Servo --jopfile ISO-DesignerProjects/Workspace_Servo/DefaultPool/DefaultPool.jop || exit $?
-
-echo "Processing finished."
+python3 ../../../scripts_central/build_pool.py --pool-dir ISO-DesignerProjects/Workspace_Servo/DefaultPool || exit $?

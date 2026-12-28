@@ -2,5 +2,7 @@
 
 @echo off & setlocal
 
-python ..\..\..\scripts_central\GcfScript.py --oldfile ISO-DesignerProjects\Workspace_Servo\DefaultPool\Output\DefaultPool.iop.h --newfolder 4diacIDE-workspace\test_B\Uebungen\const\UT\Servo\ --newfile DefaultPool_Servo --package Uebungen::const::UT::Servo --jopfile ISO-DesignerProjects\Workspace_Servo\DefaultPool\DefaultPool.jop
+cd /d "%~dp0"
+:: schreibt .iop, .iop.h und die .gcf fuer test_AX und test_B (poolmaker.toml im Projekt)
+python ..\..\..\scripts_central\build_pool.py --pool-dir ISO-DesignerProjects\Workspace_Servo\DefaultPool
 if errorlevel 1 exit /b 1
