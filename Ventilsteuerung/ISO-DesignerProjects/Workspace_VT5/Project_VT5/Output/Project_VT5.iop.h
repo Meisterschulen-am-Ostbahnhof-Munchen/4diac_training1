@@ -1,0 +1,44 @@
+// ISO-Designer ISO 11783   Version 5.7.2.6664 Bucher Automation AG
+// Do not change!
+#define ISO_DESIGNATOR_WIDTH                160
+#define ISO_DESIGNATOR_HEIGHT                80
+#define ISO_MASK_SIZE                       480
+#define ISO_VERSION_LABEL             "       "
+#define MASK_WIDTH                          480
+#define MASK_HEIGHT                         480
+#define WorkingSet_0                          0
+#define Macro_Animation_Start                 1
+#define Macro_Animation_Stop                  2
+#define Macro_Animation_Bild2                 3
+#define Macro_Animation_Schnell               4
+#define Macro_ExternalReferenceName_Enable      5
+#define Macro_ExternalObjectDefinition_Enable      6
+#define Macro_ExternalObjectPointer_ExternalObjectID      7
+#define Macro_ExecuteExtendedMacro            8
+#define DataMask_1000                      1000
+#define Button_Start                       6000
+#define Button_Stop                        6001
+#define Button_Bild2                       6002
+#define Button_Schnell                     6003
+#define InputString_Ziffern                8000
+#define OutputString_Freigabe             11010
+#define OutputString_Ersatz               11011
+#define OutputString_Start                11030
+#define OutputString_Stop                 11031
+#define OutputString_Bild2                11032
+#define OutputString_Schnell              11033
+#define OutputString_WorkingSet           11500
+#define Rectangle_Bild_rot                14000
+#define Rectangle_Bild_gelb               14001
+#define Rectangle_Bild_gruen              14002
+#define FontAttributes_23000              23000
+#define FontAttributes_WorkingSet         23500
+#define LineAttributes_schwarz            24000
+#define FillAttributes_rot                25000
+#define FillAttributes_gelb               25001
+#define FillAttributes_gruen              25002
+#define InputAttributes_Ziffern           26000
+#define ExternalObjectDefinition_Partner  41000
+#define ExternalReferenceName_Partner     42000
+#define ExternalObjectPointer_43000       43000
+#define Animation_44000                   44000

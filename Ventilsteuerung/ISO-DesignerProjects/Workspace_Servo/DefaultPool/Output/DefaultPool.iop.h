@@ -1,4 +1,4 @@
-// ISO-Designer ISO 11783   Version 5.7.2.6664 Bucher Automation AG
+// Pool Maker, ISO 11783
 // Do not change!
 #define ISO_DESIGNATOR_WIDTH                 80
 #define ISO_DESIGNATOR_HEIGHT                80

@@ -104,7 +104,7 @@ const unsigned char ISO_OP_MEMORY_CLASS isoOP_DefaultPool[] = {
 		ID(NumberVariable_TECU_FPTO_SpeedSet), LONG(0UL), LONG(0L), 0x00, 0x00, 0x00, 0x3E, 1, 0, 0, 0,
 	ID(OutputNumber_TECU_RPTO_SpeedSet), TYPEID_OUTNUM, WORD(200), WORD(30), COLOR_WHITE, ID(FontAttributes_OutputNumber), 0,
 		ID(NumberVariable_TECU_RPTO_SpeedSet), LONG(0UL), LONG(0L), 0x00, 0x00, 0x00, 0x3E, 1, 0, 0, 0,
-	ID(Line), TYPEID_OUTLINE, ID(LineAttributes), WORD(40), WORD(1), 0, 0,
+	ID(Line), TYPEID_OUTLINE, ID(LineAttributes), WORD(40), WORD(10), 0, 0,
 	ID(Tractor_wheel_slip), TYPEID_OUTPICT, WORD(64), WORD(64), WORD(64), 
 		0, 0, COLOR_MAGENTA, LONG(512UL), 0, 
 		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 

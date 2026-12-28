@@ -22,7 +22,7 @@ const unsigned char ISO_OP_MEMORY_CLASS isoOP_DefaultPool[] = {
 		'e', 'n',
 		'd', 'e',
 	ID(DataMask), TYPEID_DATAMASK, COLOR_SILVER, ID(ID_NULL), 0, 0, 
-	ID(OutputString_TC_SC), TYPEID_OUTSTR, WORD(72), WORD(72), COLOR_WHITE, ID(FontAttributes_SKM), 1,
+	ID(OutputString_TC_SC), TYPEID_OUTSTR, WORD(72), WORD(20), COLOR_WHITE, ID(FontAttributes_SKM), 1,
 		ID(ID_NULL), 0, WORD(5), 'T', 'C', '-', 'S', 'C', 0,
 	ID(FontAttributes_SKM), TYPEID_FONTATTR, COLOR_BLACK, 3, 0, 0, 0, 
 }; // isoOP_DefaultPool
