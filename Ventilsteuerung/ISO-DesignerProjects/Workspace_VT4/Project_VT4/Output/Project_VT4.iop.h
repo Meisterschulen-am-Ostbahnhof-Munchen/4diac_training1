@@ -30,7 +30,6 @@
 #define Macro_ChangeObjectLabel              21
 #define Macro_ChangePolygonPoint             22
 #define Macro_ChangePolygonScale             23
-#define Macro_GetAttribute                   24
 #define Macro_SelectColourMap_Nacht          25
 #define Macro_SelectColourMap_Standard       26
 #define Macro_LockMask                       27
