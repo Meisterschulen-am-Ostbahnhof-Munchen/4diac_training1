@@ -3,27 +3,33 @@
 
 #define WorkingSet_Offset                                       1
 #define DataMask_M1_Offset                                     21
-#define SoftKeyMask_S1_Offset                                  59
-#define SoftKey_F1_Offset                                      67
-#define OutputString_WorkingSet_0_Offset                       80
-#define OutputString_SoftKey_F1_Offset                        102
-#define Label_Servo_Offset                                    129
-#define Label_Servo_Percent_Offset                            151
-#define OutputString_DataMask_M1_Offset                       169
-#define OutputNumber_Servo_Percent_Offset                     197
-#define Bargraph_Servo_Offset                                 226
-#define Logos_icon_Offset                                     250
-#define NumberVariable_Servo_Offset                           779
-#define FontAttributes_6x8_Offset                             786
-#define FontAttributes_16x16_Offset                           794
-#define AuxFunction2_Servo_Offset                             802
+#define SoftKeyMask_S1_Offset                                  83
+#define SoftKey_F1_Offset                                      91
+#define OutputString_WorkingSet_0_Offset                      104
+#define OutputString_SoftKey_F1_Offset                        126
+#define Label_Servo_Offset                                    153
+#define Label_Servo_Percent_Offset                            175
+#define Label_Servo2_Offset                                   193
+#define Label_Servo2_Percent_Offset                           216
+#define OutputString_DataMask_M1_Offset                       234
+#define OutputNumber_Servo_Percent_Offset                     262
+#define OutputNumber_Servo2_Percent_Offset                    291
+#define Bargraph_Servo_Offset                                 320
+#define Bargraph_Servo2_Offset                                344
+#define Logos_icon_Offset                                     368
+#define NumberVariable_Servo_Offset                           897
+#define NumberVariable_Servo2_Offset                          904
+#define FontAttributes_6x8_Offset                             911
+#define FontAttributes_16x16_Offset                           919
+#define AuxFunction2_Servo_Offset                             927
+#define AuxFunction2_Servo2_Offset                            939
 
 #define ISO_OP_MEMORY_CLASS
 
-#define ISO_OP_DefaultPool_Size    814
+#define ISO_OP_DefaultPool_Size    951
 extern const unsigned char ISO_OP_MEMORY_CLASS isoOP_DefaultPool[];
 
-#define ISO_OP_DefaultPool_ObjectNumber     16
+#define ISO_OP_DefaultPool_ObjectNumber     22
 extern const unsigned long ISO_OP_MEMORY_CLASS isoOP_DefaultPool_Offset[];
 extern const unsigned long ISO_OP_MEMORY_CLASS isoOP_DefaultPool_Offset_Id[];
 #define ISO_OP_DefaultPool_Scale_Offset      1
